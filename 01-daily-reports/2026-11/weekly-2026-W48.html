@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 周报 2026-W48 (11/23-11/29) | AI洞察</title>
+<meta name="description" content="本周AI行业的重心从「能力展示」移向「结论可验证」。三条证明线同时落地：黎曼猜想的7.6万行Lean证明通过两组独立验证，OpenAI宣称把矩阵乘法指数确定为9/4，GPT-6独立设计出可结合药物靶点的真实蛋白——AI开始产出可被外部机制检验的科学结论。与之对冲的是现实面的三重校准：Anthropic上市首日破发14%，把前沿AI的公开定价打回真实区间；英伟达暂停向东南亚四国交付AI服务器，让算力供给的合规边界变成交付变量；中国电信用8192张昇腾910C训出2850亿参数模型并同步开源权重与32页训练手册，把国产算力从「能训练」推进到「可复现」。企业侧同周出现了第一个硬约束信号：腾讯全公司推混元HY4，12月起非技术岗外部模型额度降至10%——大厂开始用额度管制把「模型内化」从倡议变成制度。">
+<meta property="og:title" content="AI 周报 2026-W48 | AI洞察">
+<meta property="og:description" content="本周AI行业的重心从「能力展示」移向「结论可验证」。三条证明线同时落地：黎曼猜想的7.6万行Lean证明通过两组独立验证，OpenAI宣称把矩阵乘法指数确定为9/4，GPT-6独立设计出可结合药物靶点的真实蛋白——AI开始产出可被外部机制检验的科学结论。与之对冲的是现实面的三重校准：Anthropic上市首日破发14%，把前沿AI的公开定价打回真实区间；英伟达暂停向东南亚四国交付AI服务器，让算力供给的合规边界变成交付变量；中国电信用8192张昇腾910C训出2850亿参数模型并同步开源权重与32页训练手册，把国产算力从「能训练」推进到「可复现」。企业侧同周出现了第一个硬约束信号：腾讯全公司推混元HY4，12月起非技术岗外部模型额度降至10%——大厂开始用额度管制把「模型内化」从倡议变成制度。">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232563EB'/%3E%3Ctext x='6' y='23' font-size='18' fill='white'%3E⚡%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<noscript></noscript>
+<style>
+/* AI洞察内置调研报告基础样式：自有实现，随技能发布 */
+:root {
+  --color-primary:#2563EB; --color-primary-dark:#1D4ED8; --color-success:#059669;
+  --color-warning:#D97706; --color-danger:#DC2626; --color-info:#0284C7;
+  --color-purple:#7C3AED; --color-text:#1F2937; --color-text-muted:#64748B;
+  --color-border:#E2E8F0; --color-bg:#F8FAFC; --color-surface:#FFFFFF;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.05); --shadow-md:0 6px 20px rgba(15,23,42,.08);
+  --radius-sm:6px; --radius-md:10px; --radius-lg:14px;
+  --font-sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-sans);font-size:14px;line-height:1.7}
+a{color:var(--color-primary);text-decoration:none}a:hover{text-decoration:underline}
+.doc-shell{max-width:1440px;margin:0 auto;padding:24px 28px 56px}.doc-main{min-width:0}
+.doc-header{padding:28px 32px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);margin-bottom:20px}
+.header-badge{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--color-primary);margin-bottom:8px}.header-title{font-size:32px;line-height:1.25;letter-spacing:-.02em;margin:0}.header-meta{display:flex;flex-wrap:wrap;gap:16px;color:var(--color-text-muted);font-size:13px;margin:14px 0 0}.header-meta span{display:flex;align-items:center;gap:5px}
+.section-card,.board-section{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:20px 22px;margin:0 0 16px}.section-header,.board-title{font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px;margin:0 0 14px}.section-header .num{color:var(--color-primary);display:inline-flex}.meta-icon{vertical-align:-2px;flex:none}
+.overview-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.overview-card{border:1px solid var(--color-border);border-radius:var(--radius-sm);padding:14px;background:#fff}.overview-label{color:var(--color-text-muted);font-size:12px}.overview-value{font-weight:700;font-size:20px;margin-top:3px}.overview-desc{font-size:12px;line-height:1.55;margin-top:5px;color:var(--color-text-muted)}
+.news-item{padding:14px 0;border-top:1px solid var(--color-border)}.news-item:first-child{border-top:0;padding-top:0}.news-title{font-size:15px;font-weight:700;line-height:1.5}.news-summary{color:#475569;margin-top:5px}.news-meta{font-size:12px;color:var(--color-text-muted);margin-top:6px}.tag{display:inline-flex;align-items:center;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:600;background:#EFF6FF;color:#1D4ED8}
+.sidebar-nav{position:sticky;top:20px;background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-md);padding:14px;box-shadow:var(--shadow-sm)}.sidebar-doc-title{font-weight:700;padding:4px 6px 10px}.toc-group-label{font-size:11px;color:var(--color-text-muted);padding:4px 6px}.toc-link{display:flex;align-items:center;gap:7px;padding:6px;border-radius:var(--radius-sm);font-size:13px;color:#475569}.toc-link:hover{background:#EFF6FF;color:#1D4ED8;text-decoration:none}.reading-progress-wrap{margin-top:12px;padding:8px 6px 0;border-top:1px solid var(--color-border)}.reading-progress-label{font-size:11px;color:var(--color-text-muted)}.reading-progress-track{height:3px;background:#E2E8F0;border-radius:99px;margin-top:5px;overflow:hidden}.reading-progress-fill{height:100%;width:0;background:var(--color-primary)}
+@media (min-width:1080px){.doc-shell{display:grid;grid-template-columns:210px minmax(0,1fr);gap:22px}.sidebar-nav{grid-column:1;grid-row:1}.doc-main{grid-column:2;grid-row:1}}@media (max-width:900px){.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.doc-shell{padding:14px}.doc-header{padding:22px}.header-title{font-size:26px}.sidebar-nav{display:none}}@media print{body{background:#fff}.sidebar-nav{display:none}.doc-shell{display:block;max-width:none;padding:0}.section-card,.board-section,.doc-header{box-shadow:none;break-inside:avoid}}
+
+
+/* ===== 日报组件层 ===== */
+/* ===== CSS VARIABLES (清爽调研风格 v5.0 × 日报 × Tab导航升级) ===== */
+        :root {
+            --color-success: #059669; --color-success-light: #10B981; --color-success-dark: #047857;
+            --color-success-50: #ECFDF5; --color-success-100: #D1FAE5;
+            --color-danger: #E11D48; --color-danger-light: #F43F5E; --color-danger-50: #FFF1F2;
+            --color-warning: #D97706; --color-warning-light: #F59E0B; --color-warning-50: #FFFBEB;
+            --color-info: #2563EB; --color-info-light: #3B82F6; --color-info-50: #EFF6FF; --color-info-100: #DBEAFE;
+            --color-purple: #7C3AED; --color-purple-light: #8B5CF6; --color-purple-50: #F5F3FF; --color-purple-100: #EDE9FE;
+            --color-orange: #EA580C;
+            --color-text-primary: #1C1917; --color-text-secondary: #57534E; --color-text-muted: #78716C;
+            --color-border: #E7E5E4; --color-border-light: #F5F5F4;
+            --color-bg: #F8FAFB; --color-bg-card: #FFFFFF; --color-bg-table-header: #FAFAF9;
+            --color-bg-hover: rgba(0,0,0,0.025);
+
+            /* ===== 板块主题色映射（v4.0 Tab导航升级）===== */
+            --board-llm: #059669;       /* Emerald */
+            --board-llm-light: #10B981;
+            --board-llm-50: #ECFDF5;
+            --board-coding: #2563EB;    /* Blue */
+            --board-coding-light: #3B82F6;
+            --board-coding-50: #EFF6FF;
+            --board-app: #7C3AED;      /* Violet */
+            --board-app-light: #8B5CF6;
+            --board-app-50: #F5F3FF;
+            --board-industry: #D97706;  /* Amber */
+            --board-industry-light: #F59E0B;
+            --board-industry-50: #FFFBEB;
+            --board-enterprise: #E11D48; /* Rose */
+            --board-enterprise-light: #F43F5E;
+            --board-enterprise-50: #FFF1F2;
+
+            --gradient-hero: linear-gradient(135deg, #059669 0%, #2563EB 50%, #7C3AED 100%);
+            --gradient-success: linear-gradient(135deg, #059669 0%, #10B981 100%);
+            --gradient-orange: linear-gradient(135deg, #EA580C 0%, #F97316 100%);
+            --gradient-purple: linear-gradient(135deg, #7C3AED 0%, #6D28D9 50%, #5B21B6 100%);
+            --gradient-china: linear-gradient(135deg, #DC2626 0%, #EF4444 100%);
+            --gradient-badge: linear-gradient(135deg, #ECFDF5 0%, #EFF6FF 100%);
+            --gradient-mesh:
+                radial-gradient(at 20% 20%, rgba(5,150,105,0.06) 0%, transparent 50%),
+                radial-gradient(at 80% 80%, rgba(37,99,235,0.05) 0%, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(124,58,237,0.03) 0%, transparent 50%);
+            --shadow-xs: 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-card: 0 2px 8px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-hover: 0 8px 24px rgba(5,150,105,0.18), 0 2px 8px rgba(5,150,105,0.10);
+            --shadow-float: 0 12px 32px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.06);
+            --shadow-glow-info: 0 4px 14px rgba(37,99,235,0.15);
+            --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-full: 9999px;
+            --font-family: "DM Sans", -apple-system, "Noto Sans SC", "PingFang SC", sans-serif;
+            --font-family-heading: "DM Sans", -apple-system, "Noto Sans SC", sans-serif;
+            --font-family-cn: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-normal: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+            --sidebar-width: 228px;
+            --content-max: 960px;
+            --content-pad: 48px;
+        }
+
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-family); font-size: 15px; line-height: 1.65;
+            letter-spacing: -0.01em; color: var(--color-text-secondary);
+            background: var(--color-bg); background-image: var(--gradient-mesh);
+            background-attachment: fixed; -webkit-font-smoothing: antialiased;
+        }
+        ::selection { background: rgba(5,150,105,0.18); }
+        a { color: var(--color-info); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        /* ===== SKIP TO CONTENT ===== */
+        .skip-to-content {
+            position: absolute; top: -40px; left: 0; background: var(--color-info);
+            color: #fff; padding: 8px 16px; border-radius: 0 0 8px 0; z-index: 9999;
+            transition: top var(--transition-fast);
+        }
+        .skip-to-content:focus { top: 0; }
+
+        /* ===== LAYOUT ===== */
+        .layout-wrapper { display: flex; width: 100%; min-height: 100vh; align-items: stretch; }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar-nav {
+            width: var(--sidebar-width); flex-shrink: 0;
+            position: sticky; top: 0; height: 100vh;
+            overflow-y: auto; background: #fff;
+            border-right: 1px solid var(--color-border);
+            padding: 20px 0; z-index: 100;
+            display: flex; flex-direction: column;
+        }
+        .sidebar-nav::-webkit-scrollbar { width: 4px; }
+        .sidebar-nav::-webkit-scrollbar-track { background: transparent; }
+        .sidebar-nav::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.08); border-radius: 2px; }
+        .sidebar-doc-title {
+            font-size: 13px; font-weight: 700; color: var(--color-text-primary);
+            padding: 0 20px 16px; line-height: 1.4;
+        }
+        .toc-group-label {
+            font-size: 11px; font-weight: 700; color: var(--color-text-muted);
+            letter-spacing: 0.08em; text-transform: uppercase;
+            padding: 4px 20px 6px; margin-top: 8px;
+        }
+        .toc-link {
+            display: block; padding: 7px 20px; font-size: 13px; font-weight: 500;
+            color: var(--color-text-secondary); border-left: 3px solid transparent;
+            transition: all var(--transition-fast); line-height: 1.4; text-decoration: none;
+        }
+        .toc-link:hover { background: rgba(0,0,0,0.03); color: var(--color-text-primary); text-decoration: none; }
+        .toc-link.toc-active { color: var(--color-success); background: rgba(5,150,105,0.04); border-left-color: var(--color-success); font-weight: 600; }
+        .toc-link.toc-sub { padding-left: 32px; font-size: 12px; font-weight: 400; color: var(--color-text-muted); }
+        .toc-link.toc-sub.toc-active { color: var(--color-success); font-weight: 500; }
+        .toc-link:focus-visible { outline: 2px solid var(--color-success); outline-offset: -2px; }
+
+        .reading-progress-wrap { margin-top: auto; padding: 16px 20px 8px; }
+        .reading-progress-label { font-size: 11px; color: var(--color-text-muted); margin-bottom: 6px; }
+        .reading-progress-track { height: 4px; background: var(--color-border); border-radius: 2px; overflow: hidden; }
+        .reading-progress-fill { height: 100%; width: 0%; background: var(--gradient-success); border-radius: 2px; transition: width 0.2s ease; }
+
+        .sidebar-collapse-btn {
+            display: flex; align-items: center; justify-content: center;
+            width: 28px; height: 28px; background: #fff;
+            border: 1px solid var(--color-border); border-radius: 6px;
+            cursor: pointer; color: var(--color-text-muted); font-size: 13px;
+            position: fixed; top: 20px; left: calc(var(--sidebar-width) - 14px);
+            z-index: 101; transition: all var(--transition-fast);
+        }
+        .sidebar-collapse-btn:hover { background: var(--color-bg); }
+        .sidebar-collapse-btn.collapsed-pos { left: 8px; }
+        .sidebar-nav.sidebar-collapsed { width: 0; padding: 0; overflow: hidden; border: none; }
+        .sidebar-nav.sidebar-collapsed ~ .sidebar-collapse-btn { left: 8px; }
+
+        /* ===== CONTENT AREA ===== */
+        .content-area { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+        .content-inner { width: 100%; max-width: var(--content-max); padding: 40px var(--content-pad) 100px; }
+
+        /* ===== HEADER ===== */
+        .doc-header { padding: 32px 0 28px; position: relative; margin-bottom: 28px; }
+        .doc-header::after {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+            height: 3px; background: var(--gradient-hero); border-radius: 2px;
+        }
+        .header-badge {
+            display: inline-block; background: var(--gradient-badge); color: var(--color-success);
+            padding: 4px 14px; border-radius: var(--radius-full); font-size: 11px; font-weight: 600;
+            margin-bottom: 12px; border: 1px solid rgba(5,150,105,0.12); box-shadow: var(--shadow-xs);
+            letter-spacing: 0.04em;
+        }
+        .header-title {
+            font-size: 30px; font-weight: 800; letter-spacing: -0.025em;
+            background: var(--gradient-hero); -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; background-clip: text;
+            line-height: 1.2; margin-bottom: 10px;
+        }
+        .header-meta { font-size: 13px; color: var(--color-text-muted); display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+        .header-meta span { display: flex; align-items: center; gap: 4px; }
+        .version-badge {
+            display: inline-flex; align-items: center; background: rgba(5,150,105,0.1);
+            color: var(--color-success); padding: 2px 8px; border-radius: var(--radius-full);
+            font-size: 11px; font-weight: 700; margin-left: 6px;
+        }
+
+        /* ===== CHAPTER LABEL ===== */
+        .doc-chapter-label {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+            text-transform: uppercase; color: #A8A29E; padding: 36px 0 12px;
+        }
+        .doc-chapter-label::after { content: ''; flex: 1; height: 1px; background: #F0EFEE; }
+
+        /* ===== SECTION ===== */
+        .report-section { margin-bottom: 48px; }
+        .section-title {
+            font-size: 20px; font-weight: 700; color: var(--color-text-primary);
+            letter-spacing: -0.02em; margin-bottom: 18px; line-height: 1.3;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .section-title::before {
+            content: ''; width: 4px; height: 22px; background: var(--gradient-success);
+            border-radius: 2px; flex-shrink: 0;
+        }
+
+        /* ===== COVERAGE BAR ===== */
+        .coverage-bar {
+            background: var(--color-bg-card); border: 1px solid var(--color-border-light);
+            border-radius: var(--radius-md); padding: 12px 18px; margin-bottom: 20px;
+            box-shadow: var(--shadow-card); display: flex; align-items: center; gap: 16px; font-size: 13px;
+        }
+        .coverage-bar .label { font-weight: 700; color: var(--color-text-muted); }
+        .coverage-bar .bar { flex: 1; height: 8px; background: var(--color-border-light); border-radius: 4px; overflow: hidden; display: flex; }
+        .coverage-bar .bar-overseas { background: var(--gradient-success); height: 100%; }
+        .coverage-bar .bar-china { background: var(--gradient-china); height: 100%; }
+        .coverage-bar .stats { display: flex; gap: 12px; font-weight: 600; }
+        .coverage-bar .stat-overseas { color: var(--color-success); }
+        .coverage-bar .stat-china { color: #DC2626; }
+
+        /* ===== OVERVIEW CARDS ===== */
+        .overview { background: var(--color-bg-card); border: 1px solid var(--color-border-light); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 20px; box-shadow: var(--shadow-card); }
+        .overview-title { font-size: 16px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; color: var(--color-text-primary); }
+        .overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .overview-grid.five-cols { grid-template-columns: repeat(3, 1fr); }
+        .overview-item {
+            padding: 14px 16px; border-radius: var(--radius-md);
+            border: 1px solid var(--color-border-light); background: var(--color-bg);
+            transition: all var(--transition-normal); min-width: 0; overflow: hidden;
+        }
+        .overview-item:hover { border-color: var(--color-success-light); box-shadow: 0 2px 8px rgba(5,150,105,0.08); }
+        .overview-item-header { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+        .overview-item-icon { font-size: 16px; }
+        .overview-item-label { font-size: 12px; font-weight: 700; color: var(--color-success); letter-spacing: 0.03em; }
+        .overview-item-label.orange { color: var(--color-orange); }
+        .overview-headline { font-size: 14px; font-weight: 700; color: var(--color-text-primary); margin-bottom: 5px; line-height: 1.4; }
+        .overview-item-text { font-size: 12px; color: var(--color-text-secondary); line-height: 1.6; font-family: var(--font-family-cn); }
+
+        /* ===== HEAT TREND ===== */
+        .heat-card { background: var(--color-bg-card); border: 1px solid var(--color-border-light); border-radius: var(--radius-lg); margin-bottom: 20px; overflow: hidden; box-shadow: var(--shadow-card); }
+        .heat-header { background: linear-gradient(135deg, #EA580C 0%, #DC2626 50%, #B91C1C 100%); color: #fff; padding: 18px 24px; }
+        .heat-header-label { font-size: 13px; font-weight: 600; opacity: .85; letter-spacing: .5px; }
+        .heat-header-title { font-size: 17px; font-weight: 800; margin-top: 4px; }
+        .heat-body { padding: 16px 20px; }
+        .heat-body p { font-size: 14px; color: var(--color-text-secondary); line-height: 1.7; margin-top: 12px; font-family: var(--font-family-cn); }
+        .heat-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+        .heat-table th { padding: 12px 16px; text-align: left; background: #FEF2F2; font-weight: 700; color: #991B1B; border-bottom: 2px solid #FECACA; font-size: 12px; letter-spacing: .03em; }
+        .heat-table td { padding: 12px 16px; border-bottom: 1px solid var(--color-border-light); vertical-align: middle; line-height: 1.5; }
+        .heat-table tr:last-child td { border-bottom: none; }
+        .heat-table tr:hover { background: rgba(234,88,12,.03); }
+        .heat-bar { display: flex; gap: 2px; align-items: center; }
+        .heat-bar-fill { width: 10px; height: 14px; border-radius: 2px; background: linear-gradient(135deg, #EA580C, #DC2626); }
+        .heat-bar-empty { width: 10px; height: 14px; border-radius: 2px; background: #F5F5F4; }
+        .heat-trend-tag { display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: var(--radius-full); font-size: 11px; font-weight: 600; }
+        .heat-trend-tag.up { background: #EFFDF5; color: #059669; }
+        .heat-trend-tag.stable { background: #EFF6FF; color: #2563EB; }
+        .heat-trend-tag.down { background: #FEF2F2; color: #DC2626; }
+        .heat-trend-tag.burst { background: #FEF2F2; color: #DC2626; }
+
+        /* ===== TAB NAVIGATION (v4.0 毛玻璃Tab栏) ===== */
+        .tab-nav {
+            display: flex;
+            gap: 4px;
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.82);
+            backdrop-filter: blur(20px) saturate(1.8);
+            -webkit-backdrop-filter: blur(20px) saturate(1.8);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(0,0,0,0.06);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            position: sticky;
+            top: 12px;
+            z-index: 100;
+            margin-bottom: 24px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .tab-nav::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border: none;
+            background: transparent;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            white-space: nowrap;
+            position: relative;
+        }
+        .tab-btn:hover {
+            background: rgba(0,0,0,0.04);
+            color: var(--color-text-primary);
+        }
+        .tab-btn:focus-visible {
+            outline: 2px solid var(--color-success);
+            outline-offset: -2px;
+        }
+        .tab-btn.active {
+            color: var(--color-text-primary);
+            background: var(--color-success-50);
+        }
+        .tab-btn[data-tab="llm"].active { background: var(--board-llm-50); color: var(--board-llm); }
+        .tab-btn[data-tab="coding"].active { background: var(--board-coding-50); color: var(--board-coding); }
+        .tab-btn[data-tab="app"].active { background: var(--board-app-50); color: var(--board-app); }
+        .tab-btn[data-tab="industry"].active { background: var(--board-industry-50); color: var(--board-industry); }
+        .tab-btn[data-tab="enterprise"].active { background: var(--board-enterprise-50); color: var(--board-enterprise); }
+        .tab-btn .tab-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+        .tab-btn .tab-label { line-height: 1; }
+
+        /* Tab Panel */
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+        /* tab-panel visibility controlled by JS only via .active class */
+        .tab-panel.active { display: block !important; }
+
+        /* ===== BOARD SECTION WITH THEME COLOR (v4.0) ===== */
+        .board-section {
+            background: var(--color-bg-card); border: 1px solid var(--color-border-light);
+            border-radius: var(--radius-lg); padding: 24px; margin-bottom: 16px;
+            box-shadow: var(--shadow-card);
+            border-top: 3px solid var(--board-accent, var(--color-success));
+        }
+        .board-section[data-board="llm"] { --board-accent: var(--board-llm); }
+        .board-section[data-board="coding"] { --board-accent: var(--board-coding); }
+        .board-section[data-board="app"] { --board-accent: var(--board-app); }
+        .board-section[data-board="industry"] { --board-accent: var(--board-industry); }
+        .board-section[data-board="enterprise"] { --board-accent: var(--board-enterprise); }
+        .board-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 26px; height: 26px; border-radius: 50%;
+            background: var(--board-accent, var(--gradient-success)); color: #fff;
+            font-size: 12px; font-weight: 700;
+        }
+        .sub-header { font-size: 13px; font-weight: 700; color: var(--color-text-muted); margin: 14px 0 10px; padding-left: 4px; letter-spacing: .5px; }
+        .sub-header:first-child { margin-top: 0; }
+
+        /* ===== NEWS ITEMS (v4.0 — 卡片化+板块主题色左边框+hover上浮) ===== */
+        .news-item {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border-light);
+            border-left: 3px solid var(--board-accent, var(--color-success));
+            border-radius: var(--radius-md);
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .news-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px color-mix(in srgb, var(--board-accent, var(--color-success)) 12%, transparent);
+        }
+        /* 板块级新闻项继承主题色 */
+        .tab-panel[data-tab="llm"] .news-item { border-left-color: var(--board-llm); }
+        .tab-panel[data-tab="llm"] .news-item:hover { box-shadow: 0 6px 16px rgba(5,150,105,0.12); }
+        .tab-panel[data-tab="coding"] .news-item { border-left-color: var(--board-coding); }
+        .tab-panel[data-tab="coding"] .news-item:hover { box-shadow: 0 6px 16px rgba(37,99,235,0.12); }
+        .tab-panel[data-tab="app"] .news-item { border-left-color: var(--board-app); }
+        .tab-panel[data-tab="app"] .news-item:hover { box-shadow: 0 6px 16px rgba(124,58,237,0.12); }
+        .tab-panel[data-tab="industry"] .news-item { border-left-color: var(--board-industry); }
+        .tab-panel[data-tab="industry"] .news-item:hover { box-shadow: 0 6px 16px rgba(217,119,6,0.12); }
+        .tab-panel[data-tab="enterprise"] .news-item { border-left-color: var(--board-enterprise); }
+        .tab-panel[data-tab="enterprise"] .news-item:hover { box-shadow: 0 6px 16px rgba(225,29,72,0.12); }
+        .news-tag { display: inline-block; padding: 1px 6px; border-radius: var(--radius-full); font-size: 10px; font-weight: 700; vertical-align: middle; }
+        .tag-hot { background: #FEF2F2; color: var(--color-danger); }
+        .tag-new { background: #EFFDF5; color: var(--color-success); }
+        .tag-funding { background: #E0F2FE; color: #0284C7; }
+        .tag-policy { background: #FFF7ED; color: var(--color-orange); }
+        .tag-practice { background: #ECFDF5; color: #059669; }
+        .tag-cn { background: #FEF2F2; color: #DC2626; }
+        /* v5.1→v4.0: 标题行 — tag + 标题(16px/600) + 来源(12px) inline 合并 */
+        .news-title-row { font-size: 16px; font-weight: 600; line-height: 1.5; display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; }
+        .news-title-row a { color: var(--color-text-primary); text-decoration: none; }
+        .news-title-row a:hover { color: var(--color-success); }
+        .news-source-inline { font-size: 11px; color: var(--color-text-muted); font-weight: 400; flex-shrink: 0; white-space: nowrap; }
+        /* 兼容旧的 news-title / news-source（独立行）结构 */
+        .news-title { font-size: 15px; font-weight: 600; margin: 4px 0 3px; }
+        .news-title a { color: var(--color-text-primary); text-decoration: none; }
+        .news-title a:hover { color: var(--color-success); }
+        .news-source { font-size: 12px; color: var(--color-text-muted); }
+        .news-detail { margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
+        .news-detail-row { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 1.6; }
+        .news-detail-label { flex-shrink: 0; font-weight: 700; color: var(--color-success); font-size: 12px; padding: 1px 0; min-width: 60px; }
+        .news-detail-label.orange { color: var(--color-orange); }
+        .news-detail-label.china { color: #DC2626; }
+        .news-detail-value { color: var(--color-text-secondary); flex: 1; font-family: var(--font-family-cn); }
+        .news-detail-value strong { color: var(--color-text-primary); font-weight: 600; }
+        .news-data-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+        .news-data-chip { display: inline-flex; align-items: center; padding: 3px 10px; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: var(--radius-full); font-size: 12px; font-weight: 600; color: #166534; transition: all .15s; }
+        .news-data-chip:hover { background: #DCFCE7; border-color: #86EFAC; }
+        .news-data-chip.orange { background: #FFF7ED; border-color: #FED7AA; color: #9A3412; }
+        .news-data-chip.china { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
+        .news-summary-compact { font-size: 13px; color: var(--color-text-muted); margin-top: 2px; line-height: 1.55; font-family: var(--font-family-cn); }
+
+        /* ===== DEEP FOCUS (v4.0 — 板块主题色) ===== */
+        .deep-focus-card { background: var(--color-bg-card); border: 1px solid var(--color-border-light); border-radius: var(--radius-lg); padding: 0; margin-bottom: 16px; box-shadow: var(--shadow-card); overflow: hidden; border-top: 3px solid var(--board-accent, var(--color-purple)); }
+        /* 板块主题色 header */
+        .tab-panel[data-tab="llm"] .deep-focus-card { border-top-color: var(--board-llm); }
+        .tab-panel[data-tab="llm"] .deep-focus-header { background: linear-gradient(135deg, #059669 0%, #047857 100%); }
+        .tab-panel[data-tab="coding"] .deep-focus-card { border-top-color: var(--board-coding); }
+        .tab-panel[data-tab="coding"] .deep-focus-header { background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%); }
+        .tab-panel[data-tab="app"] .deep-focus-card { border-top-color: var(--board-app); }
+        .tab-panel[data-tab="app"] .deep-focus-header { background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%); }
+        .tab-panel[data-tab="industry"] .deep-focus-card { border-top-color: var(--board-industry); }
+        .tab-panel[data-tab="industry"] .deep-focus-header { background: linear-gradient(135deg, #D97706 0%, #B45309 100%); }
+        .tab-panel[data-tab="enterprise"] .deep-focus-card { border-top-color: var(--board-enterprise); }
+        .tab-panel[data-tab="enterprise"] .deep-focus-header { background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%); }
+        .deep-focus-header { background: var(--gradient-purple); color: #fff; padding: 18px 24px; display: flex; align-items: center; gap: 10px; }
+        .deep-focus-header.orange-theme { background: linear-gradient(135deg, #EA580C 0%, #DC2626 100%); }
+        .deep-focus-header.china-theme { background: linear-gradient(135deg, #DC2626 0%, #B91C1C 50%, #991B1B 100%); }
+        .deep-focus-label { font-size: 13px; font-weight: 600; opacity: .85; letter-spacing: .5px; }
+        .deep-focus-title { font-size: 17px; font-weight: 800; margin-top: 4px; line-height: 1.4; }
+        .deep-focus-body { padding: 20px 24px; }
+        .deep-focus-body p { font-size: 14px; color: var(--color-text-secondary); line-height: 1.8; margin-bottom: 18px; font-family: var(--font-family-cn); }
+        .deep-focus-body p:last-child { margin-bottom: 0; }
+        .deep-focus-body p strong { color: var(--color-text-primary); }
+        .deep-focus-takeaway { margin-top: 20px; padding: 16px 18px; background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%); border-radius: var(--radius-md); border-left: 4px solid var(--color-purple); }
+        .deep-focus-takeaway.orange-theme { background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%); border-left-color: var(--color-orange); }
+        .deep-focus-takeaway.china-theme { background: linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%); border-left-color: #DC2626; }
+        .deep-focus-takeaway-label { font-size: 12px; font-weight: 700; color: var(--color-purple); margin-bottom: 6px; letter-spacing: .5px; }
+        .deep-focus-takeaway-label.orange { color: var(--color-orange); }
+        .deep-focus-takeaway-label.china { color: #DC2626; }
+        .deep-focus-takeaway-text { font-size: 13.5px; color: var(--color-text-secondary); line-height: 1.7; font-family: var(--font-family-cn); }
+        .deep-focus-takeaway-text strong { color: var(--color-text-primary); }
+        .deep-focus-source { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; color: var(--color-purple); font-size: 13px; font-weight: 600; text-decoration: none; }
+        .deep-focus-source:hover { text-decoration: underline; color: var(--color-purple-dark, #6D28D9); }
+        .narrative-card { padding: 20px 24px; }
+        .narrative-heading { display: flex; align-items: center; gap: 8px; color: var(--color-text-primary); font-size: 16px; font-weight: 800; margin-bottom: 10px; }
+        .narrative-text { margin: 0; color: var(--color-text-secondary); font-size: 14px; line-height: 1.85; }
+
+        /* ===== PATTERN INSIGHT (pi) ===== */
+        .pi-card { background: var(--color-bg-card); border: 1px solid var(--color-border-light); border-radius: var(--radius-lg); margin-bottom: 16px; overflow: hidden; box-shadow: var(--shadow-card); transition: all .25s cubic-bezier(.4,0,.2,1); }
+        .pi-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,.08); transform: translateY(-1px); }
+        .pi-header { display: flex; align-items: center; gap: 12px; padding: 14px 20px; background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%); border-bottom: 1px solid #FDE68A; }
+        .pi-badge { display: inline-flex; align-items: center; justify-content: center; height: 26px; padding: 0 10px; border-radius: 8px; font-size: 11px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #B45309 0%, #D97706 100%); white-space: nowrap; }
+        .pi-title { font-size: 16px; font-weight: 700; color: var(--color-text-primary); flex: 1; letter-spacing: -.01em; line-height: 1.4; }
+        .pi-row { display: flex; padding: 14px 20px; border-bottom: 1px solid var(--color-border-light); gap: 14px; }
+        .pi-row:last-child { border-bottom: none; }
+        .pi-row.highlight { background: linear-gradient(135deg, rgba(217,119,6,.04) 0%, rgba(217,119,6,.01) 100%); }
+        .pi-row-label { width: 56px; flex-shrink: 0; font-size: 12px; font-weight: 700; color: #A8A29E; padding-top: 2px; letter-spacing: .02em; }
+        .pi-row-label.l2 { color: #D97706; }
+        .pi-row-content { flex: 1; font-size: 14px; color: var(--color-text-secondary); line-height: 1.7; font-family: var(--font-family-cn); }
+        .pi-row-content strong { color: var(--color-text-primary); font-weight: 700; }
+        .pi-evo { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+        .pi-evo-step { display: flex; align-items: center; gap: 8px; padding: 7px 12px; background: var(--color-bg-table-header); border-radius: 8px; border: 1px solid var(--color-border-light); transition: all .15s; }
+        .pi-evo-step.active { background: rgba(217,119,6,.12); border-color: #D97706; box-shadow: 0 0 0 1px rgba(217,119,6,.15); }
+        .pi-evo-step.future { background: rgba(124,58,237,.06); border-color: #8B5CF6; }
+        .pi-evo-tag { font-size: 10px; font-weight: 800; color: #D97706; padding: 2px 7px; background: rgba(217,119,6,.1); border-radius: 4px; letter-spacing: .02em; }
+        .pi-evo-step.future .pi-evo-tag { color: #7C3AED; background: rgba(124,58,237,.1); }
+        .pi-evo-text { font-size: 12px; color: var(--color-text-secondary); }
+        .pi-evo-arrow { color: #A8A29E; font-weight: 700; font-size: 14px; }
+        .pi-table { padding: 10px 20px 16px; border-top: 1px solid var(--color-border-light); }
+        .pi-t-head { display: grid; grid-template-columns: 90px 1fr 1fr; gap: 10px; padding: 6px 10px; border-bottom: 2px solid var(--color-border-light); margin-bottom: 4px; }
+        .pi-t-head span { font-size: 11px; font-weight: 700; color: #A8A29E; text-transform: uppercase; letter-spacing: .06em; }
+        .pi-t-section { padding: 6px 10px 2px; }
+        .pi-t-section-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 999px; letter-spacing: .03em; }
+        .pi-t-section.verified .pi-t-section-tag { color: #047857; background: rgba(5,150,105,.08); }
+        .pi-t-section.current .pi-t-section-tag { color: #D97706; background: rgba(217,119,6,.08); }
+        .pi-t-section.projected .pi-t-section-tag { color: #7C3AED; background: rgba(124,58,237,.08); }
+        .pi-t-row { display: grid; grid-template-columns: 90px 1fr 1fr; gap: 10px; padding: 6px 10px; border-radius: 6px; font-size: 13px; line-height: 1.6; transition: background .15s; }
+        .pi-t-row:hover { background: rgba(0,0,0,.02); }
+        .pi-t-row.projected { background: rgba(124,58,237,.02); }
+        .pi-t-row.projected:hover { background: rgba(124,58,237,.05); }
+        .pi-t-rule { font-weight: 600; color: #B45309; font-size: 12px; padding-top: 1px; }
+        .pi-t-row.projected .pi-t-rule { color: #7C3AED; }
+        .pi-t-reality { color: var(--color-text-primary); font-weight: 500; }
+        .pi-t-analogy { color: var(--color-text-secondary); padding-left: 10px; border-left: 2px solid var(--color-border-light); }
+        .pi-t-divider { border-top: 2px dashed var(--color-border-light); margin: 8px 10px; }
+        .pi-t-verify { display: flex; align-items: center; gap: 6px; margin-top: 8px; padding: 6px 10px; background: rgba(5,150,105,.06); border-radius: 6px; font-size: 12px; font-weight: 600; color: #047857; }
+        .pi-confidence { display: flex; align-items: center; gap: 6px; margin-top: 8px; padding: 6px 10px; background: rgba(124,58,237,.04); border-radius: 6px; border-left: 3px solid #8B5CF6; font-size: 11px; font-weight: 500; color: #7C3AED; letter-spacing: .02em; }
+
+        /* ===== DATA TABLE ===== */
+        .data-table-wrap { overflow-x: auto; margin: 16px 0; border-radius: var(--radius-md); border: 1px solid var(--color-border); }
+        .data-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+        .data-table th, .data-table td { padding: 12px 18px; text-align: left; border-bottom: 1px solid var(--color-border-light); }
+        .data-table th { background: var(--color-bg-table-header); font-weight: 600; color: var(--color-text-secondary); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+        .data-table td { color: var(--color-text-primary); line-height: 1.5; }
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table tbody tr:hover { background: var(--color-bg-hover); }
+        /* pi-card 内嵌 table 样式升级 */
+        .pi-card table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; margin: 8px 0; }
+        .pi-card th { padding: 10px 16px; background: rgba(124,58,237,0.06); font-weight: 600; font-size: 12px; color: var(--color-text-secondary); border-bottom: 1px solid rgba(124,58,237,0.12); text-align: left; }
+        .pi-card td { padding: 10px 16px; border-bottom: 1px solid var(--color-border-light); line-height: 1.5; color: var(--color-text-primary); }
+        .pi-card tr:last-child td { border-bottom: none; }
+        .pi-card table + p { font-size: 13px; color: var(--color-text-muted); margin-top: 8px; }
+        .section-card { background: var(--color-bg-card); border: 1px solid var(--color-border-light); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
+        .section-header { font-size: 16px; font-weight: 700; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--color-border-light); display: flex; align-items: center; gap: 8px; color: var(--color-text-primary); }
+        .section-header .num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--gradient-success); color: #fff; font-size: 12px; font-weight: 700; }
+        .section-header .num.orange { background: var(--gradient-orange); }
+
+        /* ===== PREVIEW / WATCHLIST ===== */
+        .watch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+        /* ===== INSIGHT BLOCK (capability_update) ===== */
+        .insight-block {
+            margin-top: 20px; background: linear-gradient(135deg, #EFF6FF 0%, #EDE9FE 100%);
+            border: 1px solid #DBEAFE; border-radius: var(--radius-lg); padding: 24px;
+            box-shadow: var(--shadow-card);
+        }
+        .insight-block-title { font-size: 16px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; color: #1E40AF; }
+        .insight-block-body { font-size: 14px; color: #374151; line-height: 1.8; font-family: var(--font-family-cn); }
+
+        /* ===== ANIMATE ON SCROLL ===== */
+        .animate-on-scroll {
+            opacity: 0; transform: translateY(14px);
+            transition: opacity 0.42s ease, transform 0.42s ease;
+        }
+        .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+        @media (prefers-reduced-motion: reduce) {
+            .animate-on-scroll { transition: none; opacity: 1; transform: none; }
+        }
+
+        /* ===== SCROLL TO TOP ===== */
+        .scroll-to-top {
+            position: fixed; bottom: 28px; right: 28px;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: var(--color-success); color: #fff; border: none;
+            cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 14px rgba(5,150,105,0.3); opacity: 0; pointer-events: none;
+            transition: opacity var(--transition-normal), transform var(--transition-normal);
+            z-index: 200;
+        }
+        .scroll-to-top.visible { opacity: 1; pointer-events: auto; }
+        .scroll-to-top:hover { transform: translateY(-2px); }
+
+        /* ===== FOOTER ===== */
+        .doc-footer {
+            margin-top: 56px; padding: 24px 0 0 0; border-top: 1px solid var(--color-border);
+            font-size: 12px; color: var(--color-text-muted); text-align: center;
+            font-family: var(--font-family-cn); line-height: 1.8;
+            max-width: 100%;
+        }
+        .doc-footer a { color: var(--color-success); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .layout-wrapper { flex-direction: column; }
+            .sidebar-nav {
+                display: none;
+            }
+            .sidebar-collapse-btn { display: none; }
+            .content-inner { padding: 16px 12px 80px; width: 100%; }
+            /* Tab: 移动端图标模式 */
+            .tab-nav { top: 0; padding: 6px 8px; gap: 2px; border-radius: 0; }
+            .tab-btn { padding: 8px 10px; font-size: 12px; min-width: 44px; min-height: 44px; touch-action: manipulation; }
+            .tab-btn .tab-label { display: none; }
+            .tab-btn .tab-icon { width: 22px; height: 22px; font-size: 14px; }
+            .overview-grid.five-cols { grid-template-columns: 1fr 1fr; }
+            .watch-grid { grid-template-columns: 1fr; }
+            .header-title { font-size: 22px; }
+            .heat-table { font-size: 13px; }
+            .heat-table th, .heat-table td { padding: 8px 10px; }
+            .data-table th, .data-table td { padding: 8px 12px; }
+            .pi-card th { padding: 8px 12px; }
+            .pi-card td { padding: 8px 12px; }
+            .coverage-bar { flex-direction: column; gap: 8px; }
+            .pi-evo { flex-direction: column; align-items: flex-start; }
+            .pi-evo-arrow { display: none; }
+            .pi-t-head { display: none; }
+            .pi-t-row { grid-template-columns: 1fr; gap: 2px; padding: 6px 10px; border-left: 3px solid var(--color-border-light); margin-bottom: 4px; }
+            .pi-t-row.projected { border-left-color: rgba(124,58,237,.3); }
+            .pi-t-analogy { border-left: none; padding-left: 0; font-size: 12px; }
+            .news-item { padding: 12px 14px; border-left-width: 3px; }
+            .news-title-row { font-size: 16px; flex-wrap: wrap; }
+            .news-summary-compact { font-size: 13px; }
+            .deep-focus-card { margin: 16px 0; }
+            .header { padding: 20px 0 16px; }
+            .header-meta { flex-wrap: wrap; }
+        }
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .tab-btn .tab-label { display: inline; }
+        }
+        @media (max-width: 960px) {
+            .overview-grid.five-cols { grid-template-columns: 1fr 1fr; }
+        }
+        @media (min-width: 1025px) {
+            .tab-btn .tab-label { display: inline; }
+        }
+
+/* ===== AI洞察定制层 ===== */
+/* ===== AI洞察定制层样式（v4.0 — Tab导航升级，板块主题色）===== */
+/* 
+ * ⚠️ 本文件只包含AI洞察项目特有的组件样式和扩展变量。
+ * CSS变量定义和基础样式由本 Skill 的 templates/research-base.css 提供。
+ * 
+ * 引用路径: templates/research-base.css
+ * 引用方式: gen_daily_html.py 和 update_homepage.py 自动合并
+ * 
+ * 改动规则:
+ * - 只改本文件（定制层）
+ * - CSS变量（颜色/间距/阴影等）改 research-base.css，不要在这里重复定义
+ * - 新增组件样式在本文件添加
+ */
+
+/* ===== AI洞察扩展CSS变量（公共层未覆盖的）===== */
+:root {
+    --color-orange: #EA580C;
+    --color-success-dark: #047857;
+    --color-success-50: #ECFDF5;
+    --color-success-100: #D1FAE5;
+    --color-danger-50: #FFF1F2;
+    --color-warning-50: #FFFBEB;
+    --color-info-50: #EFF6FF;
+    --color-info-100: #DBEAFE;
+    --color-purple-50: #F5F3FF;
+    --color-purple-100: #EDE9FE;
+    --gradient-orange: linear-gradient(135deg, #EA580C 0%, #F97316 100%);
+    --gradient-china: linear-gradient(135deg, #DC2626 0%, #EF4444 100%);
+    --color-bg-hover: rgba(0,0,0,0.025);
+}
+
+/* ===== 周报Header副标题覆盖（公共层max-width:580px太窄）===== */
+.header-subtitle, .subtitle {
+    max-width: 100% !important;
+    color: var(--color-text-muted) !important;
+    font-size: 13px !important;
+    margin-top: 14px !important;
+}
+
+/* ===== 周报insight-card段落样式（统一用CSS而非内联style）===== */
+.insight-card > p {
+    line-height: 1.75;
+    font-size: 13px;
+}
+
+/* ===== 日报特有组件 ===== */
+
+/* 最新日报卡片 */
+.latest-report-card {
+    background: linear-gradient(135deg, var(--gradient-success));
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    margin-bottom: 16px;
+}
+
+/* 日历视图 */
+.calendar-container {
+    max-width: 280px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+}
+
+.calendar-day.has-report {
+    background: var(--color-success-50);
+    color: var(--color-success);
+    font-weight: 600;
+}
+
+.calendar-day.has-weekly::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 3px;
+    right: 3px;
+    height: 3px;
+    background: var(--gradient-purple);
+    border-radius: 2px;
+}
+
+.calendar-day.today {
+    border: 2px solid var(--color-info);
+    border-radius: var(--radius-sm);
+}
+
+/* 周报入口卡片 */
+.weekly-report-card {
+    background: linear-gradient(135deg, #EFF6FF 0%, #F5F3FF 100%);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    margin-bottom: 12px;
+}
+
+/* ===== 首页特有组件 ===== */
+
+/* Tab导航（首页）*/
+.tab-nav {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(20px) saturate(1.8);
+    position: sticky;
+    top: 12px;
+    z-index: 100;
+}
+
+.tab-btn.active {
+    color: var(--color-success);
+    border-bottom: 2px solid var(--color-success);
+}
+
+/* 统计卡片 */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.stat-card {
+    background: var(--color-bg-card);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+}
+
+/* 知识库维度卡片 */
+.kb-dimension {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: all 0.2s ease;
+}
+
+.kb-dimension:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.dim-header {
+    cursor: pointer;
+    padding: 12px 16px;
+}
+
+.kb-item-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+}
+
+/* 追踪体系表格 */
+.tracking-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tracking-table th {
+    background: var(--color-bg-table-header);
+    padding: 8px 12px;
+    text-align: left;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.tracking-table td {
+    padding: 6px 12px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+/* ===== 响应式 ===== */
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .tab-btn .tab-label {
+        display: none;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+    .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+/* ============================================================
+   AI周报视觉系统 v4.0 (2026-06-30)
+   对齐 内置调研报告样式 规范
+   完全重写，替代之前零散补丁
+   ============================================================ */
+
+/* ── 1. Top5 卡片：legacy 变量保留 ── */
+.llm .news-card      { --card-accent: var(--board-llm,      var(--color-success)); }
+.coding .news-card   { --card-accent: var(--board-coding,   var(--color-info)); }
+.app .news-card      { --card-accent: var(--board-app,      var(--color-purple)); }
+.industry .news-card { --card-accent: var(--board-industry, var(--color-warning)); }
+.enterprise .news-card { --card-accent: var(--board-enterprise, var(--color-danger)); }
+
+/* news-card 左边框 + hover 上浮（Material Design cubic-bezier） */
+.news-card {
+    border-left: 4px solid var(--card-accent, var(--color-success));
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-card);
+    background: #fff;
+    transition: box-shadow 200ms cubic-bezier(0.4,0,0.2,1),
+                transform   200ms cubic-bezier(0.4,0,0.2,1);
+}
+.news-card:hover {
+    box-shadow: 0 8px 24px rgba(0,0,0,.10), 0 2px 6px rgba(0,0,0,.06);
+    transform: translateY(-2px);
+}
+
+/* ── 2. Header：深色渐变 + 毛玻璃 badge ── */
+/* 内置调研报告样式: 报告标题 30-34px / 800 / 渐变色 */
+.doc-header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #1e1b4b 100%);
+    border-radius: var(--radius-md);
+    padding: 52px 44px 44px !important;
+    margin-bottom: 40px !important;
+    position: relative;
+    overflow: hidden;
+}
+.doc-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 15% 50%, rgba(37,99,235,.28) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 15%, rgba(124,58,237,.22) 0%, transparent 50%),
+        radial-gradient(ellipse at 55% 95%, rgba(5,150,105,.18) 0%, transparent 45%);
+    pointer-events: none;
+}
+.doc-header .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,.12);
+    backdrop-filter: blur(8px);
+    color: rgba(255,255,255,.8);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(255,255,255,.15);
+}
+.doc-header .header-title {
+    font-size: 36px !important;
+    font-weight: 800 !important;
+    background: linear-gradient(90deg, #fff 0%, rgba(255,255,255,.82) 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    letter-spacing: -.025em;
+    line-height: 1.2 !important;
+    margin-bottom: 18px !important;
+    text-wrap: balance;
+}
+.doc-header p.header-meta {
+    color: rgba(255,255,255,.55);
+    font-size: 13px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 0;
+    align-items: center;
+}
+.doc-header p.header-meta .meta-icon { stroke: rgba(255,255,255,.6); }
+/* subtitle 行 */
+.doc-header > div[style*="color:var(--color-text-muted)"] {
+    color: rgba(255,255,255,.65) !important;
+    font-size: 14px !important;
+    line-height: 1.75 !important;
+    max-width: 700px;
+}
+/* 底部渐变线 */
+.doc-header::after {
+    background: linear-gradient(90deg, rgba(255,255,255,.25), rgba(255,255,255,.08), transparent) !important;
+    height: 1px !important;
+}
+
+/* ── 3. 页面整体背景 ── */
+/* qingshuang: body bg + mesh gradient */
+body {
+    background: #F8FAFB !important;
+    background-image:
+        radial-gradient(at 20% 20%, rgba(5,150,105,.05) 0%, transparent 50%),
+        radial-gradient(at 80% 80%, rgba(37,99,235,.04) 0%, transparent 50%) !important;
+}
+
+/* ── 4. 排版层级（qingshuang 规范：至少差 200 字重） ── */
+/* 章节标题：22px / 700 */
+section > h2 {
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    color: #1C1917;
+    letter-spacing: -.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px !important;
+    margin-bottom: 22px !important;
+}
+section > h2 .meta-icon { width: 20px !important; height: 20px !important; flex-shrink: 0; }
+/* 正文：15px / 400 / 1.65 行高 / #57534E */
+p, .news-card-desc, .insight-card p, .callout {
+    font-size: 15px !important;
+    line-height: 1.75 !important;
+    color: #57534E !important;
+}
+/* 辅助文字 */
+.news-card-meta, .meta-item, .daily-item-kw,
+.insight-tag, .doc-footer p {
+    font-size: 12px !important;
+    color: #78716C !important;
+}
+
+/* ── 5. doc-chapter-label：pill 胶囊标签 ── */
+.doc-chapter-label {
+    display: inline-block !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: .1em !important;
+    padding: 3px 12px !important;
+    border-radius: 999px !important;
+    margin-bottom: 6px !important;
+    background: rgba(37,99,235,.08);
+    color: #2563EB;
+}
+/* 各板块用板块色 */
+section#llm      > .doc-chapter-label { background: rgba(5,150,105,.10); color: #059669; }
+section#coding   > .doc-chapter-label { background: rgba(37,99,235,.10); color: #2563EB; }
+section#app      > .doc-chapter-label { background: rgba(124,58,237,.10); color: #7C3AED; }
+section#industry > .doc-chapter-label { background: rgba(217,119,6,.10); color: #D97706; }
+section#enterprise > .doc-chapter-label { background: rgba(225,29,72,.10); color: #E11D48; }
+
+/* ── 6. 板块区分：分隔线 + 间距 ── */
+section#llm, section#coding, section#app, section#industry, section#enterprise {
+    margin-top: 48px !important;
+    padding-top: 36px !important;
+    border-top: 2px solid var(--color-border-light);
+    position: relative;
+}
+/* 板块 h2 颜色 */
+section#llm      > h2 { color: #059669 !important; }
+section#coding   > h2 { color: #2563EB !important; }
+section#app      > h2 { color: #7C3AED !important; }
+section#industry > h2 { color: #D97706 !important; }
+section#enterprise > h2 { color: #E11D48 !important; }
+
+/* ── 7. stat-card：qingshuang 统计数值规范 ── */
+/* 数值 20-28px / 700 / 语义色；标签 12px / 500 / muted */
+.stat-card {
+    padding: 20px 16px !important;
+    text-align: center;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    background: #fff;
+    border: 1px solid var(--color-border-light);
+    border-top: 3px solid transparent;
+    transition: box-shadow 200ms cubic-bezier(0.4,0,0.2,1),
+                transform   200ms cubic-bezier(0.4,0,0.2,1);
+    font-variant-numeric: tabular-nums;
+}
+.stat-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,.09); transform: translateY(-2px); }
+
+.stat-value {
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    line-height: 1.1 !important;
+    letter-spacing: -.02em;
+    display: block;
+    margin-bottom: 6px;
+}
+.stat-label {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: .07em !important;
+    color: #78716C !important;
+    display: block;
+    line-height: 1.4;
+}
+
+/* 语义色（最高优先级） */
+.stat-card.stat-success { border-top-color: #059669; }
+.stat-card.stat-info    { border-top-color: #2563EB; }
+.stat-card.stat-purple  { border-top-color: #7C3AED; }
+.stat-card.stat-warning { border-top-color: #D97706; }
+.stat-card.stat-danger  { border-top-color: #E11D48; }
+
+.stat-card.stat-success .stat-value { color: #059669 !important; }
+.stat-card.stat-info    .stat-value { color: #2563EB !important; }
+.stat-card.stat-purple  .stat-value { color: #7C3AED !important; }
+.stat-card.stat-warning .stat-value { color: #D97706 !important; }
+.stat-card.stat-danger  .stat-value { color: #E11D48 !important; }
+
+/* stats-grid */
+.stats-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)) !important;
+    gap: 12px !important;
+    margin-top: 18px;
+}
+
+/* ── 8. board-table：精致表格 ── */
+/* qingshuang：表格表头要有语义色 + 事件列优先展示 */
+.board-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+    table-layout: fixed;
+}
+.board-table colgroup col:first-child { width: 55%; }
+.board-table colgroup col:nth-child(2) { width: 30%; }
+.board-table colgroup col:last-child  { width: 15%; }
+.board-table thead th {
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    background: color-mix(in srgb, var(--board-color, #2563EB) 7%, white);
+    color: var(--board-color, #2563EB);
+    border-bottom: 2px solid var(--board-color, #2563EB);
+    text-align: left;
+    white-space: nowrap;
+}
+.board-table tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--color-border-light);
+    vertical-align: top;
+    line-height: 1.6;
+    font-size: 13px !important;
+    word-break: break-word;
+}
+.board-table tbody tr:last-child td { border-bottom: none; }
+.board-table tbody tr:hover { background: color-mix(in srgb, var(--board-color, #2563EB) 3%, white); }
+.board-table tbody td:last-child { white-space: nowrap; font-size: 12px; text-align: center; }
+
+/* table-wrap 卡片化 */
+.table-wrap {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--color-border-light);
+    margin: 16px 0;
+}
+
+/* ── 9. callout 升级 ── */
+.callout {
+    border-left-width: 4px !important;
+    padding: 14px 20px !important;
+    border-radius: 0 var(--radius-md) var(--radius-md) 0 !important;
+    margin: 20px 0 !important;
+    font-size: 14px !important;
+    line-height: 1.75 !important;
+    background: #FAFAFA;
+}
+.callout strong { color: #1C1917; font-weight: 700; }
+.callout-purple  { background: rgba(124,58,237,.04)  !important; border-color: #7C3AED !important; }
+.callout-info    { background: rgba(37,99,235,.04)   !important; border-color: #2563EB !important; }
+.callout-success { background: rgba(5,150,105,.04)   !important; border-color: #059669 !important; }
+.callout-warning { background: rgba(217,119,6,.04)   !important; border-color: #D97706 !important; }
+.callout-danger  { background: rgba(225,29,72,.04)   !important; border-color: #E11D48 !important; }
+
+/* ── 10. 日报索引卡片 ── */
+.daily-item {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+    background: #fff;
+    border-radius: var(--radius-md);
+    padding: 14px 18px !important;
+    margin-bottom: 10px !important;
+    box-shadow: var(--shadow-card);
+    border-left: 3px solid #2563EB;
+    transition: box-shadow 200ms cubic-bezier(0.4,0,0.2,1);
+}
+.daily-item:hover { box-shadow: 0 4px 16px rgba(0,0,0,.09); }
+.daily-item-date {
+    flex-shrink: 0;
+    min-width: 72px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: #2563EB !important;
+    line-height: 1.5;
+}
+.daily-item-link {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #1C1917 !important;
+    text-decoration: none !important;
+    line-height: 1.4;
+}
+.daily-item-link:hover { color: #2563EB !important; }
+.daily-item-kw {
+    font-size: 11px !important;
+    color: #78716C !important;
+    margin-top: 3px;
+    line-height: 1.5;
+}
+
+/* ── 11. 宏观叙事区：callout 包装 ── */
+section#narrative p {
+    font-size: 15px !important;
+    line-height: 1.8 !important;
+    color: #57534E !important;
+    max-width: 65ch;
+}
+section#narrative .callout { margin-bottom: 16px !important; }
+
+/* ── 12. 了解更多区域增强 ── */
+.learn-more-section,
+div[class*="learn-more"] {
+    margin-top: 56px;
+    padding: 32px 36px;
+    background: linear-gradient(135deg, rgba(37,99,235,.04) 0%, rgba(124,58,237,.04) 100%);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(37,99,235,.12);
+    text-align: center;
+}
+
+/* ── 13. footer ── */
+.doc-footer {
+    margin-top: 64px;
+    padding: 48px 0 32px;
+    text-align: center;
+    border-top: 1px solid var(--color-border-light);
+}
+.doc-footer .footer-brand {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1C1917;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+}
+.doc-footer .footer-desc {
+    font-size: 13px;
+    color: #78716C;
+    line-height: 1.7;
+    max-width: 480px;
+    margin: 0 auto 24px;
+}
+.doc-footer .footer-divider {
+    width: 24px;
+    height: 1px;
+    background: var(--color-border);
+    margin: 0 auto 24px;
+}
+.doc-footer .footer-home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 28px;
+    background: #1C1917;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #FFFFFF;
+    text-decoration: none;
+    transition: all .2s ease;
+    letter-spacing: 0.01em;
+}
+.doc-footer .footer-home-btn:hover {
+    background: #2563EB;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(37,99,235,0.25);
+}
+.doc-footer .footer-home-btn svg {
+    opacity: 0.7;
+}
+.doc-footer .footer-meta {
+    margin-top: 32px;
+    font-size: 12px;
+    color: #A8A29E;
+    letter-spacing: 0.02em;
+}
+.doc-footer a { color: inherit; text-decoration: none; }
+.doc-footer a:hover { color: #2563EB; }
+
+/* ── 14. 内容区宽度优化（sidebar 228px → 减小到 200px） ── */
+:root { --sidebar-width: 200px; }
+.sidebar-nav .toc-link {
+    font-size: 12px !important;
+    padding: 5px 10px !important;
+    line-height: 1.45;
+    color: #78716C;
+}
+.sidebar-nav .toc-link:hover,
+.sidebar-nav .toc-link.active { color: #2563EB; background: rgba(37,99,235,.06); }
+.content-inner {
+    padding: 32px 48px 120px !important;
+}
+
+/* ── 15. 无障碍：焦点环（qingshuang 规范）── */
+a:focus-visible, button:focus-visible {
+    outline: 2px solid #059669;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px rgba(5,150,105,.12);
+}
+:focus:not(:focus-visible) { outline: none; }
+
+/* ── 16. 行宽限制（qingshuang: 65ch，防阅读疲劳）── */
+.news-card-desc, .news-card-why, p:not(.header-meta), .callout,
+.insight-card p {
+    max-width: 65ch;
+}
+
+/* ── 17. 微交互 prefers-reduced-motion ── */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* ── 18. 响应式（移动优先，qingshuang 断点规范）── */
+/* < 768px */
+@media (max-width: 767px) {
+    .sidebar-nav { display: none !important; }
+    .doc-header { padding: 28px 20px 24px !important; border-radius: 0; }
+    .doc-header .header-title { font-size: 24px !important; }
+    .content-inner { padding: 16px 16px 80px !important; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+    section > h2 { font-size: 18px !important; }
+    .stat-value { font-size: 20px !important; }
+    .daily-item { flex-direction: column; gap: 6px; }
+    .board-table { font-size: 12px; }
+    .board-table thead th, .board-table tbody td { padding: 8px 10px; }
+    p, .news-card-desc { font-size: 14px !important; max-width: 100%; }
+}
+/* 768-1023px 平板：3列 stat */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .stats-grid { grid-template-columns: repeat(3, 1fr) !important; }
+    .content-inner { padding: 24px 32px 100px !important; }
+}
+/* > 1024px 桌面：4列 stat */
+@media (min-width: 1024px) {
+    .stats-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)) !important; }
+}
+
+/* ============================================================
+   宽度对齐系统 (2026-06-30)
+   目标：所有章节内容在同一个 960px 宽度容器内对齐
+   ============================================================ */
+
+/* 统一内容区最大宽度 */
+:root {
+    --content-max: 960px;
+    --sidebar-width: 200px;
+}
+
+/* content-inner：统一容器（覆盖之前零散定义） */
+.content-inner {
+    width: 100% !important;
+    max-width: var(--content-max) !important;
+    padding: 32px 44px 120px !important;
+    box-sizing: border-box;
+}
+
+/* doc-header：背景全宽，内容对齐 960px */
+/* 移除 header 的 border-radius，让它可以全宽铺展 */
+/* 内容通过 padding 约束在 content-inner 的宽度内 */
+.doc-header {
+    /* 让 header 和 section 等宽，都在 content-inner 内 */
+    width: 100%;
+    box-sizing: border-box;
+}
+/* subtitle max-width 对齐（去掉硬编码 700px） */
+.doc-header > div[style*="color:var(--color-text-muted)"] {
+    max-width: 100% !important;
+}
+
+/* 所有 section 统一宽度 */
+section {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* table-wrap、stats-grid、daily-index 统一全宽 */
+.table-wrap,
+.stats-grid,
+.daily-index,
+.weekly-news-card,
+.insight-card {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* 内容行宽：正文段落 65ch，但容器本身全宽 */
+/* 这样卡片/表格撑满，只有纯文字段落控制行宽 */
+section > p,
+.narrative-text {
+    max-width: 65ch;
+}
+/* 清除之前错误地给 callout 加了 65ch 的 max-width */
+.callout,
+.news-card-desc,
+.news-card-why,
+.weekly-news-card p,
+.insight-card p {
+    max-width: none !important;
+}
+
+/* 桌面：内容区 padding 44px 两侧 */
+@media (min-width: 1024px) {
+    .content-inner {
+        padding: 32px 44px 120px !important;
+    }
+}
+/* 平板 768-1023px */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .content-inner {
+        padding: 24px 32px 100px !important;
+    }
+}
+/* 移动端 */
+@media (max-width: 767px) {
+    .content-inner {
+        padding: 16px 16px 80px !important;
+    }
+    .doc-header {
+        border-radius: 0 !important;
+    }
+}
+
+/* ============================================================
+   表格溢出修复 (2026-06-30 #fix-overflow)
+   根因：.table-wrap { overflow: hidden } 覆盖了 overflow-x: auto
+   ============================================================ */
+
+/* 恢复 table-wrap 横向滚动，避免内容截断 */
+.table-wrap {
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ============================================================
+   表格布局作用域修复 (2026-08-25 #fix-board-table-scope)
+   根因：旧规则用裸 .board-table 把 table-layout:auto + 首列 nowrap
+        无差别应用到所有表格，污染了「事件表」（3列/含colgroup/首列为长文本），
+        导致事件列被强制不换行、行高被撑到 ~187px、卡片中间大片空白。
+   策略：
+   - 事件表（有 <colgroup> 定义列宽 55/30/15）→ 恢复 table-layout:fixed，
+     让 colgroup 生效、首列长文本自由换行填满列宽。
+   - overview / vocab 表（无 <colgroup>，首列为短词）→ 仅对这类表启用
+     table-layout:auto + 首列 nowrap，用 :not(:has(colgroup)) 精确限定作用域。
+   :has() 不支持的旧浏览器会回退到默认安全态（fixed），事件表仍正确。
+   ============================================================ */
+
+/* 事件表：含 colgroup，恢复 fixed 让列宽定义生效，首列长文本自由换行 */
+.board-table:has(colgroup) {
+    table-layout: fixed !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+.board-table:has(colgroup) thead th,
+.board-table:has(colgroup) tbody td {
+    white-space: normal !important;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    width: auto;  /* 覆盖旧的 width:1%，宽度交给 colgroup */
+}
+
+/* 默认安全态（无 colgroup 或 :has 不支持时）：宽度自适应，允许换行 */
+.board-table {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+.board-table thead th,
+.board-table tbody td {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+/* overview / vocab 表：无 colgroup，首列为短词 → auto 布局 + 首列 nowrap */
+.board-table:not(:has(colgroup)) {
+    table-layout: auto !important;
+}
+.board-table:not(:has(colgroup)) thead th:first-child,
+.board-table:not(:has(colgroup)) tbody td:first-child {
+    white-space: nowrap;
+    width: 1%;  /* 收缩到内容最小宽度 */
+}
+.board-table:not(:has(colgroup)) thead th:not(:first-child),
+.board-table:not(:has(colgroup)) tbody td:not(:first-child):not(:last-child) {
+    white-space: normal;
+    word-break: break-word;
+}
+
+/* content-inner：用 box-sizing + overflow-x hidden 防止整体溢出 */
+.content-inner {
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+}
+
+/* section 内所有元素约束在容器内 */
+section > * {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   内容细节修复 (2026-06-30 round-5)
+   ============================================================ */
+
+/* 1. callout 内 strong：更明显的加粗 + 颜色 */
+.callout strong {
+    font-weight: 800 !important;
+    color: #1C1917 !important;
+    letter-spacing: -.01em;
+}
+.callout-purple strong { color: #5B21B6 !important; }
+.callout-info    strong { color: #1D4ED8 !important; }
+.callout-success strong { color: #047857 !important; }
+.callout-warning strong { color: #B45309 !important; }
+.callout-danger  strong { color: #BE123C !important; }
+
+/* 2. 深度洞察 块：turning_point/paradox/takeaway 左边条 + 序号标题 */
+#linkinsight .callout {
+    font-size: 14px !important;
+    line-height: 1.8 !important;
+}
+
+/* 3. 词汇表/overview（无 colgroup）：术语列加粗更醒目，出处列更精致 */
+.board-table:not(:has(colgroup)) tbody td:first-child {
+    font-weight: 700 !important;
+    color: #1C1917 !important;
+}
+.board-table:not(:has(colgroup)) tbody td:last-child {
+    color: #78716C;
+    font-size: 12px !important;
+}
+
+/* 4. 来源列文字不截断 */
+.board-table tbody td:nth-child(2) {
+    color: #57534E;
+    font-size: 13px !important;
+    line-height: 1.6;
+}
+
+/* 5. 宏观叙事：block 间有足够间距 */
+#narrative .callout + .callout {
+    margin-top: 14px !important;
+}
+
+/* 6. 日报索引链接标题：更像标题 */
+.daily-item-link {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #1C1917 !important;
+    line-height: 1.45;
+    display: block;
+    margin-bottom: 3px;
+    transition: color 150ms ease;
+}
+.daily-item-link:hover { color: #2563EB !important; text-decoration: none; }
+
+
+
+/* ===== 68ch行宽限制（容器100%，文字68ch）===== */
+.news-card-desc, .news-card-why, .insight-card p,
+.content-paragraph, .callout > p,
+.daily-item-kw, .doc-footer p {
+  max-width: 68ch;
+}
+
+/* ===== stats-grid自适应列数（支持4/5卡）===== */
+.stats-grid {
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+</style>
+</head>
+<body>
+<a class="skip-to-content" href="#main-content">跳到主内容</a>
+<div class="layout-wrapper">
+<nav class="sidebar-nav" id="sidebar" aria-label="目录导航">
+<div class="sidebar-doc-title">AI 周报 2026-W48</div>
+<div class="toc-section"><div class="toc-group-label">目录</div>
+<a href="#overview" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> 本周概览</a>
+<a href="#top5" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.83-1 .83s-1-.28-1-.83v-2.34"/><path d="M14 14.66V17c0 .55.47.83 1 .83s1-.28 1-.83v-2.34"/><line x1="12" y1="3" x2="12" y2="14"/><path d="M6 4v5a6 6 0 0 0 12 0V4"/></svg> Top 5 事件</a>
+<a href="#insight" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> 周度洞察</a>
+<a href="#linkinsight" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 3.4 2.1 6.3 5 7.5V22h6v-4.5c2.9-1.2 5-4.1 5-7.5a8 8 0 0 0-8-8z"/><line x1="12" y2="12" x2="12" y2="18"/></svg> 深度洞察</a>
+<a href="#llm" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 3.4 2.1 6.3 5 7.5V22h6v-4.5c2.9-1.2 5-4.1 5-7.5a8 8 0 0 0-8-8z"/><line x1="12" y2="12" x2="12" y2="18"/></svg> 大模型本周动态</a>
+<a href="#coding" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> AI Coding本周动态</a>
+<a href="#app" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> AI应用本周动态</a>
+<a href="#industry" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20V8l-6 4V4l-6 4V2L2 10v10z"/></svg> AI行业本周动态</a>
+<a href="#enterprise" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></svg> 企业AI转型本周动态</a>
+<a href="#dailyindex" class="toc-link"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y2="4" x2="16" y2="1"/><line x1="8" y2="4" x2="8" y2="1"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 日报索引</a>
+<a href="#vocab" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> 技术词汇</a>
+<a href="#narrative" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.6 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.6 2 5 2c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.6 2 5 2c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg> 宏观叙事</a>
+</div>
+<div class="reading-progress-wrap"><div class="reading-progress-label">阅读进度</div><div class="reading-progress-track"><div class="reading-progress-fill" id="readingProgress"></div></div></div>
+</nav>
+<button class="sidebar-collapse-btn" id="collapseBtn" title="折叠导航" aria-label="折叠导航">«</button>
+<main class="content-area" id="main-content">
+<div class="content-inner">
+<header class="doc-header">
+  <div class="header-badge">AI INSIGHT · WEEKLY REPORT · 48</div>
+  <h1 class="header-title">AI 周报 2026年第48周</h1>
+  <div style="clear:both;display:block;width:100%;font-size:var(--text-sm-md,13px);color:var(--color-text-muted);margin-top:14px;margin-bottom:16px;line-height:1.8;max-width:100%;letter-spacing:0.01em;">机器验证数学·公市定价破发·国产算力闭环·模型内化治理</div>
+  <p class="header-meta"><span><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="4"/><line x1="8" y1="2" x2="8" y2="4"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 11/23-11/29</span><span><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/></svg> 覆盖7天日报 · 5板块</span><span><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> 海外+国内</span></p>
+</header>
+<section id="overview">
+<div class="doc-chapter-label animate-on-scroll">概览</div>
+<h2 class="animate-on-scroll"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> 本周概览</h2>
+<div class="table-wrap animate-on-scroll">
+<table class="board-table" style="--board-color:var(--color-success);">
+<thead><tr><th>维度</th><th>周度信号</th></tr></thead>
+<tbody><tr><td style="font-weight:600;white-space:nowrap;">大模型</td><td>黎曼猜想Lean证明通过MIT+滑铁卢独立验证；OpenAI宣称ω=9/4；GPT-6独立完成蛋白设计；GLM-5.4循环Transformer开源</td></tr>
+<tr><td style="font-weight:600;white-space:nowrap;">AI Coding</td><td>Claude Ship把PR变成公共状态层；Codex驱动的Performance Factory三个月1700次调查；JetBrains调查96%开发者已用AI编程</td></tr>
+<tr><td style="font-weight:600;white-space:nowrap;">AI 应用</td><td>Claude插件体系10000+上线；豆包「小豆」邀请制公测一码难求；Figma Agent全面开放；Epochal 90天搭出30年Time Portal</td></tr>
+<tr><td style="font-weight:600;white-space:nowrap;">AI 行业</td><td>Anthropic IPO首日破发14%；英伟达暂停东南亚四国交付；英国央行警告4万亿美元AI融资风险；具身智能融资缩水近三分之二</td></tr>
+<tr><td style="font-weight:600;white-space:nowrap;">企业AI转型</td><td>腾讯全员推混元HY4、非技术岗外部模型额度降至10%；IBM+微软打包6000+预置智能体；蔚来上线7500个Agent、290万实例</td></tr>
+</tbody>
+</table></div>
+</section>
+<section id="top5">
+<div class="doc-chapter-label animate-on-scroll">Top 5</div>
+<h2 class="animate-on-scroll"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.83-1 .83s-1-.28-1-.83v-2.34"/><path d="M14 14.66V17c0 .55.47.83 1 .83s1-.28 1-.83v-2.34"/><line x1="12" y1="3" x2="12" y2="14"/><path d="M6 4v5a6 6 0 0 0 12 0V4"/></svg> 本周 Top 5 事件</h2>
+<div class="weekly-news-card animate-on-scroll" style="border-left:4px solid var(--color-purple);background:var(--color-bg-card);border-radius:var(--radius-md);padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow-card);transition:box-shadow .2s,transform .2s;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+    <span style="background:var(--color-purple);color:#fff;font-size:var(--text-xs,11px);font-weight:700;padding:2px 8px;border-radius:var(--radius-full);letter-spacing:.05em;">TOP 1</span>
+    <span style="font-size:var(--text-sm,12px);color:var(--color-text-muted);font-weight:500;">机器验证</span>
+  </div>
+  <div class="news-card-title" style="font-size:var(--text-lg,17px);font-weight:700;color:var(--color-text-primary);line-height:1.4;margin-bottom:8px;">黎曼猜想7.6万行Lean证明通过MIT与滑铁卢两组独立验证，六种检查器全过</div>
+  <div class="news-card-meta" style="margin-bottom:10px;"><span class="meta-item"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y2="4" x2="16" y2="1"/><line x1="8" y2="4" x2="8" y2="1"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 11/23-11/29</span><span class="meta-divider">·</span><a href="https://www.qbitai.com/2026/11/513484.html" target="_blank" class="meta-link"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> 量子位</a></div>
+  <div class="news-card-desc" style="font-size:var(--text-base,14px);color:var(--color-text-secondary);line-height:1.7;margin-bottom:12px;">11月28日消息，黎曼猜想的7.6万行Lean形式化证明通过MIT与滑铁卢大学两组团队的独立验证，六种不同检查器全部通过。这意味着证明的正确性不再依赖少数评审者的判断，而是落在一个可以被任何人重跑的机械检验流程上。</div>
+  <div style="background:color-mix(in srgb,var(--color-purple) 6%,white);border-radius:var(--radius-sm);padding:10px 14px;border-left:3px solid var(--color-purple);">
+    <div style="font-size:var(--text-xs,11px);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--color-purple);margin-bottom:4px;">关键判断</div>
+    <div class="news-card-why" style="font-size:var(--text-sm-md,13px);line-height:1.7;color:var(--color-text-primary);">关键判断：这是本周最重要的方法论转折——AI产出的数学结论第一次走完「形式化→机器验证→多方独立复现」的完整闭环，而不是停留在「AI宣称证明了什么」。这个闭环一旦成为惯例，评审的瓶颈会从「谁看得懂」变成「谁能写出形式化规格」，而后者恰恰是AI最擅长的部分。对从业者的含义：在未来两年，任何高价值的推理型Agent产品，都需要自带一条可被第三方执行的验证链，否则无法进入严肃决策场景。</div>
+  </div>
+</div>
+<div class="weekly-news-card animate-on-scroll" style="border-left:4px solid var(--color-danger);background:var(--color-bg-card);border-radius:var(--radius-md);padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow-card);transition:box-shadow .2s,transform .2s;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+    <span style="background:var(--color-danger);color:#fff;font-size:var(--text-xs,11px);font-weight:700;padding:2px 8px;border-radius:var(--radius-full);letter-spacing:.05em;">TOP 2</span>
+    <span style="font-size:var(--text-sm,12px);color:var(--color-text-muted);font-weight:500;">公市定价</span>
+  </div>
+  <div class="news-card-title" style="font-size:var(--text-lg,17px);font-weight:700;color:var(--color-text-primary);line-height:1.4;margin-bottom:8px;">Anthropic IPO首日破发跌14%：创始人套现逾5.6亿美元，私募共识第一次接受公开检验</div>
+  <div class="news-card-meta" style="margin-bottom:10px;"><span class="meta-item"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y2="4" x2="16" y2="1"/><line x1="8" y2="4" x2="8" y2="1"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 11/23-11/29</span><span class="meta-divider">·</span><a href="https://wallstreetcn.com/livenews/3205278" target="_blank" class="meta-link"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> 华尔街见闻</a></div>
+  <div class="news-card-desc" style="font-size:var(--text-base,14px);color:var(--color-text-secondary);line-height:1.7;margin-bottom:12px;">11月25日，Anthropic登陆纳斯达克首日即破发，收跌约14%，创始团队同期套现逾5.6亿美元。这与上周私募轮次里被反复引用的高估值形成了直接落差——同一家公司，在私市与公市获得了两个相差明显的定价。</div>
+  <div style="background:color-mix(in srgb,var(--color-danger) 6%,white);border-radius:var(--radius-sm);padding:10px 14px;border-left:3px solid var(--color-danger);">
+    <div style="font-size:var(--text-xs,11px);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--color-danger);margin-bottom:4px;">关键判断</div>
+    <div class="news-card-why" style="font-size:var(--text-sm-md,13px);line-height:1.7;color:var(--color-text-primary);">关键判断：破发本身不说明AI不行，它说明「私募共识」和「公开市场定价」是两套不同的定价函数。私市允许用未来想象折现，公市要求用当季收入说话，而首日交易就是两个函数第一次对账。对从业者的含义：接下来一年，融资叙事的说服力会明显让位于单位经济模型；同时创始人套现与破发同期发生，会让2027年AI公司的人才与投资人预期管理变得更难，这不是财务问题而是组织问题。</div>
+  </div>
+</div>
+<div class="weekly-news-card animate-on-scroll" style="border-left:4px solid var(--color-success);background:var(--color-bg-card);border-radius:var(--radius-md);padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow-card);transition:box-shadow .2s,transform .2s;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+    <span style="background:var(--color-success);color:#fff;font-size:var(--text-xs,11px);font-weight:700;padding:2px 8px;border-radius:var(--radius-full);letter-spacing:.05em;">TOP 3</span>
+    <span style="font-size:var(--text-sm,12px);color:var(--color-text-muted);font-weight:500;">算力自主</span>
+  </div>
+  <div class="news-card-title" style="font-size:var(--text-lg,17px);font-weight:700;color:var(--color-text-primary);line-height:1.4;margin-bottom:8px;">中国电信用8192张昇腾910C训出2850亿参数Xing4.1-Preview，权重与32页训练手册同步开源</div>
+  <div class="news-card-meta" style="margin-bottom:10px;"><span class="meta-item"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y2="4" x2="16" y2="1"/><line x1="8" y2="4" x2="8" y2="1"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 11/23-11/29</span><span class="meta-divider">·</span><a href="https://www.qbitai.com/2026/11/513535.html" target="_blank" class="meta-link"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> 量子位</a></div>
+  <div class="news-card-desc" style="font-size:var(--text-base,14px);color:var(--color-text-secondary);line-height:1.7;margin-bottom:12px;">11月28日，中国电信公开Xing4.1-Preview：2850亿参数，在8192张昇腾910C上完成训练，模型权重与一份32页的训练手册同步开源。手册覆盖了并行策略、失败恢复与精度对齐的具体做法。</div>
+  <div style="background:color-mix(in srgb,var(--color-success) 6%,white);border-radius:var(--radius-sm);padding:10px 14px;border-left:3px solid var(--color-success);">
+    <div style="font-size:var(--text-xs,11px);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--color-success);margin-bottom:4px;">关键判断</div>
+    <div class="news-card-why" style="font-size:var(--text-sm-md,13px);line-height:1.7;color:var(--color-text-primary);">关键判断：开放权重早已不新鲜，开放「怎么训出来的」才是本周的新东西。32页训练手册把国产算力集群从「能跑通」推进到「别人能复现」，这直接决定国产算力能否形成工程共识而不是个案。对从业者的含义：国产算力的选型评估可以从「跑分是否够用」转向「失败模式是否已知」，因为已知的失败模式才是可控的成本；这也是同周英伟达收紧东南亚交付时，国内团队少有的确定性来源。</div>
+  </div>
+</div>
+<div class="weekly-news-card animate-on-scroll" style="border-left:4px solid var(--color-info);background:var(--color-bg-card);border-radius:var(--radius-md);padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow-card);transition:box-shadow .2s,transform .2s;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+    <span style="background:var(--color-info);color:#fff;font-size:var(--text-xs,11px);font-weight:700;padding:2px 8px;border-radius:var(--radius-full);letter-spacing:.05em;">TOP 4</span>
+    <span style="font-size:var(--text-sm,12px);color:var(--color-text-muted);font-weight:500;">科学宣称</span>
+  </div>
+  <div class="news-card-title" style="font-size:var(--text-lg,17px);font-weight:700;color:var(--color-text-primary);line-height:1.4;margin-bottom:8px;">OpenAI宣称证明矩阵乘法指数ω恰为9/4，上下界合拢；同周第三份AI数学预印本仍待学界确认</div>
+  <div class="news-card-meta" style="margin-bottom:10px;"><span class="meta-item"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y2="4" x2="16" y2="1"/><line x1="8" y2="4" x2="8" y2="1"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 11/23-11/29</span><span class="meta-divider">·</span><a href="https://www.chinaz.com/ainews/32564.shtml" target="_blank" class="meta-link"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> 站长之家</a></div>
+  <div class="news-card-desc" style="font-size:var(--text-base,14px);color:var(--color-text-secondary);line-height:1.7;margin-bottom:12px;">11月27日，OpenAI宣称证明了矩阵乘法指数ω恰为9/4，上下界因此合拢。同一周内已有三份AI产出的数学预印本公开，但机器验证与学界正式确认之间仍隔着同行评审这一关。</div>
+  <div style="background:color-mix(in srgb,var(--color-info) 6%,white);border-radius:var(--radius-sm);padding:10px 14px;border-left:3px solid var(--color-info);">
+    <div style="font-size:var(--text-xs,11px);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--color-info);margin-bottom:4px;">关键判断</div>
+    <div class="news-card-why" style="font-size:var(--text-sm-md,13px);line-height:1.7;color:var(--color-text-primary);">关键判断：把它和黎曼猜想那条放在一起看才有意义——同样是一周内的AI数学成果，一条走完了独立验证，一条还停在宣称阶段。这个反差本身就是本周最清晰的方法论分层：「机器可验证」正在成为区分可信结论与公告的唯一硬标准。对从业者的含义：面对AI产出的技术结论，先问「有没有可执行的检验」，再问「有多重要」——顺序反了就会被叙事牵着走。</div>
+  </div>
+</div>
+<div class="weekly-news-card animate-on-scroll" style="border-left:4px solid var(--color-warning);background:var(--color-bg-card);border-radius:var(--radius-md);padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow-card);transition:box-shadow .2s,transform .2s;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+    <span style="background:var(--color-warning);color:#fff;font-size:var(--text-xs,11px);font-weight:700;padding:2px 8px;border-radius:var(--radius-full);letter-spacing:.05em;">TOP 5</span>
+    <span style="font-size:var(--text-sm,12px);color:var(--color-text-muted);font-weight:500;">模型内化</span>
+  </div>
+  <div class="news-card-title" style="font-size:var(--text-lg,17px);font-weight:700;color:var(--color-text-primary);line-height:1.4;margin-bottom:8px;">腾讯全公司推混元HY4，12月起非技术岗外部模型额度降至10%</div>
+  <div class="news-card-meta" style="margin-bottom:10px;"><span class="meta-item"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y2="4" x2="16" y2="1"/><line x1="8" y2="4" x2="8" y2="1"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 11/23-11/29</span><span class="meta-divider">·</span><a href="https://www.leiphone.com/category/zaobao/VrpGC0c4wtt3NcEi.html" target="_blank" class="meta-link"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> 雷峰网</a></div>
+  <div class="news-card-desc" style="font-size:var(--text-base,14px);color:var(--color-text-secondary);line-height:1.7;margin-bottom:12px;">11月27日消息，腾讯在全公司范围推广自研混元HY4，并计划自12月起把非技术岗使用外部模型的额度压到10%。这不是一次技术发布，而是一次采购与权限制度的调整：模型选择权被从个人手里收回到组织层面。</div>
+  <div style="background:color-mix(in srgb,var(--color-warning) 6%,white);border-radius:var(--radius-sm);padding:10px 14px;border-left:3px solid var(--color-warning);">
+    <div style="font-size:var(--text-xs,11px);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--color-warning);margin-bottom:4px;">关键判断</div>
+    <div class="news-card-why" style="font-size:var(--text-sm-md,13px);line-height:1.7;color:var(--color-text-primary);">关键判断：这是国内大厂第一次用「额度」这种硬约束把模型内化落地，它的真正意义在于承认了AI成本已经大到需要制度管理，而不是发个账号就算完成AI转型。对从业者的含义：如果这种模式扩散，企业AI的成本结构会从「按token付费」转向「自建算力摊销+外部模型兜底」，那么AI生产力团队的KPI也必须从「用得多」改成「单位任务成本降了多少」——同周DeepSeek上线逐轮Token账单，正是同一件事的另一面。</div>
+  </div>
+</div>
+
+</section>
+<section id="insight">
+<div class="doc-chapter-label animate-on-scroll">洞察</div>
+<h2 class="animate-on-scroll"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> 周度洞察</h2>
+<div class="animate-on-scroll" style="background:var(--color-bg-card);border-radius:var(--radius-md);padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow-card);border-left:4px solid #7C3AED;">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+    <span style="background:#7C3AED;color:#fff;font-size:var(--text-xs,11px);font-weight:700;padding:2px 8px;border-radius:var(--radius-full);">洞察一</span>
+  </div>
+  <div style="font-size:var(--text-md,16px);font-weight:700;color:var(--color-purple);line-height:1.4;margin-bottom:10px;">机器验证成为AI成果的新裁判：从「谁说得对」到「谁能被重跑」</div>
+  <p style="font-size:var(--text-base,14px);color:var(--color-text-secondary);line-height:1.8;margin:0;">本周出现了三份AI产出的数学成果，但只有一份走完验证流程。黎曼猜想的7.6万行Lean证明通过MIT与滑铁卢两组独立验证、六种检查器全过；OpenAI把矩阵乘法指数确定为9/4的宣称仍待评审；另一份预印本同样停在公告阶段。
+
+这个反差揭示的是一条正在成形的评价规则：AI产出的高价值结论会分成「已机器验证」和「未验证宣称」两类，而市场、评审与采购会迅速学会只看前者。这与过去十年AI成果评价依赖专家共识的模式完全不同——共识可以被影响力推动，检查器不能。
+
+对产品团队的直接后果：如果你的Agent输出会进入严肃决策，交付物里必须包含可执行的检验步骤，否则它提供的只是效率，不是可信度。这也是验证链会成为下一代Agent产品差异化来源的原因。</p>
+  
+</div>
+<div class="animate-on-scroll" style="background:var(--color-bg-card);border-radius:var(--radius-md);padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow-card);border-left:4px solid #2563EB;">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+    <span style="background:#2563EB;color:#fff;font-size:var(--text-xs,11px);font-weight:700;padding:2px 8px;border-radius:var(--radius-full);">洞察二</span>
+  </div>
+  <div style="font-size:var(--text-md,16px);font-weight:700;color:var(--color-info);line-height:1.4;margin-bottom:10px;">破发14%不是否定，是定价函数换了：私募共识与公开市场的第一次对账</div>
+  <p style="font-size:var(--text-base,14px);color:var(--color-text-secondary);line-height:1.8;margin:0;">Anthropic首日破发跌14%，创始人同期套现逾5.6亿美元。把它和上周私募轮次的估值叙事放在一起看，会发现这不是一次估值回调，而是两套定价逻辑第一次被迫对账——私市用未来想象折现，公市用当季收入说话。
+
+同周的三条辅证指向同一方向：英国央行提示大型科技公司AI相关债务与表外承诺已超4万亿美元；具身智能一级市场10月融资额较高点缩水近三分之二，VC转向量子与聚变；Dell的AI服务器积压订单创1323亿美元新高，但股价较9月高点仍跌去近一半。需求在涨，估值在跌——这是典型的「实物交付被认可、叙事溢价被剥离」。
+
+对从业者的含义：未来一年的融资与预算审批，单位经济模型的权重会明显超过技术故事。更现实的影响在组织侧：创始人套现与首日破发同期发生，会让2027年AI公司的人才保留与投资人预期管理变得更难。</p>
+  
+</div>
+<div class="animate-on-scroll" style="background:var(--color-bg-card);border-radius:var(--radius-md);padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow-card);border-left:4px solid #059669;">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+    <span style="background:#059669;color:#fff;font-size:var(--text-xs,11px);font-weight:700;padding:2px 8px;border-radius:var(--radius-full);">洞察三</span>
+  </div>
+  <div style="font-size:var(--text-md,16px);font-weight:700;color:var(--color-success);line-height:1.4;margin-bottom:10px;">国产算力的分水岭：从「能训练」到「能被复现」</div>
+  <p style="font-size:var(--text-base,14px);color:var(--color-text-secondary);line-height:1.8;margin:0;">中国电信用8192张昇腾910C训出2850亿参数Xing4.1-Preview，真正值得注意的不是参数规模，而是同步开源的32页训练手册——并行策略、失败恢复、精度对齐的做法全部公开。开放权重告诉大家「结果长什么样」，开放训练手册告诉大家「怎么才能再做一个」。
+
+同期还有两条同向信号：清昂智能联合华为昇腾发起万卡Token工厂计划，五年冲刺十万卡国产算力网络；商汤大装置Token工厂获信通院「全栈服务型·领先级」评级。国产算力正在从单点验证走向服务化供给。
+
+但对面是收紧的出口管制：英伟达要求戴尔、超微暂停向东南亚四国交付AI服务器，转口通道被压缩。这个组合意味着国产方案的机会窗口真实存在，但机会的兑现取决于失败模式能否被外部团队稳定重现——这正是训练手册比跑分更重要的原因。选型时应该先问「出问题时我知不知道怎么修」。</p>
+  
+</div>
+<div class="animate-on-scroll" style="background:var(--color-bg-card);border-radius:var(--radius-md);padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow-card);border-left:4px solid #D97706;">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+    <span style="background:#D97706;color:#fff;font-size:var(--text-xs,11px);font-weight:700;padding:2px 8px;border-radius:var(--radius-full);">洞察四</span>
+  </div>
+  <div style="font-size:var(--text-md,16px);font-weight:700;color:var(--color-warning);line-height:1.4;margin-bottom:10px;">模型内化元年：当模型选择权从个人收回到组织</div>
+  <p style="font-size:var(--text-base,14px);color:var(--color-text-secondary);line-height:1.8;margin:0;">腾讯宣布全公司推混元HY4、12月起非技术岗外部模型额度降至10%。这是国内大厂第一次用额度这种硬约束推进模型内化，本质是把AI从「员工自助工具」提升为「需要预算与权限管理的生产资源」。
+
+同周的成本侧信号完全同步：DeepSeek在网页与App端上线逐轮Token账单，每轮对话可看token与计费金额，计价口径对齐空闲时段价。一边压额度，一边把成本摊到每一轮对话——企业在做同一件事：让AI的消耗变得可见、可归因、可管理。
+
+对AI生产力团队的含义很直接：KPI要从「使用量」转向「单位任务成本与替代工时」，否则额度一收紧，之前靠用量堆出来的成绩会立刻失真。这也解释了为什么IBM与微软选择打包6000多个预置智能体——用开箱即用绕开企业自建的高成本，是另一种应对成本约束的路径。</p>
+  
+</div>
+<div class="animate-on-scroll" style="background:var(--color-bg-card);border-radius:var(--radius-md);padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow-card);border-left:4px solid #E11D48;">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+    <span style="background:#E11D48;color:#fff;font-size:var(--text-xs,11px);font-weight:700;padding:2px 8px;border-radius:var(--radius-full);">洞察五</span>
+  </div>
+  <div style="font-size:var(--text-md,16px);font-weight:700;color:var(--color-danger);line-height:1.4;margin-bottom:10px;">AI Coding的竞争轴转到「对结果负责」：PR成为公共状态层</div>
+  <p style="font-size:var(--text-base,14px);color:var(--color-text-secondary);line-height:1.8;margin:0;">Claude Ship 把工作流拆成审查、修复、审批三个组件，让PR成为团队共享的状态层而不是个人提交动作；OpenAI的Performance Factory用Codex驱动性能回归追踪，三个月完成1700余次调查。两者都不是「代码写得更好」，而是「对工程后果负责」——这是AI Coding竞争轴的实质转移。
+
+同周的两份调查给出了这条路的代价：JetBrains调查近3万开发者，96%已用AI编程，但46%感到对代码的归属感下降；哈佛工作论文则指出代码写得更快的同时，智能体交付开始出现「失控」，业界呼吁明确责任边界。TabbyML 的实验提供了另一种想象：20个AI Agent组队优化Quickwit，4天跑350次实验，在ClickBench数据湖类超过公开最佳——当Agent能并行试错，人类的角色会从写代码转向定义验收标准。
+
+对研发组织的含义：AI Coding的治理重点正在从「工具准入」转向「责任归属与验收标准」。谁能把验收标准写成机器可判定的形式，谁就能真正把交付速度兑现成产能，而不是把风险转移到评审环节。</p>
+  
+</div>
+
+</section>
+<section id="linkinsight">
+<div class="doc-chapter-label animate-on-scroll">深度洞察</div>
+<h2 class="animate-on-scroll"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 3.4 2.1 6.3 5 7.5V22h6v-4.5c2.9-1.2 5-4.1 5-7.5a8 8 0 0 0-8-8z"/><line x1="12" y2="12" x2="12" y2="18"/></svg> 深度洞察</h2>
+<div class="callout callout-purple animate-on-scroll"><strong>本周真正的新闻不是某个模型更强，而是AI产出的结论第一次可以被机器独立裁决——同时，市场与企业开始用价格和额度为这项能力定价。</strong></div>
+<div class="callout callout-info animate-on-scroll" style="margin-top:16px;"><strong>转折点</strong><br>拐点发生在验证这一环。过去AI的成果评价依赖专家共识：有人相信、有人质疑，最后靠时间和影响力收敛。黎曼猜想7.6万行Lean证明通过两组独立验证与六种检查器，把这个过程替换成可重跑的机械流程。与此同时，Claude Ship让PR成为公共状态层、Performance Factory用1700余次调查追踪性能回归——工程领域的结论也在被同样的方式固化：不是谁说得好，而是谁能被复现。
+
+这个转向的深层含义是：AI的能力增长正在把「评价」从人类环节里剥离出来。一旦评价不再依赖人的判断，能力提升的传导速度会大幅加快，而「解释为什么对」的价值会下降，「证明这是对的」的价值会上升。</div>
+<div class="callout callout-info animate-on-scroll" style="margin-top:16px;"><strong>核心张力</strong><br>本周最扎眼的悖论是：技术验证能力达到年内最高点的同一周，商业验证给出了年内最冷的一次反馈。一边是黎曼证明通过独立验证、国产集群训出2850亿参数并开源训练手册、20个Agent组队4天跑350次实验；另一边是Anthropic首日破发14%、英国央行警告4万亿美元AI融资风险、具身智能融资缩水近三分之二。
+
+企业侧的分裂更具体：一份报告说55%的部署带来产出提升，另一份说19%完全没产生业务价值，而JetBrains的调查显示96%的开发者已经在用AI编程，却有46%感到对代码的归属感下降。这些数字并不矛盾——它们共同说明能力的可获得性已经普及，但价值的可核算性还没有建立。瓶颈不在模型，在度量与责任归属。</div>
+<div class="callout callout-info animate-on-scroll" style="margin-top:16px;"><strong>关键判断</strong><br>三条可执行的判断。一是给AI产出配验证链：任何进入严肃决策的AI结论，交付物里必须包含可被第三方重跑的检验步骤，否则它只是效率工具，不是可信来源。二是把成本核算建在额度之前：腾讯压额度、DeepSeek上逐轮账单，都在说明AI成本已经大到需要制度管理，先用量的团队会在第一次预算收紧时失去说服力。三是研发治理的重心前移到验收标准：当Agent开始对交付负责，人类的核心工作从写代码变成把验收标准写成机器可判定的形式——这件事做不好，AI Coding带来的速度只会转移到评审环节的积压里。</div>
+</section>
+<section id="watchlist">
+<div class="doc-chapter-label animate-on-scroll">下周关注</div>
+<h2 class="animate-on-scroll"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> 下周关注</h2>
+<div class="callout callout-success animate-on-scroll"><ul style="margin:0;padding-left:20px;line-height:2;"><li>黎曼猜想证明的开源复现进展：第三方团队能否在自有环境下重跑全部7.6万行Lean代码，决定「机器验证」能否成为AI科研成果的通用准入门槛</li><li>Anthropic上市后首份季报（预计2027年2月）：破发后的ARR增速与毛利率修正幅度，将成为整个基础模型层公开定价的新锚点</li><li>英伟达对东南亚四国交付暂停的执行细则：转口通道认定标准会不会扩大到更多区域，直接影响2027年上半年的算力采购排期</li><li>腾讯12月外部模型额度新政的实际执行口径：技术岗与非技术岗的界线如何划定，会成为其他大厂模型内化政策的参照模板</li><li>中国电信Xing4.1训练手册的社区复现结果：国产算力集群的失败模式能否被外部团队稳定重现，决定国产方案能否进入严肃选型清单</li></ul></div>
+</section>
+<section id="llm" style="--section-color:var(--color-success);margin-top:40px;padding-top:32px;border-top:2px solid color-mix(in srgb,#059669 15%,var(--color-border-light));">
+<div class="doc-chapter-label animate-on-scroll" style="color:var(--color-success);background:color-mix(in srgb,#059669 8%,white);display:inline-block;padding:2px 10px;border-radius:var(--radius-full);font-size:var(--text-xs,11px);">大模型</div>
+<h2 class="animate-on-scroll" style="color:var(--color-success);margin-top:10px;"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 3.4 2.1 6.3 5 7.5V22h6v-4.5c2.9-1.2 5-4.1 5-7.5a8 8 0 0 0-8-8z"/><line x1="12" y2="12" x2="12" y2="18"/></svg> 大模型本周动态</h2>
+<div class="callout callout-info animate-on-scroll" style="border-left-color:var(--color-success);">本周大模型的主线是「结论可验证化」与「发布节奏分化」。黎曼猜想的7.6万行Lean证明通过MIT与滑铁卢两组独立验证、六种检查器全过，AI数学成果第一次走完机器验证闭环；OpenAI宣称矩阵乘法指数确定为9/4、GPT-6独立设计出可结合药物靶点的真实蛋白，但前者仍停在宣称阶段，形成鲜明对照。发布侧出现结构性分层：中间层工具模型密集落地（Gemini 4 Neon、GLM-5.4循环Transformer），而前沿旗舰集体后移——路透消息指GLM-5.5错过11月、Kimi K4或推到2027年中。国产侧则是实打实的工程进展：中国电信以8192张昇腾910C训出2850亿参数Xing4.1-Preview并开源训练手册，摩尔线程夸娥套件v2.2.0支撑万卡万亿参数训练；同时DeepSeek把逐轮Token账单摆到用户面前，让成本第一次逐轮可见。</div>
+
+<div class="table-wrap animate-on-scroll">
+<table class="board-table" style="--board-color:var(--color-success);"><colgroup><col style="width:55%;"><col style="width:30%;"><col></colgroup><thead><tr><th>事件</th><th>来源</th><th>链接</th></tr></thead>
+<tbody><tr><td>黎曼猜想7.6万行Lean证明通过MIT与滑铁卢两组独立验证，六种检查器全过</td><td>量子位</td><td><a href="https://www.qbitai.com/2026/11/513484.html" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+<tr><td>中国电信8192张昇腾910C训出2850亿参数Xing4.1-Preview，权重与32页训练手册同步开源</td><td>量子位</td><td><a href="https://www.qbitai.com/2026/11/513535.html" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+<tr><td>OpenAI宣称证明矩阵乘法指数ω恰为9/4，上下界合拢；三份AI数学预印本同周公开仍待评审</td><td>站长之家</td><td><a href="https://www.chinaz.com/ainews/32564.shtml" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+<tr><td>路透：芯片管制写进发布日历，GLM-5.5错过11月、Kimi K4或推到2027年中</td><td>香港商报</td><td><a href="https://www.hkcd.com.hk/hkcdweb/content/2026/11/27/content_8787628.html" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+<tr><td>OpenAI证实GPT-6仅凭推理与代码设计出可结合药物靶点的真实蛋白</td><td>OpenAI News</td><td><a href="https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+<tr><td>DeepSeek网页与App端上线逐轮Token账单，计价口径对齐V4.1-Flash空闲时段价</td><td>量子位</td><td><a href="https://www.qbitai.com/2026/11/513305.html" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+</tbody></table></div>
+
+</section>
+<section id="coding" style="--section-color:var(--color-info);margin-top:40px;padding-top:32px;border-top:2px solid color-mix(in srgb,#2563EB 15%,var(--color-border-light));">
+<div class="doc-chapter-label animate-on-scroll" style="color:var(--color-info);background:color-mix(in srgb,#2563EB 8%,white);display:inline-block;padding:2px 10px;border-radius:var(--radius-full);font-size:var(--text-xs,11px);">AI Coding</div>
+<h2 class="animate-on-scroll" style="color:var(--color-info);margin-top:10px;"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> AI Coding本周动态</h2>
+<div class="callout callout-danger animate-on-scroll" style="border-left-color:var(--color-info);">本周AI Coding的竞争轴明确转到「对结果负责」。Anthropic发布Claude Ship测试版，把工作流拆成审查、修复、审批三个组件，让PR成为团队公共状态层；OpenAI用Codex驱动Performance Factory，三个月内完成1700余次性能回归调查。两者都不是提升代码生成质量，而是让AI承担可度量的工程后果。代价也在同一周显现：JetBrains调查近3万开发者，96%已用AI编程但46%感到代码归属感下降；哈佛工作论文指出智能体交付开始出现「失控」，业界呼吁明确责任边界。另一条值得注意的路径是并行试错——TabbyML让20个AI Agent组队优化Quickwit，4天跑350次实验，在ClickBench数据湖类超过公开最佳。</div>
+
+<div class="table-wrap animate-on-scroll">
+<table class="board-table" style="--board-color:var(--color-info);"><colgroup><col style="width:55%;"><col style="width:30%;"><col></colgroup><thead><tr><th>事件</th><th>来源</th><th>链接</th></tr></thead>
+<tbody><tr><td>Anthropic发布Claude Ship：拆成审查、修复、审批三组件，PR成为公共状态层</td><td>雷峰网</td><td><a href="https://www.leiphone.com/category/ai/iWUKWuRp4AmJ6dZE.html" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+<tr><td>TabbyML让20个AI Agents组队优化Quickwit：4天350次实验，ClickBench数据湖类超公开最佳</td><td>量子位</td><td><a href="https://www.qbitai.com/2026/11/513163.html" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+<tr><td>JetBrains调查近3万开发者：96%已用AI编程，46%感到对代码归属感下降</td><td>JetBrains</td><td><a href="https://www.d1ev.com/newsflash/317756" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+<tr><td>哈佛工作论文：代码写得更快但智能体交付开始「失控」，业界呼吁明确责任边界</td><td>21世纪经济报道</td><td><a href="https://jg-static.eeo.com.cn/article/info?id=b3008bdd95b06196b65f7ecc32370b1d" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+<tr><td>OpenAI发布Performance Factory：Codex驱动的性能回归自动追踪，3个月1700+次调查</td><td>OpenAI Blog</td><td><a href="https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+<tr><td>近半数工程师表示：为自己写代码的AI Agent同时在做代码审查</td><td>VentureBeat</td><td><a href="https://venturebeat.com/technology/nearly-half-of-surveyed-engineers-and-leaders-say-the-ai-agents-that-write-their-code-also-review-it/" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+</tbody></table></div>
+
+</section>
+<section id="app" style="--section-color:var(--color-purple);margin-top:40px;padding-top:32px;border-top:2px solid color-mix(in srgb,#7C3AED 15%,var(--color-border-light));">
+<div class="doc-chapter-label animate-on-scroll" style="color:var(--color-purple);background:color-mix(in srgb,#7C3AED 8%,white);display:inline-block;padding:2px 10px;border-radius:var(--radius-full);font-size:var(--text-xs,11px);">AI应用</div>
+<h2 class="animate-on-scroll" style="color:var(--color-purple);margin-top:10px;"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> AI应用本周动态</h2>
+<div class="callout callout-warning animate-on-scroll" style="border-left-color:var(--color-purple);">本周应用层的主题是「Agent进入既有入口」，同时治理话术开始进入产品语境。Claude推出插件体系，统一连接器与技能，10000+插件已上线；Meta把Muse助理直接放进Instagram私信，覆盖美加日等五个市场；豆包「小豆」以邀请制公测，一码难求，实测能主动办事但规模化仍有门槛；Figma Agent在FigJam与Slides全面开放。垂直场景继续加速——蔚来发布NOMI Intelligence 4.0，把整车AI与智能体框架一起升级。另一条不那么显眼但重要的线是边界讨论：Anthropic CEO公开区分「任务自动化」与「递归自我改进」，说明应用层的能力扩张已经开始需要一套自己的治理语言。</div>
+
+<div class="table-wrap animate-on-scroll">
+<table class="board-table" style="--board-color:var(--color-purple);"><colgroup><col style="width:55%;"><col style="width:30%;"><col></colgroup><thead><tr><th>事件</th><th>来源</th><th>链接</th></tr></thead>
+<tbody><tr><td>Claude推出插件体系：统一连接器与技能，10000+插件已上线</td><td>Claude官方</td><td><a href="https://x.com/claudeai/status/2124970294523945328" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+<tr><td>豆包个人AI助理「小豆」开启邀请制公测，邀请码一度一码难求</td><td>投资界</td><td><a href="https://news.pedaily.cn/202611/572513.shtml" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+<tr><td>小豆实测：能主动办事，但个人AI助理规模化仍存关卡</td><td>钛媒体</td><td><a href="https://www.tmtpost.com/8217672.html" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+<tr><td>Meta Muse AI助理进入Instagram DM：覆盖美国加拿大日本等五个市场</td><td>TechCrunch</td><td><a href="https://techcrunch.com/2026/11/24/meta-brings-its-muse-ai-assistant-directly-into-instagram-dms/" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+<tr><td>Figma Agent在FigJam和Figma Slides全面开放：设计协作进入Agent辅助阶段</td><td>Figma Blog</td><td><a href="https://www.figma.com/blog/introducing-figma-agent-in-figjam-and-slides/" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+<tr><td>Anthropic CEO回应AI治理争议：需区分任务自动化与递归自我改进</td><td>品玩</td><td><a href="https://www.pingwest.com/w/319961" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+</tbody></table></div>
+
+</section>
+<section id="industry" style="--section-color:var(--color-warning);margin-top:40px;padding-top:32px;border-top:2px solid color-mix(in srgb,#D97706 15%,var(--color-border-light));">
+<div class="doc-chapter-label animate-on-scroll" style="color:var(--color-warning);background:color-mix(in srgb,#D97706 8%,white);display:inline-block;padding:2px 10px;border-radius:var(--radius-full);font-size:var(--text-xs,11px);">AI行业</div>
+<h2 class="animate-on-scroll" style="color:var(--color-warning);margin-top:10px;"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20V8l-6 4V4l-6 4V2L2 10v10z"/></svg> AI行业本周动态</h2>
+<div class="callout callout-success animate-on-scroll" style="border-left-color:var(--color-warning);">本周行业面被资本与管制两条线同时牵引。资本侧最重的一击是Anthropic上市首日破发跌14%、创始人套现逾5.6亿美元，与上周私募估值的落差直接暴露了公市定价的约束；同期英国央行警告大型科技公司AI相关债务与表外承诺已超4万亿美元，具身智能一级市场10月融资额较高点缩水近三分之二、VC转向量子与聚变。管制侧同步收紧：英伟达要求戴尔、超微暂停向东南亚四国交付AI服务器，转口通道被压缩；阿里新加坡子公司Apex被列入美实体清单；特朗普则扬言对境外数据中心征「巨额税」，出海算力同时面临税与管两头压力。需求端仍在增长——Dell的AI服务器积压订单创1323亿美元新高，但股价较9月高点仍跌去近一半：交付被认可，叙事溢价被剥离。</div>
+
+<div class="table-wrap animate-on-scroll">
+<table class="board-table" style="--board-color:var(--color-warning);"><colgroup><col style="width:55%;"><col style="width:30%;"><col></colgroup><thead><tr><th>事件</th><th>来源</th><th>链接</th></tr></thead>
+<tbody><tr><td>Anthropic IPO首日破发跌14%，创始人套现逾5.6亿美元</td><td>华尔街见闻</td><td><a href="https://wallstreetcn.com/livenews/3205278" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+<tr><td>英伟达暂停向东南亚四国交付AI服务器，出口管制收紧转口通道</td><td>TechCrunch / WSJ</td><td><a href="https://lcz.me/topic/3355" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+<tr><td>戴尔AI积压订单创1323亿美元新高，股价较9月高点仍跌去近一半</td><td>钛媒体</td><td><a href="https://www.tmtpost.com/8221273.html" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+<tr><td>具身智能一级市场退潮：10月融资额较高点缩水近三分之二，VC转向量子与聚变</td><td>钛媒体</td><td><a href="https://www.tmtpost.com/8221082.html" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+<tr><td>英国央行警告AI融资风险：大型科技公司债务及表外承诺已超4万亿美元</td><td>每日经济新闻</td><td><a href="https://fund.eastmoney.com/a/202611273941041828.html" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+<tr><td>特朗普脱稿扬言对境外数据中心征「巨额税」：OpenAI/Anthropic/谷歌出海算力陷两难</td><td>凤凰网风暴眼</td><td><a href="https://mp.weixin.qq.com/s?__biz=MzU5ODU1Mjg5Nw%3D%3D&mid=2247839626&idx=1&sn=1bdb3bc43dad11ed25b0c4432a796f2d" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+</tbody></table></div>
+
+</section>
+<section id="enterprise" style="--section-color:var(--color-danger);margin-top:40px;padding-top:32px;border-top:2px solid color-mix(in srgb,#E11D48 15%,var(--color-border-light));">
+<div class="doc-chapter-label animate-on-scroll" style="color:var(--color-danger);background:color-mix(in srgb,#E11D48 8%,white);display:inline-block;padding:2px 10px;border-radius:var(--radius-full);font-size:var(--text-xs,11px);">企业转型</div>
+<h2 class="animate-on-scroll" style="color:var(--color-danger);margin-top:10px;"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></svg> 企业AI转型本周动态</h2>
+<div class="callout callout-warning animate-on-scroll" style="border-left-color:var(--color-danger);">本周企业侧最重要的信号是「用制度管理AI成本」。腾讯宣布全公司推混元HY4，12月起非技术岗外部模型额度降至10%，把模型选择权从个人收回到组织；DeepSeek同步上线逐轮Token账单，让每一轮对话的成本可见。产品侧则走向打包：IBM与微软联合发布Imagine Enterprise，把6000多个预置智能体直接塞进行业流程，用开箱即用绕开自建成本；用友BIP给出20个高价值场景，锚定可量化ROI。落地效果依然分裂：Anthropic访谈58家企业发现AI更多表现为减少招聘而非直接裁员、三分之二公司减少外包；另一份报告显示55%部署提升产出、19%未产生业务价值；虎嗅汇总的21个产业落地案例则给出真实收益口径。蔚来的数字是目前最具体的规模化参照——上线超7500个Agent、累计运行实例突破290万个。</div>
+
+<div class="table-wrap animate-on-scroll">
+<table class="board-table" style="--board-color:var(--color-danger);"><colgroup><col style="width:55%;"><col style="width:30%;"><col></colgroup><thead><tr><th>事件</th><th>来源</th><th>链接</th></tr></thead>
+<tbody><tr><td>腾讯被曝全公司推混元HY4，12月起非技术岗外部模型额度降至10%</td><td>雷峰网</td><td><a href="https://www.leiphone.com/category/zaobao/VrpGC0c4wtt3NcEi.html" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+<tr><td>IBM与微软联合发布Imagine Enterprise：把6000多个预置智能体打包进行业流程</td><td>Impress Cloud Watch</td><td><a href="https://cloud.watch.impress.co.jp/docs/news/2159220.html" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+<tr><td>蔚来把AI装进经营机制：上线超7500个Agent、累计运行实例突破290万个</td><td>钛媒体</td><td><a href="https://www.tmtpost.com/8221323.html" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+<tr><td>Anthropic访谈58家企业：AI减少招聘而非直接裁员，三分之二公司减少外包</td><td>Anthropic Research</td><td><a href="https://www.anthropic.com/research/working-with-ai" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+<tr><td>a16z实测11307次Agent购物流程：总结企业赢得B2A经济的五条方法</td><td>a16z</td><td><a href="https://www.a16z.news/p/welcome-to-the-b2a-economy-how-agents" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+<tr><td>从「上线」到「接活」：21个产业AI落地案例给出真实收益口径</td><td>虎嗅·大鲸榜</td><td><a href="https://www.163.com/dy/article/LCNEN13D05568W0A.html" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
+</tbody></table></div>
+
+</section>
+<section id="dailyindex">
+<div class="doc-chapter-label animate-on-scroll">日报索引</div>
+<h2 class="animate-on-scroll"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y2="4" x2="16" y2="1"/><line x1="8" y2="4" x2="8" y2="1"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 本周日报索引</h2>
+<div class="daily-index animate-on-scroll">
+<div class="daily-item">
+  <div class="daily-item-date">2026-11-23<br/><span style="font-weight:400;font-size:var(--text-xs,10px);opacity:.8;">周一</span></div>
+  <div style="flex:1;min-width:0;">
+    <a href="/01-daily-reports/2026-11/2026-11-23.html" target="_blank" class="daily-item-link">Kimi K3.1 Pro</a>
+    <div class="daily-item-kw">Kimi K3.1 Pro, Cerebras, Decart, 普华永道, 模型发布追踪</div>
+  </div>
+</div>
+<div class="daily-item">
+  <div class="daily-item-date">2026-11-24<br/><span style="font-weight:400;font-size:var(--text-xs,10px);opacity:.8;">周二</span></div>
+  <div style="flex:1;min-width:0;">
+    <a href="/01-daily-reports/2026-11/2026-11-24.html" target="_blank" class="daily-item-link">Gemini 4 Neon</a>
+    <div class="daily-item-kw">Gemini 4 Neon, GLM-5.4, Ling-3.2-air, Decart, 万卡Token工厂</div>
+  </div>
+</div>
+<div class="daily-item">
+  <div class="daily-item-date">2026-11-25<br/><span style="font-weight:400;font-size:var(--text-xs,10px);opacity:.8;">周三</span></div>
+  <div style="flex:1;min-width:0;">
+    <a href="/01-daily-reports/2026-11/2026-11-25.html" target="_blank" class="daily-item-link">GPT-6蛋白设计</a>
+    <div class="daily-item-kw">GPT-6蛋白设计, Anthropic破发, Claude Ship, HFE基准, 插件体系</div>
+  </div>
+</div>
+<div class="daily-item">
+  <div class="daily-item-date">2026-11-26<br/><span style="font-weight:400;font-size:var(--text-xs,10px);opacity:.8;">周四</span></div>
+  <div style="flex:1;min-width:0;">
+    <a href="/01-daily-reports/2026-11/2026-11-26.html" target="_blank" class="daily-item-link">VP≠VNP</a>
+    <div class="daily-item-kw">VP≠VNP, DeepSeek V5, 混元DFly2, NOMI 4.0, 李开复一把手工程</div>
+  </div>
+</div>
+<div class="daily-item">
+  <div class="daily-item-date">2026-11-27<br/><span style="font-weight:400;font-size:var(--text-xs,10px);opacity:.8;">周五</span></div>
+  <div style="flex:1;min-width:0;">
+    <a href="/01-daily-reports/2026-11/2026-11-27.html" target="_blank" class="daily-item-link">Opus 5.6</a>
+    <div class="daily-item-kw">Opus 5.6, 英伟达出口管制, DFly2, 私有推理, Anthropic企业报告</div>
+  </div>
+</div>
+<div class="daily-item">
+  <div class="daily-item-date">2026-11-28<br/><span style="font-weight:400;font-size:var(--text-xs,10px);opacity:.8;">周六</span></div>
+  <div style="flex:1;min-width:0;">
+    <a href="/01-daily-reports/2026-11/2026-11-28.html" target="_blank" class="daily-item-link">矩阵乘法ω</a>
+    <div class="daily-item-kw">矩阵乘法ω, GLM-5.5, 哈佛Agent论文, JetBrains调查, Imagine Enterprise</div>
+  </div>
+</div>
+<div class="daily-item">
+  <div class="daily-item-date">2026-11-29<br/><span style="font-weight:400;font-size:var(--text-xs,10px);opacity:.8;">周日</span></div>
+  <div style="flex:1;min-width:0;">
+    <a href="/01-daily-reports/2026-11/2026-11-29.html" target="_blank" class="daily-item-link">黎曼猜想验证</a>
+    <div class="daily-item-kw">黎曼猜想验证, Xing4.1, Claude Ship, 蔚来Agent, 商汤Token工厂</div>
+  </div>
+</div>
+
+</div>
+</section>
+<section id="vocab">
+<div class="doc-chapter-label animate-on-scroll">技术词汇</div>
+<h2 class="animate-on-scroll"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> 技术词汇表</h2>
+<div class="table-wrap animate-on-scroll">
+<table class="board-table" style="--board-color:var(--color-purple);"><thead><tr><th>术语</th><th>定义</th><th>出处</th></tr></thead>
+<tbody><tr><td style="font-weight:700;color:var(--color-text-primary);min-width:120px;">形式化验证（Formal Verification）</td><td style="color:var(--color-text-secondary);">把数学证明翻译成机器可检验的形式语言（如Lean），再由检查器逐行核对每一步推理是否合法。黎曼猜想的7.6万行Lean证明经六种检查器验证，意味着结论不再依赖评审者的主观判断，而依赖可被任何人重跑的机械流程。</td><td style="color:var(--color-text-muted);font-size:var(--text-sm,12px);">量子位（2026-11-28 日报收录）</td></tr>
+<tr><td style="font-weight:700;color:var(--color-text-primary);min-width:120px;">矩阵乘法指数ω（Matrix Multiplication Exponent）</td><td style="color:var(--color-text-secondary);">衡量矩阵乘法最优算法复杂度的理论下界指标，n×n矩阵相乘的复杂度约为n^ω。ω=2是理论极限，长期上下界不闭合。OpenAI宣称证明ω恰为9/4使上下界合拢，若成立将改写计算复杂性理论的基础结论。</td><td style="color:var(--color-text-muted);font-size:var(--text-sm,12px);">站长之家（2026-11-27 日报收录）</td></tr>
+<tr><td style="font-weight:700;color:var(--color-text-primary);min-width:120px;">模型内化（Model Internalization）</td><td style="color:var(--color-text-secondary);">企业把主力AI工作负载从第三方模型迁回自研模型，并用额度、权限或结算规则强制约束外部模型使用比例的做法。腾讯把非技术岗外部模型额度降至10%，是这一策略在国内大厂的首次规模化落地。</td><td style="color:var(--color-text-muted);font-size:var(--text-sm,12px);">雷峰网（2026-11-27 日报收录）</td></tr>
+<tr><td style="font-weight:700;color:var(--color-text-primary);min-width:120px;">ZDR（Zero Data Retention）</td><td style="color:var(--color-text-secondary);">零数据留存模式：服务方不保存请求内容，因此无法事后审计滥用行为，必须改为在请求进行中实时检测。Anthropic企业版EFS公测即在ZDR约束下用跨请求检测实现滥用识别，这是合规与可观测性之间的典型取舍。</td><td style="color:var(--color-text-muted);font-size:var(--text-sm,12px);">Anthropic官方 / blockchain.news（2026-11-23 日报收录）</td></tr>
+</tbody></table></div>
+</section>
+<section id="narrative">
+<div class="doc-chapter-label animate-on-scroll">宏观叙事</div>
+<h2 class="animate-on-scroll"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.6 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.6 2 5 2c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.6 2 5 2c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg> 宏观叙事：本周定调：AI 开始自己产出「可被机器检验」的结论</h2>
+<div class="callout callout-purple animate-on-scroll"><strong>2026年第48周的分界线不在能力，在验证——AI第一次走完「形式化→机器验证→多方独立复现」的闭环，行业从此有了区分可信结论与漂亮公告的硬标准。</strong></div>
+<div class="callout callout-info animate-on-scroll" style="margin-top:16px;border-left-color:var(--color-info);"><div style="font-size:var(--text-sm,12px);font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--color-info);margin-bottom:6px;">01</div><div style="font-size:var(--text-base,14px);font-weight:600;color:var(--color-text-primary);margin-bottom:8px;">🟣 第一条线：数学开始由检查器裁决</div>黎曼猜想的7.6万行Lean证明通过MIT与滑铁卢两组独立验证、六种检查器全过，这是本周最重要的方法论事件。它的价值不在「AI证明了黎曼猜想」这个说法本身，而在这条链上每一环都能被第三方重跑。同周OpenAI宣称把矩阵乘法指数确定为9/4，至今仍停在宣称阶段——两条新闻放在一起，恰好划出了「可信结论」与「公告」的界线。过去十年AI的成果评价依赖专家共识，从现在起会越来越多地依赖可执行的检验程序，这是评价体系的底层更换。</div>
+<div class="callout callout-danger animate-on-scroll" style="margin-top:16px;border-left-color:var(--color-success);"><div style="font-size:var(--text-sm,12px);font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--color-success);margin-bottom:6px;">02</div><div style="font-size:var(--text-base,14px);font-weight:600;color:var(--color-text-primary);margin-bottom:8px;">🔴 第二条线：公开市场给前沿AI定了第一次真实价格</div>Anthropic上市首日破发跌14%、创始人同期套现5.6亿美元，这一组数字比任何分析都直接：私募共识与公市定价是两套不同的函数，首日交易就是两个函数第一次对账。破发不说明AI没有价值，它说明靠想象折现的融资空间被压缩了。与此呼应的是同周英国央行对4万亿美元AI相关债务与表外承诺的风险提示，以及具身智能一级市场融资较高点缩水近三分之二——资本正在从「讲故事的公司」转向「有单位经济的公司」。</div>
+<div class="callout callout-success animate-on-scroll" style="margin-top:16px;border-left-color:var(--color-warning);"><div style="font-size:var(--text-sm,12px);font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--color-warning);margin-bottom:6px;">03</div><div style="font-size:var(--text-base,14px);font-weight:600;color:var(--color-text-primary);margin-bottom:8px;">🟢 第三条线：算力与模型的自主化从口号进入工程细节</div>中国电信用8192张昇腾910C训出2850亿参数模型，同时开源权重和32页训练手册——开放「怎么训出来的」比开放权重更有分量，因为它让国产算力集群从个案变成可复现的工程共识。对面是同周英伟达要求戴尔、超微暂停向东南亚四国交付AI服务器，供给侧的合规边界正在收紧。而在企业侧，腾讯把非技术岗外部模型额度压到10%，第一次用制度而不是倡议推动模型内化。三条消息指向同一个结论：AI的基础设施正在被地缘、财务与组织三重现实同时约束。</div>
+<div class="callout callout-warning animate-on-scroll" style="margin-top:16px;border-left-color:var(--color-purple);"><div style="font-size:var(--text-sm,12px);font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--color-purple);margin-bottom:6px;">04</div><div style="font-size:var(--text-base,14px);font-weight:600;color:var(--color-text-primary);margin-bottom:8px;">🟠 但企业侧数据仍然冷静：能力加速，消化没跟上</div>同周的落地数据给出反向提醒。Anthropic对58家企业的访谈显示AI更多表现为「减少招聘」而非直接裁员；另一份企业报告则给出55%部署带来产出提升、19%未产生业务价值的分裂结论；IBM与微软干脆把6000多个预置智能体打包进流程，用「开箱即用」绕开企业自建的门槛。这几条合起来说明：能力层的跃迁速度仍显著快于组织的消化速度，而这个差值——不是模型能力本身——才是2026年底企业AI的真实瓶颈。</div>
+
+<hr style="border:none;border-top:2px solid var(--color-success);margin:32px 0;">
+<div class="callout callout-success animate-on-scroll">本周最值得记住的一句话：验证链决定上限，单位经济决定交付。当AI能自己产出可被机器检验的结论，行业竞争的焦点就从「谁更聪明」转向「谁能证明自己是对的、并且算得清这笔账」。这两件事需要的是完全不同的能力，而后者才刚刚开始。</div>
+</section>
+<footer class="doc-footer animate-on-scroll">
+                <div class="footer-brand">AI洞察</div>
+                <p class="footer-desc">系统化追踪AI行业动态，每日/每周输出调研洞察<br>覆盖大模型、AI Coding、AI应用、投融资、企业AI转型</p>
+                <div class="footer-divider"></div>
+                <a href="../.." target="_top" class="footer-home-btn"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10l9-7 9 7v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg> 访问AI洞察首页</a>
+                <p class="footer-meta">AI洞察 · 周报 · 2026-W48 · 数据来源：AI洞察日报 11/23-11/29 · 5板块</p>
+            </footer>
+</div>
+</main>
+</div>
+<div class="scroll-to-top" id="scrollToTop">↑</div>
+<script>
+    (function() {
+        // ===== TAB NAVIGATION (v4.0) =====
+        const tabNav = document.querySelector('.tab-nav');
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+
+        function switchTab(tabId) {
+            // Update buttons
+            tabBtns.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabId);
+            });
+            // Update panels
+            tabPanels.forEach(panel => {
+                panel.classList.toggle('active', panel.dataset.tab === tabId);
+            });
+            // Update sidebar TOC active state
+            const tocLinks = document.querySelectorAll('.toc-link');
+            tocLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href === '#' + tabId) {
+                    link.classList.add('toc-active');
+                } else if (tabId && !href.startsWith('#' + tabId)) {
+                    // Only remove active from board-section TOC links, not overview/heat/data/watch
+                    const boardIds = ['llm', 'coding', 'app', 'industry', 'enterprise'];
+                    if (boardIds.some(id => href === '#' + id)) {
+                        link.classList.remove('toc-active');
+                    }
+                }
+            });
+            // Scroll to tab navigation area so user sees the new tab content
+            // (scrolling to contentInner.offsetTop jumps to page top, making it look like nothing changed — #132 fix 2026-07-01)
+            const tabNavEl = document.querySelector('.tab-nav');
+            if (tabNavEl) {
+                window.scrollTo({ top: tabNavEl.offsetTop - 20, behavior: 'smooth' });
+            }
+        }
+
+        if (tabBtns.length && tabPanels.length) {
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    switchTab(btn.dataset.tab);
+                });
+                // Keyboard support
+                btn.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        switchTab(btn.dataset.tab);
+                    }
+                    // Arrow key navigation
+                    const btns = Array.from(tabBtns);
+                    const idx = btns.indexOf(btn);
+                    if (e.key === 'ArrowRight' && idx < btns.length - 1) {
+                        e.preventDefault();
+                        btns[idx + 1].focus();
+                        switchTab(btns[idx + 1].dataset.tab);
+                    }
+                    if (e.key === 'ArrowLeft' && idx > 0) {
+                        e.preventDefault();
+                        btns[idx - 1].focus();
+                        switchTab(btns[idx - 1].dataset.tab);
+                    }
+                });
+            });
+
+            // Show first tab by default if none active
+            const hasActive = document.querySelector('.tab-panel.active');
+            if (!hasActive && tabPanels.length > 0) {
+                tabPanels[0].classList.add('active');
+                if (tabBtns[0]) tabBtns[0].classList.add('active');
+            }
+        }
+
+        // ===== TOC CLICK HANDLER =====
+        document.querySelectorAll('.toc-link[href^="#"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({ top: target.offsetTop - 20, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ===== TOC SCROLL SPY =====
+        const tocLinks = document.querySelectorAll('.toc-link[href^="#"]');
+        const sections = Array.from(tocLinks)
+            .map(l => document.querySelector(l.getAttribute('href')))
+            .filter(Boolean);
+
+        function updateToc() {
+            // Conditional boardIds: only skip if tab UI exists (daily reports have tabs, weekly reports don't)
+            const hasTabUI = document.querySelector('.tab-btn') !== null;
+            const boardIds = hasTabUI ? ['llm', 'coding', 'app', 'industry', 'enterprise'] : [];
+            const activeTabId = hasTabUI ? document.querySelector('.tab-btn.active')?.dataset.tab || '' : '';
+            
+            let active = null;
+            const scrollY = window.scrollY + 120;
+            for (const sec of sections) {
+                if (!sec) continue;
+                const secId = sec.id;
+                // For board sections, only mark active if it's the current tab (tab UI only)
+                if (boardIds.length > 0 && boardIds.includes(secId)) {
+                    if (secId === activeTabId) {
+                        active = sec;
+                    }
+                    continue;
+                }
+                if (sec.getBoundingClientRect().top + window.scrollY <= scrollY) {
+                    active = sec;
+                }
+            }
+            tocLinks.forEach(l => {
+                const target = document.querySelector(l.getAttribute('href'));
+                const targetId = target?.id;
+                // Don't change active for tab-managed sections (that's Tab's job) — only when tab UI exists
+                if (boardIds.length > 0 && boardIds.includes(targetId)) return;
+                l.classList.toggle('toc-active', target === active);
+            });
+        }
+
+        // ===== READING PROGRESS =====
+        const progressFill = document.getElementById('readingProgress');
+        function updateProgress() {
+            if (!progressFill) return;
+            const doc = document.documentElement;
+            const scrollTop = window.scrollY;
+            const total = doc.scrollHeight - doc.clientHeight;
+            const pct = total > 0 ? Math.round((scrollTop / total) * 100) : 0;
+            progressFill.style.width = pct + '%';
+        }
+
+        window.addEventListener('scroll', () => {
+            updateToc();
+            updateProgress();
+            // scroll-to-top visibility
+            const btn = document.getElementById('scrollToTop');
+            if (btn) btn.classList.toggle('visible', window.scrollY > 400);
+        }, { passive: true });
+
+        updateToc();
+        updateProgress();
+
+        // ===== SCROLL TO TOP =====
+        const scrollBtn = document.getElementById('scrollToTop');
+        if (scrollBtn) {
+            scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        }
+
+        // ===== SIDEBAR COLLAPSE =====
+        const collapseBtn = document.getElementById('collapseBtn');
+        const sidebar = document.getElementById('sidebar');
+        if (collapseBtn && sidebar) {
+            collapseBtn.addEventListener('click', () => {
+                const isCollapsed = sidebar.classList.toggle('sidebar-collapsed');
+                collapseBtn.textContent = isCollapsed ? '»' : '«';
+                collapseBtn.classList.toggle('collapsed-pos', isCollapsed);
+            });
+        }
+
+        // ===== SIDEBAR TOC LINKS → TAB SWITCH =====
+        // When clicking a board TOC link, switch to that tab
+        const boardTocLinks = document.querySelectorAll('.toc-link[href^="#"]');
+        boardTocLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                const targetId = href.replace('#', '');
+                const boardIds = ['llm', 'coding', 'app', 'industry', 'enterprise'];
+                if (boardIds.includes(targetId)) {
+                    e.preventDefault();
+                    switchTab(targetId);
+                    // Scroll to tab nav area
+                    const tabNavEl = document.querySelector('.tab-nav');
+                    if (tabNavEl) {
+                        window.scrollTo({ top: tabNavEl.offsetTop - 20, behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // ===== ANIMATE ON SCROLL =====
+        const animEls = document.querySelectorAll('.animate-on-scroll');
+        if (animEls.length) {
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+            }, { rootMargin: '0px 0px -40px 0px', threshold: 0.08 });
+            animEls.forEach(el => observer.observe(el));
+        }
+
+        // ===== PREFERS-REDUCED-MOTION =====
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                el.classList.add('visible');
+            });
+        }
+    })();
+</script>
+
+</body>
+</html>
