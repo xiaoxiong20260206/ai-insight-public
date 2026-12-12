@@ -13,8 +13,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-    <noscript><style>.animate-on-scroll{opacity:1!important;transform:none!important;}</style></noscript>
-    <style>
+    <noscript><style>@layer ai-legacy {
+.animate-on-scroll{opacity:1!important;transform:none;}
+}</style></noscript>
+    <style>@layer ai-legacy {
+
         /* ===== CSS VARIABLES ===== */
         :root {
             --color-success: #059669; --color-success-light: #10B981; --color-success-dark: #047857;
@@ -174,16 +177,17 @@
             .header-title { font-size: 24px; }
             .stat-grid { grid-template-columns: repeat(2, 1fr); }
         }
-    </style>
+    
+}</style>
 <style id="ai-editorial-system">
 :root[data-ai-theme="editorial"] {
-    --ai-system-version: "2026-12-12-unified";
+    --ai-system-version: "2026-12-12-cohesive";
     --ai-paper: #FAFAF8;
     --ai-surface: #FFFFFF;
-    --ai-ink: #2D3436;
-    --ai-accent: #2C3E50;
-    --ai-line: #E8E8E4;
-    --ai-soft: #F5F5F0;
+    --ai-soft: #F3F3EE;
+    --ai-ink: #1A1A1A;
+    --ai-accent: #9B432C;
+    --ai-line: #DEDFD8;
     --ai-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     --ai-heading: Georgia, "Songti SC", "STSong", SimSun, serif;
     --ai-display: clamp(28px, 3.4vw, 44px);
@@ -192,32 +196,29 @@
     --ai-body: 16px;
     --ai-small: 14px;
     --ai-card-pad: 32px;
-    --ai-section-gap: 40px;
-    --spacing-xs: 4px;
-    --spacing-sm: 8px;
-    --spacing-md: 16px;
-    --spacing-lg: 24px;
-    --spacing-xl: 32px;
-    --spacing-2xl: 48px;
-    --color-primary: var(--ai-ink);
+    --ai-section-gap: 32px;
+    --color-primary: var(--ai-accent);
+    --color-primary-dark: var(--ai-accent);
     --color-primary-light: var(--ai-soft);
-    --color-text-primary: #1A1A1A;
+    --color-text: #374151;
+    --color-text-primary: var(--ai-ink);
     --color-text-body: #374151;
     --color-text-secondary: #374151;
-    --color-text-muted: #6B7280;
+    --color-text-muted: #616761;
     --color-border: var(--ai-line);
     --color-border-light: var(--ai-line);
     --color-bg: var(--ai-paper);
     --color-bg-page: var(--ai-paper);
     --color-bg-card: var(--ai-surface);
+    --color-surface: var(--ai-surface);
     --color-bg-table-header: var(--ai-soft);
     --color-bg-hover: var(--ai-soft);
     --color-info: var(--ai-accent);
     --color-info-light: var(--ai-accent);
     --color-info-50: var(--ai-soft);
     --color-info-100: var(--ai-soft);
-    --color-purple: var(--ai-accent);
-    --color-purple-light: var(--ai-accent);
+    --color-purple: var(--ai-ink);
+    --color-purple-light: var(--ai-ink);
     --color-purple-50: var(--ai-soft);
     --color-purple-100: var(--ai-soft);
     --color-success: #047857;
@@ -230,848 +231,466 @@
     --color-warning: #795B21;
     --color-warning-light: #795B21;
     --color-orange: #795B21;
-    --gradient-hero: linear-gradient(var(--ai-ink), var(--ai-ink));
-    --gradient-badge: linear-gradient(var(--ai-soft), var(--ai-soft));
-    --gradient-success: linear-gradient(var(--ai-ink), var(--ai-ink));
-    --gradient-purple: linear-gradient(var(--ai-accent), var(--ai-accent));
-    --gradient-info: linear-gradient(var(--ai-accent), var(--ai-accent));
-    --gradient-orange: linear-gradient(var(--ai-ink), var(--ai-ink));
-    --gradient-china: linear-gradient(var(--ai-ink), var(--ai-ink));
-    --gradient-highlight: linear-gradient(var(--ai-soft), var(--ai-soft));
+    --gradient-hero: none;
+    --gradient-badge: none;
+    --gradient-success: none;
+    --gradient-purple: none;
+    --gradient-info: none;
+    --gradient-orange: none;
+    --gradient-china: none;
+    --gradient-highlight: none;
     --gradient-mesh: none;
     --shadow-xs: none;
     --shadow-sm: none;
     --shadow-card: none;
-    --shadow-md: 0 4px 16px rgb(0 0 0 / 4%);
+    --shadow-md: none;
     --shadow-lg: none;
     --shadow-xl: none;
-    --shadow-hover: 0 4px 16px rgb(0 0 0 / 4%);
+    --shadow-hover: none;
     --shadow-glow-success: none;
     --shadow-glow-info: none;
     --shadow-glow-purple: none;
     --radius-sm: 4px;
     --radius-md: 6px;
-    --radius-lg: 8px;
-    --radius-xl: 8px;
-    --radius-2xl: 8px;
+    --radius-lg: 6px;
+    --radius-xl: 6px;
+    --radius-2xl: 6px;
     --radius-full: 4px;
     --font-family: var(--ai-font);
-    --sidebar-width: 224px;
-    --content-max: 1120px;
-    --content-max-width: 1120px;
-    --content-pad: 48px;
+    --font-sans: var(--ai-font);
+    --sidebar-width: 208px;
+    --content-max: 960px;
+    --content-max-width: 960px;
+    --content-pad: 32px;
     color-scheme: light;
 }
-
-html[data-ai-theme="editorial"] {
-    scroll-padding-top: 88px;
-}
+html[data-ai-theme="editorial"] { scroll-padding-top: 24px; }
+html[data-ai-theme="editorial"] * { box-sizing: border-box; }
 html[data-ai-theme="editorial"] body {
-    background: var(--ai-paper) !important;
-    background-image: none;
-    color: var(--color-text-body) !important;
+    margin: 0;
+    background: var(--ai-paper);
+    color: var(--color-text-body);
     font: 400 var(--ai-body)/1.8 var(--ai-font);
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
 }
+html[data-ai-theme="editorial"] a { color: var(--ai-accent); text-decoration: none; }
+html[data-ai-theme="editorial"] a:hover { text-decoration: underline; text-underline-offset: 4px; }
+html[data-ai-theme="editorial"] :is(button, input, select, textarea) { font-family: var(--ai-font); }
 html[data-ai-theme="editorial"] :is(h1, h2, h3, h4) {
-    color: var(--color-text-primary) !important;
-    text-align: left !important;
-    text-wrap: pretty;
-    overflow-wrap: anywhere;
-    letter-spacing: 0 !important;
-}
-html[data-ai-theme="editorial"] h1 {
-    font: 700 var(--ai-display)/1.35 var(--ai-heading) !important;
-    text-wrap: balance;
-}
-html[data-ai-theme="editorial"] :is(h2, .section-title) {
-    font: 700 var(--ai-title)/1.5 var(--ai-heading) !important;
-}
-html[data-ai-theme="editorial"] :is(h3, .news-title-row, .news-card-title, .wrc-title, .list-item-title, .tc-title, .heat-header-title, .heat-trend-title, .overview-title) {
-    font: 600 var(--ai-heading-size)/1.6 var(--ai-font) !important;
+    color: var(--ai-ink);
     text-align: left;
-}
-html[data-ai-theme="editorial"] h4 {
-    font: 600 var(--ai-body)/1.6 var(--ai-font) !important;
-}
-html[data-ai-theme="editorial"] :is(h2, h3, h4) {
-    margin-top: 24px !important;
-    margin-bottom: 16px !important;
-}
-html[data-ai-theme="editorial"] :is(h2, h3, h4):first-child {
-    margin-top: 0 !important;
-}
-html[data-ai-theme="editorial"] :is(.section-title, .news-title-row, .news-card-title, .wrc-title, .list-item-title, .tc-title, .heat-header-title, .heat-trend-title, .overview-title) {
-    margin-top: 0 !important;
-    margin-bottom: 8px !important;
-}
-html[data-ai-theme="editorial"] :is(.header-subtitle, .header-summary, .news-summary-compact, .news-card-desc, .news-card-why, .callout, .deep-focus-body p) {
-    line-height: 1.8 !important;
-}
-html[data-ai-theme="editorial"] :is(.header-meta, .news-source-inline, .news-card-meta, .news-meta, .section-desc, .list-item-desc, .wrc-desc, .tc-desc, .tab-btn, .toc-link) {
-    font-family: var(--ai-font) !important;
-    font-size: var(--ai-small) !important;
-    line-height: 1.8 !important;
-}
-html[data-ai-theme="editorial"] .tab-panel {
-    animation: none;
-}
-html[data-ai-theme="editorial"] :is(a, button, input, select, summary):focus-visible {
-    outline: 2px solid var(--ai-accent);
-    outline-offset: 3px;
-}
-html[data-ai-theme="editorial"] .skip-link {
-    top: 0;
-    transform: translateY(calc(-100% - 8px));
-}
-html[data-ai-theme="editorial"] .skip-link:focus {
-    top: 8px;
-    transform: none;
-}
-html[data-ai-theme="editorial"] a {
-    color: var(--ai-accent);
-    text-underline-offset: 4px;
-}
-html[data-ai-theme="editorial"] a:hover {
-    text-decoration: underline;
-}
-html[data-ai-theme="editorial"] :is(img, svg) {
-    max-width: 100%;
-}
-html[data-ai-theme="editorial"] button {
-    font-family: var(--ai-font);
-}
-html[data-ai-theme="editorial"] :is(.header-title, .section-title, .footer-brand) {
-    font-family: var(--ai-heading) !important;
-    background: none !important;
-    color: var(--color-text-primary) !important;
-    -webkit-text-fill-color: currentColor !important;
-    letter-spacing: -.035em;
-}
-html[data-ai-theme="editorial"] .header-title {
-    font-size: var(--ai-display) !important;
-    font-weight: 700;
-    line-height: 1.35 !important;
-}
-html[data-ai-theme="editorial"] .header-badge {
-    background: none;
-    border: 0;
-    border-radius: 0;
-    padding: 0;
-    color: var(--ai-accent);
-    box-shadow: none;
-    font-size: var(--ai-small);
-    letter-spacing: .1em;
-    font-weight: 600;
-}
-html[data-ai-theme="editorial"] :is(.header-subtitle, .header-summary) {
-    font-size: var(--ai-body) !important;
-    line-height: 1.8;
-    color: var(--color-text-secondary) !important;
-}
-html[data-ai-theme="editorial"] :is(.header, .doc-header)::before {
-    display: none;
-}
-html[data-ai-theme="editorial"] :is(.header, .doc-header)::after {
-    background: var(--ai-ink);
-    height: 1px;
-    border-radius: 0;
-}
-html[data-ai-theme="editorial"] :is(.tab-nav, .tab-navigation) {
-    border: 1px solid var(--ai-line);
-    border-radius: 6px;
-    background: var(--ai-surface);
-    box-shadow: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    will-change: auto;
-    padding: 5px;
-}
-html[data-ai-theme="editorial"] .tab-btn {
-    border-radius: 4px;
-    min-height: 44px;
-    color: var(--color-text-secondary);
-    font-size: var(--ai-small);
-    transition: background-color .15s ease, color .15s ease;
-}
-html[data-ai-theme="editorial"] .tab-btn:hover {
-    background: var(--ai-soft);
-    transform: none;
-}
-html[data-ai-theme="editorial"] .tab-btn.active {
-    background: var(--ai-ink) !important;
-    color: white !important;
-    -webkit-text-fill-color: white;
-    box-shadow: none;
-}
-html[data-ai-theme="editorial"] :is(.tab-btn.active .tab-icon, .tab-btn.active svg) {
-    color: white;
-}
-html[data-ai-theme="editorial"] :is(.stat-value, .stat-number) {
-    color: var(--ai-ink) !important;
+    overflow-wrap: anywhere;
+    letter-spacing: 0;
+    text-wrap: pretty;
     -webkit-text-fill-color: var(--ai-ink);
     background: none;
-    font-size: var(--ai-display);
-    font-weight: 600;
-    line-height: 1.25;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -.04em;
 }
-html[data-ai-theme="editorial"] .stat-label {
-    font-size: var(--ai-small);
-    color: var(--color-text-muted);
+html[data-ai-theme="editorial"] h1 {
+    font: 700 var(--ai-display)/1.35 var(--ai-heading);
+    text-wrap: balance;
+    margin: 0 0 16px;
 }
-html[data-ai-theme="editorial"] :is(.report-card, .news-card, .weekly-news-card, .insight-card, .timeline-card) {
-    background: var(--ai-surface);
-    background-image: none;
-    border: 1px solid var(--ai-line);
-    border-top: 1px solid var(--ai-line);
-    border-radius: 8px;
-    box-shadow: none;
+html[data-ai-theme="editorial"] :is(h2, .section-title) {
+    font: 700 var(--ai-title)/1.5 var(--ai-font);
+    margin: 32px 0 16px;
 }
-html[data-ai-theme="editorial"] :is(.report-card, .news-card, .weekly-news-card, .insight-card, .timeline-card):hover {
-    transform: none;
-    box-shadow: var(--shadow-md);
-    border-color: #C9CDC9;
-}
-html[data-ai-theme="editorial"] :is(.report-card, .subscribe-section, .pill-item, .hero-badge, .animate-on-scroll) {
-    opacity: 1 !important;
-    transform: none !important;
-}
-html[data-ai-theme="editorial"] :is(.table-wrap, .table-container) {
-    max-width: 100%;
-    overflow-x: auto;
-    border: 1px solid var(--ai-line);
-    border-radius: 6px;
-}
-html[data-ai-theme="editorial"] :is(.board-table, .tracking-table, table) {
-    font-size: var(--ai-small);
-    line-height: 1.75;
-}
-html[data-ai-theme="editorial"] :is(th, td) {
-    font: 400 var(--ai-small)/1.8 var(--ai-font) !important;
-    overflow-wrap: anywhere;
-}
-html[data-ai-theme="editorial"] th {
-    font-weight: 600 !important;
-}
-html[data-ai-theme="editorial"] :is(.board-table, .tracking-table) th {
-    background: var(--ai-soft) !important;
-    color: var(--ai-ink) !important;
-    font-weight: 600;
-}
-html[data-ai-theme="editorial"] :is(.board-table, .tracking-table) tbody tr:hover {
-    background: var(--ai-soft);
-}
-html[data-ai-theme="editorial"] :is(.footer-home-btn, .insight-cta-btn) {
-    background: var(--ai-ink) !important;
-    color: white !important;
-    border-radius: 4px;
-    box-shadow: none;
-    min-height: 44px;
-    font-family: var(--ai-font);
-}
-
-html[data-ai-page="home"] .container {
-    max-width: 1184px;
-    padding: 32px;
-}
-html[data-ai-page="home"] .header {
-    display: grid;
-    grid-template-columns: 56px minmax(0, 1fr);
-    align-items: center;
-    column-gap: 16px;
+html[data-ai-theme="editorial"] :is(h3, .news-title-row, .news-card-title, .news-title, .wrc-title, .list-item-title, .tc-title, .heat-header-title, .heat-trend-title, .overview-title) {
+    font: 600 var(--ai-heading-size)/1.6 var(--ai-font);
+    margin: 24px 0 12px;
     text-align: left;
-    background: none;
-    border: 0;
-    border-bottom: 2px solid var(--ai-ink);
-    border-radius: 0;
-    box-shadow: none;
-    padding: 24px 0 32px;
-    margin-bottom: 0;
-    overflow: visible;
 }
-html[data-ai-page="home"] .header > div:first-child {
-    float: none;
-    text-align: left !important;
-    margin-bottom: 0 !important;
-    grid-column: 1;
-    grid-row: 1;
-}
-html[data-ai-page="home"] .header-badge {
-    grid-column: 2;
-    grid-row: 1;
-    margin-bottom: 0;
-    letter-spacing: .04em;
-}
-html[data-ai-page="home"] .header img {
-    width: 56px !important;
-    height: 56px !important;
-    border: 1px solid var(--ai-line) !important;
-    border-radius: 8px !important;
-    box-shadow: none !important;
-}
-html[data-ai-page="home"] .header-title {
-    grid-column: 1 / -1;
-    max-width: 950px;
-    margin: 24px 0 16px;
-}
-html[data-ai-page="home"] .header-subtitle {
-    grid-column: 1 / -1;
-    max-width: 680px !important;
-    margin: 0 !important;
-}
-html[data-ai-page="home"] .header > div:last-child {
-    grid-column: 1 / -1;
-    justify-content: flex-start !important;
-    text-align: left !important;
-    margin-top: 24px !important;
-}
-html[data-ai-page="home"] .header a {
-    background: var(--ai-ink) !important;
-    color: white !important;
-    border: 1px solid var(--ai-ink) !important;
-    padding: 12px 20px !important;
-    border-radius: 4px !important;
-    box-shadow: none !important;
-    min-height: 44px;
-    font-size: var(--ai-small) !important;
-    transform: none !important;
-}
-html[data-ai-page="home"] .header a + a {
-    background: transparent !important;
-    color: var(--ai-ink) !important;
-}
-html[data-ai-page="home"] :is(.header-badge > span:first-child, .header a > span:first-child, .list-item-icon) {
-    display: none;
-}
-html[data-ai-page="home"] .stats-grid {
-    gap: 0;
-    border-bottom: 1px solid var(--ai-line);
-    margin-bottom: 16px;
-    padding: 20px 0;
-}
-html[data-ai-page="home"] .stat-card {
-    background: transparent;
-    border: 0;
-    border-right: 1px solid var(--ai-line);
-    border-radius: 0;
-    padding: 8px 24px;
-    box-shadow: none;
-    text-align: left;
-    transform: none;
-}
-html[data-ai-page="home"] .stat-card:first-child {
-    padding-left: 0;
-}
-html[data-ai-page="home"] .stat-card:last-child {
-    border-right: 0;
-}
-html[data-ai-page="home"] .about-toggle-btn {
-    background: transparent;
-    border: 0;
-    border-radius: 4px;
-    color: var(--color-text-muted);
-    min-height: 44px;
-    box-shadow: none;
-}
-html[data-ai-page="home"] .section {
-    padding: var(--ai-card-pad);
-    border: 1px solid var(--ai-line);
-    border-radius: 8px;
-    box-shadow: none;
-    background: var(--ai-surface);
-    margin-bottom: 24px;
-}
-html[data-ai-page="home"] .section-title {
-    font-size: var(--ai-title);
-    font-weight: 700;
-}
-html[data-ai-page="home"] :is(.section-desc, .list-item-desc, .wrc-desc, .tc-desc) {
-    font-size: var(--ai-small);
+html[data-ai-theme="editorial"] h4 { font: 600 var(--ai-body)/1.6 var(--ai-font); margin: 24px 0 12px; }
+html[data-ai-theme="editorial"] :is(h2, h3, h4):first-child,
+html[data-ai-theme="editorial"] [data-ai-component="title"] { margin-top: 0; }
+html[data-ai-theme="editorial"] :is(.news-summary-compact, .news-card-desc, .news-card-why, .news-summary, .deep-focus-body p, .header-subtitle, .header-summary) {
+    font-size: var(--ai-body);
     line-height: 1.8;
-    color: var(--color-text-secondary);
+    max-width: 680px;
+    color: var(--color-text-body);
     overflow: visible;
     text-overflow: clip;
     white-space: normal;
     -webkit-line-clamp: unset;
+    max-height: none;
 }
-html[data-ai-page="home"] .section-icon {
-    background: var(--ai-soft) !important;
-    color: var(--ai-ink) !important;
-    border-radius: 6px;
-    box-shadow: none;
+html[data-ai-theme="editorial"] [data-ai-component="meta"] {
+    font: 400 var(--ai-small)/1.8 var(--ai-font);
+    color: var(--color-text-muted);
+    letter-spacing: 0;
 }
-html[data-ai-page="home"] .weekly-report-card {
-    background: var(--ai-soft);
-    border: 1px solid var(--ai-line);
-    border-radius: 6px;
-    padding: 24px;
-    box-shadow: none;
-    transform: none;
-    border-left: 3px solid var(--ai-ink);
+.ai-masthead { background: var(--ai-paper); border-top: 4px solid var(--ai-accent); border-bottom: 1px solid var(--ai-line); }
+.ai-masthead-inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 88px;
+    max-width: 1184px;
+    margin: auto;
+    padding: 16px 32px;
 }
-html[data-ai-page="home"] :is(.wrc-title, .list-item-title, .tc-title) {
-    font-size: var(--ai-body);
-    line-height: 1.6;
+html[data-ai-theme="editorial"] .ai-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex: none;
     color: var(--ai-ink);
-    font-weight: 600;
-    overflow-wrap: anywhere;
+    font: 700 28px/1.3 var(--ai-heading);
+    text-decoration: none;
 }
-html[data-ai-page="home"] .list-item {
+.ai-brand-mark { display: inline-block; width: 8px; height: 28px; background: var(--ai-accent); }
+.ai-brand-description { font-size: var(--ai-small); color: var(--color-text-muted); }
+.ai-breadcrumb { margin-left: auto; display: flex; align-items: center; gap: 12px; font-size: var(--ai-small); white-space: nowrap; }
+.ai-breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
+html[data-ai-theme="editorial"] :is(.container, .layout-wrapper) { max-width: 1184px; margin: 0 auto; padding: 40px 32px 64px; }
+html[data-ai-theme="editorial"] .layout-wrapper {
+    display: grid;
+    grid-template-columns: 208px minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+    min-height: 0;
+}
+html[data-ai-theme="editorial"] :is(.content-area, .content-inner, .doc-main) {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+html[data-ai-theme="editorial"] [data-ai-component="navigation"] {
+    width: auto;
+    height: auto;
+    min-width: 0;
+    position: sticky;
+    top: 24px;
+    padding: 0 20px 0 0;
+    border: 0;
+    border-right: 1px solid var(--ai-line);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+}
+html[data-ai-theme="editorial"] :is(.sidebar-header, .sidebar-title, .sidebar-doc-title, .toc-title) {
+    background: none;
+    border: 0;
+    color: var(--ai-ink);
+    font: 600 var(--ai-body)/1.6 var(--ai-font);
+    padding: 0 0 16px;
+}
+html[data-ai-theme="editorial"] :is(.toc-link, .sidebar-link, .toc-item) {
+    min-height: 44px;
+    font-size: var(--ai-small);
+    color: var(--color-text-muted);
+    border-radius: 4px;
+    background: transparent;
+}
+html[data-ai-theme="editorial"] :is(.toc-link, .sidebar-link, .toc-item):hover,
+html[data-ai-theme="editorial"] :is(.toc-link.active, .sidebar-link.active, .toc-item.active) { color: var(--ai-accent); background: var(--ai-soft); box-shadow: none; }
+html[data-ai-theme="editorial"] [data-ai-component="heading"] {
+    display: block;
+    padding: 0 0 32px;
+    margin: 0 0 32px;
+    border: 0;
+    border-bottom: 2px solid var(--ai-ink);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    text-align: left;
+    overflow: visible;
+}
+html[data-ai-theme="editorial"] [data-ai-component="heading"]::before,
+html[data-ai-theme="editorial"] [data-ai-component="heading"]::after { display: none; }
+html[data-ai-theme="editorial"] .header-badge,
+html[data-ai-page="home"] .header > div:first-child { display: none; }
+html[data-ai-page="home"] .header-title { max-width: 900px; }
+html[data-ai-page="home"] .header > div:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start !important;
+    gap: 12px;
+    margin-top: 24px !important;
+    text-align: left;
+}
+html[data-ai-page="home"] .header a,
+html[data-ai-theme="editorial"] :is(.footer-home-btn, .insight-cta-btn) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 20px !important;
+    border: 1px solid var(--ai-ink) !important;
+    border-radius: 4px !important;
+    color: white !important;
+    background: var(--ai-ink) !important;
+    font: 500 var(--ai-small)/1.6 var(--ai-font) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+html[data-ai-page="home"] .header a + a { background: transparent !important; color: var(--ai-ink) !important; }
+html[data-ai-theme="editorial"] [data-ai-component="decoration"],
+html[data-ai-page="home"] .header a > span:first-child { display: none; }
+html[data-ai-theme="editorial"] [data-ai-component="panel"] {
+    padding: var(--ai-card-pad);
+    margin: 0 0 var(--ai-section-gap);
+    border: 1px solid var(--ai-line);
+    border-top: 2px solid var(--ai-ink);
+    border-radius: 0;
+    background: var(--ai-surface);
+    box-shadow: none;
+}
+html[data-ai-theme="editorial"] [data-ai-component="section-heading"] {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin: 0 0 24px;
+    padding: 0 0 16px;
+    border-bottom: 1px solid var(--ai-line);
+    background: transparent;
+    color: var(--ai-ink);
+}
+html[data-ai-theme="editorial"] :is(.module-number, .section-num, .section-header .num) {
+    background: var(--ai-soft);
+    color: var(--ai-accent);
+    border-radius: 0;
+    box-shadow: none;
+    font: 600 20px/1.5 var(--ai-font);
+}
+html[data-ai-theme="editorial"] :is(.section-title, .module-title) { margin: 0 0 8px; }
+html[data-ai-theme="editorial"] [data-ai-component="story"] {
+    padding: 24px 0;
+    margin: 0;
     border: 0;
     border-bottom: 1px solid var(--ai-line);
     border-radius: 0;
-    padding: 20px 0;
-    gap: 20px;
     background: transparent;
-    transform: none;
     box-shadow: none;
+    transform: none;
 }
-html[data-ai-page="home"] .list-item:last-child {
-    border-bottom: 0;
+html[data-ai-theme="editorial"] [data-ai-component="story"]:first-child { padding-top: 0; }
+html[data-ai-theme="editorial"] [data-ai-component="story"]:last-child { border-bottom: 0; }
+html[data-ai-theme="editorial"] [data-ai-component="story"]:hover { background: transparent; box-shadow: none; transform: none; }
+html[data-ai-theme="editorial"] :is(.news-card-title, .news-title-row, .list-item-title, .wrc-title, .tc-title) {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    -webkit-line-clamp: unset;
+    max-height: none;
+    color: var(--ai-ink);
+    margin: 0 0 8px;
 }
-html[data-ai-page="home"] .list-item:hover {
+html[data-ai-theme="editorial"] :is(.list-item-desc, .wrc-desc, .tc-desc) {
+    font: 400 var(--ai-small)/1.8 var(--ai-font);
+    color: var(--color-text-body);
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    -webkit-line-clamp: unset;
+    max-height: none;
+}
+html[data-ai-theme="editorial"] .list-item-content { min-width: 0; }
+html[data-ai-theme="editorial"] :is(.tag, .badge, .board-badge, .news-card-category, .news-tag, .category-tag, .weekly-badge, .evidence-strip-tag) {
+    color: var(--ai-ink);
     background: var(--ai-soft);
+    border: 1px solid var(--ai-line);
+    border-radius: 4px;
+    box-shadow: none;
+    font: 500 var(--ai-small)/1.6 var(--ai-font);
+    padding: 2px 8px;
 }
-html[data-ai-page="home"] .list-item-content {
+html[data-ai-theme="editorial"] :is(.overview-grid, .overview-items) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+html[data-ai-theme="editorial"] .overview-item {
+    grid-column: auto;
+    min-width: 0;
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    background: var(--ai-soft);
+    border: 0;
+    border-radius: 0;
+}
+html[data-ai-theme="editorial"] .overview-item-text { font: 400 var(--ai-body)/1.8 var(--ai-font); }
+html[data-ai-theme="editorial"] .overview-item { flex-wrap: wrap; align-content: start; }
+html[data-ai-theme="editorial"] .overview-item-header {
+    flex: 0 0 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
     min-width: 0;
 }
-html[data-ai-page="home"] .calendar-container {
-    max-width: none;
+html[data-ai-theme="editorial"] .overview-item-label {
+    flex: 1;
+    color: var(--ai-ink);
+    font: 600 var(--ai-small)/1.6 var(--ai-font);
+    white-space: normal;
 }
-html[data-ai-page="home"] :is(.calendar-nav-btn, .calendar-day) {
-    min-height: 44px;
-    border-radius: 4px;
+html[data-ai-theme="editorial"] .overview-item-text { flex: 1 1 100%; min-width: 0; }
+html[data-ai-theme="editorial"] :is(.evidence-strip-label, .heat-header-label, .heat-trend-label) { color: var(--color-text-muted); font: 400 var(--ai-small)/1.8 var(--ai-font); opacity: 1; }
+html[data-ai-theme="editorial"] .evidence-strip-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; background: var(--ai-surface); }
+html[data-ai-theme="editorial"] .evidence-strip-grid > div {
+    min-width: 0;
+    padding: 16px;
+    border-bottom: 1px solid var(--ai-line);
+    color: var(--color-text-body);
+    font-size: var(--ai-body);
+    background: transparent;
 }
-html[data-ai-page="home"] .calendar-day.has-report {
+html[data-ai-theme="editorial"] .evidence-strip-grid { border: 0; }
+html[data-ai-theme="editorial"] .evidence-strip-grid strong {
+    display: block;
+    font: 700 28px/1.4 var(--ai-font);
+    color: var(--ai-ink);
+    letter-spacing: 0;
+    -webkit-text-fill-color: var(--ai-ink);
+}
+html[data-ai-theme="editorial"] .evidence-strip-grid span {
+    display: block;
+    font: 400 var(--ai-small)/1.8 var(--ai-font);
+    color: var(--color-text-muted);
+}
+html[data-ai-theme="editorial"] .evidence-strip-grid .evidence-boundary strong { font-size: var(--ai-small); }
+html[data-ai-theme="editorial"] .evidence-kicker { color: var(--ai-ink); }
+html[data-ai-theme="editorial"] .evidence-status {
+    background: var(--ai-soft);
+    color: var(--color-warning);
+    border: 1px solid var(--ai-line);
+    font: 500 var(--ai-small)/1.6 var(--ai-font);
+}
+html[data-ai-theme="editorial"] .evidence-strip-boundary { grid-column: 1 / -1; }
+html[data-ai-theme="editorial"] .evidence-boundary { grid-column: 1 / -1; }
+html[data-ai-theme="editorial"] .evidence-strip-grid > div:nth-child(3) { grid-column: 1 / -1; }
+html[data-ai-theme="editorial"] .evidence-kicker { font-size: 0; }
+html[data-ai-theme="editorial"] .evidence-kicker::after { content: "证据账本"; font: 600 var(--ai-body)/1.6 var(--ai-font); letter-spacing: 0; }
+html[data-ai-theme="editorial"] :is(.heat-header, .heat-trend-header) {
+    padding: 16px 20px;
     background: var(--ai-soft);
     color: var(--ai-ink);
+    border-bottom: 1px solid var(--ai-line);
+    box-shadow: none;
 }
-html[data-ai-page="home"] :is(.tracking-search input, .kb-search input) {
+html[data-ai-theme="editorial"] :is(.heat-header-title, .heat-trend-title) { margin: 0; }
+html[data-ai-theme="editorial"] :is(.table-wrap, .table-container, .heat-body) { max-width: 100%; overflow-x: auto; border: 1px solid var(--ai-line); border-radius: 0; }
+html[data-ai-theme="editorial"] table { width: 100%; border-collapse: collapse; font: 400 var(--ai-small)/1.8 var(--ai-font); }
+html[data-ai-theme="editorial"] :is(th, td) {
+    font: 400 var(--ai-small)/1.8 var(--ai-font);
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--ai-line);
+    color: var(--color-text-body);
+    overflow-wrap: anywhere;
+}
+html[data-ai-theme="editorial"] th { font-weight: 600; color: var(--ai-ink); background: var(--ai-soft); }
+html[data-ai-theme="editorial"] :is(.heat-table th, .heat-table td) { white-space: normal; min-width: 88px; }
+html[data-ai-theme="editorial"] .heat-table th:first-child { min-width: 160px; }
+html[data-ai-theme="editorial"] :is(.callout, .news-card-why, .deep-focus, .insight-summary) {
+    padding: 16px 20px;
+    border: 0;
+    border-left: 3px solid var(--ai-accent);
+    border-radius: 0;
+    background: var(--ai-soft);
+    color: var(--color-text-body);
+    box-shadow: none;
+}
+html[data-ai-theme="editorial"] :is(.tab-nav, .tab-navigation) {
+    display: flex;
+    gap: 0;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--ai-line);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    position: static;
+    margin: 24px 0 32px;
+}
+html[data-ai-theme="editorial"] .tab-btn {
+    flex: 1;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-text-muted);
+    font: 500 var(--ai-small)/1.6 var(--ai-font);
+    box-shadow: none;
+    transform: none;
+}
+html[data-ai-theme="editorial"] .tab-btn.active { background: transparent; color: var(--ai-accent); border-bottom-color: var(--ai-accent); }
+html[data-ai-page="home"] .stats-grid { gap: 0; padding: 0 0 24px; margin: 0; border-bottom: 1px solid var(--ai-line); }
+html[data-ai-page="home"] .stat-card {
+    background: transparent;
+    padding: 8px 24px;
+    border: 0;
+    border-right: 1px solid var(--ai-line);
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+    text-align: left;
+}
+html[data-ai-page="home"] .stat-card:first-child { padding-left: 0; }
+html[data-ai-page="home"] .stat-card:last-child { border-right: 0; }
+html[data-ai-theme="editorial"] :is(.stat-value, .stat-number) {
+    background: none;
+    -webkit-text-fill-color: var(--ai-ink);
+    color: var(--ai-ink);
+    font: 600 32px/1.3 var(--ai-font);
+    font-variant-numeric: tabular-nums;
+}
+html[data-ai-theme="editorial"] .stat-label { font: 400 var(--ai-small)/1.8 var(--ai-font); color: var(--color-text-muted); }
+html[data-ai-theme="editorial"] .stat-card::before { display: none; }
+html[data-ai-theme="editorial"] :is(.about-toggle-btn, .calendar-nav-btn, .calendar-day) { min-height: 44px; border-radius: 4px; }
+html[data-ai-theme="editorial"] :is(.tracking-search input, .kb-search input) {
+    width: 100%;
+    min-height: 44px;
     background: var(--ai-surface);
     border: 1px solid #91978F;
     border-radius: 4px;
-    min-height: 44px;
     font-size: var(--ai-body);
 }
-html[data-ai-page="home"] .footer {
-    background: transparent;
-    border-top: 1px solid var(--ai-line);
-    color: var(--color-text-muted);
-}
-
-html[data-ai-page="daily"] .content-inner,
-html[data-ai-page="weekly"] .content-inner {
-    padding-top: 36px;
-}
-html[data-ai-theme="editorial"] .doc-header {
-    padding: 28px 0 24px !important;
-    margin-bottom: 24px !important;
-    background: transparent !important;
-    border: 0 !important;
-    border-top: 1px solid var(--ai-ink) !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-}
-html[data-ai-theme="editorial"] :is(.section-card, .board-section, .news-card, .sidebar-nav) {
-    border-color: var(--ai-line) !important;
-    box-shadow: none !important;
-}
-html[data-ai-theme="editorial"] :is(.section-card, .board-section, .news-card):hover {
-    box-shadow: none !important;
-}
-html[data-ai-theme="editorial"] :is(.heat-header, .heat-trend-header) {
-    background: var(--ai-soft) !important;
-    background-image: none !important;
-    color: var(--ai-ink) !important;
-    border-bottom: 1px solid var(--ai-line);
-}
-html[data-ai-theme="editorial"] :is(.heat-header-label, .heat-trend-label) {
-    opacity: 1;
-    color: var(--color-text-secondary);
-    font-size: var(--ai-small);
-}
-html[data-ai-theme="editorial"] :is(.heat-header-title, .heat-trend-title) {
-    font-size: var(--ai-heading-size);
-    line-height: 1.6;
-}
-html[data-ai-theme="editorial"] .stat-card::before {
-    background: var(--ai-line) !important;
-}
-html[data-ai-theme="editorial"] .header-meta {
-    padding-top: 12px;
-    font-size: var(--ai-small);
-    line-height: 1.8;
-    color: var(--color-text-muted) !important;
-}
-html[data-ai-theme="editorial"] .doc-header > div:not(.header-badge) {
-    color: var(--color-text-muted) !important;
-}
-html[data-ai-theme="editorial"] .doc-header .meta-icon {
-    stroke: currentColor !important;
-}
-html[data-ai-theme="editorial"] .sidebar-nav {
-    background: var(--ai-paper);
-    border-color: var(--ai-line);
-    padding-top: 28px;
-}
-html[data-ai-theme="editorial"] .sidebar-nav.sidebar-collapsed {
-    padding: 0 !important;
-}
-html[data-ai-theme="editorial"] .sidebar-doc-title {
-    font-family: var(--ai-heading);
-    font-size: var(--ai-heading-size);
-    font-weight: 700;
-    padding-bottom: 24px;
-}
-html[data-ai-theme="editorial"] .toc-link {
-    padding-top: 11px !important;
-    padding-bottom: 11px !important;
-    line-height: 1.7;
-    min-height: 44px;
-}
-html[data-ai-theme="editorial"] .toc-link.toc-active {
-    color: var(--ai-ink);
-    border-left-color: var(--ai-ink);
-    background: var(--ai-soft);
-}
-html[data-ai-theme="editorial"] .sidebar-collapse-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 4px;
-}
-html[data-ai-theme="editorial"] :is(.overview, .coverage-bar) {
-    background: var(--ai-surface);
-    border: 1px solid var(--ai-line);
-    border-radius: 8px;
-    box-shadow: none;
-}
-html[data-ai-theme="editorial"] .overview {
-    padding: var(--ai-card-pad);
-    margin-bottom: var(--ai-section-gap);
-}
-html[data-ai-theme="editorial"] :is(.overview-label, .overview-text) {
-    font-size: var(--ai-body);
-    line-height: 1.8;
-}
-html[data-ai-theme="editorial"] .overview-label {
-    color: var(--ai-ink);
-}
-html[data-ai-theme="editorial"] .heat-table th {
-    background: var(--ai-soft);
-    color: var(--ai-ink);
-    border-bottom: 1px solid var(--ai-line);
-    font-size: var(--ai-small);
-    letter-spacing: 0;
-    white-space: nowrap;
-}
-html[data-ai-theme="editorial"] .heat-body {
-    overflow-x: auto;
-    max-width: 100%;
-    padding: 16px 20px;
-}
-html[data-ai-theme="editorial"] .heat-table {
-    min-width: 720px;
-}
-html[data-ai-theme="editorial"] .heat-table :is(th, td):first-child {
-    min-width: 56px;
-    text-align: center;
-}
-html[data-ai-theme="editorial"] .heat-table :is(th, td):nth-child(2) {
-    min-width: 140px;
-}
-html[data-ai-theme="editorial"] .heat-table :is(th, td):nth-child(3) {
-    min-width: 130px;
-}
-html[data-ai-theme="editorial"] .heat-table :is(th, td):nth-child(4) {
-    white-space: nowrap;
-    min-width: 64px;
-}
-html[data-ai-theme="editorial"] .heat-trend-tag {
-    white-space: nowrap;
-    font-size: var(--ai-small);
-}
-html[data-ai-theme="editorial"] .heat-table td {
-    font-size: var(--ai-small);
-    line-height: 1.8;
-    padding-top: 16px;
-    padding-bottom: 16px;
-}
-html[data-ai-theme="editorial"] .heat-table tr:hover {
-    background: var(--ai-soft);
-}
-html[data-ai-theme="editorial"] .heat-bar-fill {
-    background: var(--ai-ink);
-}
-html[data-ai-theme="editorial"] .heat-bar-empty {
-    background: var(--ai-line);
-}
-html[data-ai-theme="editorial"] .heat-body > p {
-    font-size: var(--ai-small);
-    line-height: 1.8;
-}
-html[data-ai-theme="editorial"] .evidence-strip {
-    background: var(--ai-surface);
-    color: var(--ai-ink);
-    border: 1px solid var(--ai-line);
-    border-radius: 8px;
-    padding: var(--ai-card-pad);
-    margin-bottom: var(--ai-section-gap);
-}
-html[data-ai-theme="editorial"] .evidence-strip-head {
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
-}
-html[data-ai-theme="editorial"] .evidence-kicker {
-    color: var(--color-text-muted);
-    font: 600 var(--ai-small)/1.6 var(--ai-font);
-    letter-spacing: .08em;
-}
-html[data-ai-theme="editorial"] .evidence-strip-grid {
-    background: var(--ai-line);
-    border-color: var(--ai-line);
-}
-html[data-ai-theme="editorial"] .evidence-strip-grid > div {
-    background: var(--ai-surface);
-    padding: 18px 20px;
-}
-html[data-ai-theme="editorial"] .evidence-strip-grid strong {
-    color: var(--ai-ink);
-    font: 600 28px/1.3 var(--ai-font);
-    font-variant-numeric: tabular-nums;
-}
-html[data-ai-theme="editorial"] .evidence-strip-grid span {
-    color: var(--color-text-secondary);
-    font-size: var(--ai-small);
-    line-height: 1.8;
-    overflow-wrap: anywhere;
-}
-html[data-ai-theme="editorial"] .evidence-strip-grid .evidence-boundary strong {
-    color: var(--ai-ink);
-    font: 600 var(--ai-small)/1.8 var(--ai-font);
-}
-html[data-ai-theme="editorial"] .evidence-strip-grid .evidence-boundary span {
-    color: var(--color-text-secondary);
-}
-html[data-ai-theme="editorial"] .evidence-status.partial {
-    background: #FFF5E6;
-    color: #795B21;
-}
-html[data-ai-theme="editorial"] .evidence-status.ready {
-    background: #F0F7F3;
-    color: #047857;
-}
-html[data-ai-theme="editorial"] .overview-grid {
-    gap: 20px;
-}
-html[data-ai-theme="editorial"] .overview-item {
-    min-width: 0;
-    overflow-wrap: anywhere;
-    padding: 16px 18px;
-    background: transparent;
-    border: 1px solid var(--ai-line);
-    border-radius: 6px;
-}
-html[data-ai-theme="editorial"] .overview-grid.five-cols {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 16px;
-}
-html[data-ai-theme="editorial"] .overview-grid.five-cols > .overview-item {
-    grid-column: span 2;
-}
-html[data-ai-theme="editorial"] .overview-grid.five-cols > .overview-item:nth-child(n + 4) {
-    grid-column: span 3;
-}
-html[data-ai-theme="editorial"] .overview-item-label {
-    color: var(--ai-ink);
-    font-size: var(--ai-small);
-    line-height: 1.75;
-}
-html[data-ai-theme="editorial"] .overview-item-text {
-    color: var(--color-text-secondary);
-    font-size: var(--ai-small);
-    line-height: 1.8;
-}
-html[data-ai-theme="editorial"] .overview-item:hover {
-    border-color: var(--ai-line);
-    box-shadow: none;
-}
-html[data-ai-theme="editorial"] :is(.overview-title, .overview-label, .overview-item h3) {
-    color: var(--ai-ink);
-    font-size: var(--ai-heading-size);
-    line-height: 1.6;
-}
-html[data-ai-theme="editorial"] :is(.overview-text, .overview-item p) {
-    color: var(--color-text-secondary);
-    font-size: var(--ai-small);
-    line-height: 1.8;
-}
-html[data-ai-theme="editorial"] .report-section {
-    margin-bottom: 40px;
-}
-html[data-ai-theme="editorial"] :is(.section-heading, .doc-chapter-label) {
-    color: var(--ai-ink);
-    background: none;
-    font-family: var(--ai-font);
-    font-size: var(--ai-small);
-    font-weight: 600;
-    letter-spacing: .06em;
-}
-html[data-ai-theme="editorial"] section > h2 {
-    font: 700 var(--ai-title)/1.5 var(--ai-heading);
-    border-bottom: 1px solid var(--ai-line);
-    padding-bottom: 16px;
-    margin-top: 40px !important;
-    margin-bottom: 24px !important;
-}
-html[data-ai-theme="editorial"] :is(.news-card, .weekly-news-card, .insight-card) {
-    padding: var(--ai-card-pad) !important;
-    margin-bottom: 24px;
-}
-html[data-ai-theme="editorial"] :is(.news-title-row, .news-card-title, .insight-card h3) {
-    font-size: var(--ai-heading-size);
-    line-height: 1.65;
-    font-weight: 600;
-    color: var(--color-text-primary);
-    overflow-wrap: anywhere;
-}
-html[data-ai-theme="editorial"] :is(.news-summary-compact, .news-card-desc, .news-card-why, .insight-card > p, .deep-focus-body p, .callout) {
-    font-size: var(--ai-body) !important;
-    line-height: 1.85;
-    color: var(--color-text-body);
-    max-width: 100%;
-    overflow-wrap: anywhere;
-}
-html[data-ai-theme="editorial"] :is(.news-source-inline, .news-card-meta, .news-meta) {
-    font-size: var(--ai-small);
-    line-height: 1.8;
-    color: var(--color-text-muted);
-    overflow-wrap: anywhere;
-}
-html[data-ai-theme="editorial"] .news-item {
-    padding: 24px 0;
-    border-bottom: 1px solid var(--ai-line);
-}
-html[data-ai-theme="editorial"] .callout {
-    background: var(--ai-soft);
-    background-image: none;
-    border: 1px solid var(--ai-line);
-    border-left-color: var(--ai-accent) !important;
-    border-left-width: 2px !important;
-    border-radius: 0 6px 6px 0;
-    padding: 24px 28px;
-    box-shadow: none;
-}
-html[data-ai-theme="editorial"] :is(.deep-focus, .deep-focus-card, .macro-narrative, .narrative-card) {
-    background: var(--ai-surface);
-    background-image: none;
-    border: 1px solid var(--ai-line);
-    border-radius: 8px;
-    box-shadow: none;
-}
-html[data-ai-theme="editorial"] .doc-footer {
-    background: transparent;
-    border-top: 1px solid var(--ai-line);
-    border-radius: 0;
-    padding: 36px 0;
-    margin-top: 48px;
-    box-shadow: none;
-}
-html[data-ai-theme="editorial"] :is(.doc-footer p, .footer-desc, .footer-meta) {
-    font-size: var(--ai-small);
-    color: var(--color-text-muted);
-}
-html[data-ai-theme="editorial"] .scroll-to-top {
-    background: var(--ai-ink);
-    color: white;
-    border-radius: 6px;
-    box-shadow: none;
-    min-width: 44px;
-    min-height: 44px;
-}
-
-@media (min-width: 1024px) {
-    html[data-ai-theme="editorial"] :is(.news-summary-compact, .news-card-desc, .news-card-why, .insight-card > p, .deep-focus-body p) {
-        max-width: 680px;
-    }
-}
-@media (max-width: 1023px) {
-    :root[data-ai-theme="editorial"] { --content-pad: 28px; }
+html[data-ai-theme="editorial"] .calendar-container { max-width: none; }
+html[data-ai-theme="editorial"] .calendar-day.has-report { background: var(--ai-soft); color: var(--ai-ink); }
+html[data-ai-theme="editorial"] :is(.animate-on-scroll, .report-card, .subscribe-section) { opacity: 1 !important; transform: none !important; }
+html[data-ai-theme="editorial"] .tab-panel { animation: none !important; }
+html[data-ai-theme="editorial"] :is(.report-card, .subscribe-section, .footer, .doc-footer) { background: var(--ai-surface); border-color: var(--ai-line); color: var(--color-text-body); box-shadow: none; border-radius: 6px; }
+html[data-ai-theme="editorial"] .reading-progress-fill { background: var(--ai-accent); }
+html[data-ai-theme="editorial"] :is(a, button, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--ai-accent); outline-offset: 3px; }
+@media (max-width: 1079px) {
+    html[data-ai-theme="editorial"] .layout-wrapper { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    html[data-ai-theme="editorial"] [data-ai-component="navigation"] { position: static; border: 0; border-bottom: 1px solid var(--ai-line); max-height: 240px; padding: 0 0 16px; }
 }
 @media (max-width: 767px) {
-    :root[data-ai-theme="editorial"] { --content-pad: 20px; --ai-title: 22px; --ai-heading-size: 18px; --ai-card-pad: 20px; --ai-section-gap: 32px; }
-    html[data-ai-page="home"] .container { padding: 20px; }
-    html[data-ai-page="home"] .header { padding: 12px 0 28px; }
-    html[data-ai-page="home"] .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 0; }
-    html[data-ai-page="home"] .stat-card { padding: 0 12px; }
-    html[data-ai-page="home"] .stat-card:nth-child(3n) { border-right: 0; }
-    html[data-ai-page="home"] .stat-card:nth-child(3n + 1) { padding-left: 0; }
-    html[data-ai-page="home"] .section { padding: var(--ai-card-pad); }
-    html[data-ai-page="home"] .weekly-report-card { padding: 20px; gap: 12px; }
-    html[data-ai-theme="editorial"] .tab-label { display: inline; }
-    html[data-ai-theme="editorial"] .tab-btn { flex: 0 0 auto; padding: 10px 14px; }
-    html[data-ai-theme="editorial"] :is(.tab-nav, .tab-navigation) { top: 8px; }
-    html[data-ai-theme="editorial"] .content-inner { padding-top: 20px; }
-    html[data-ai-theme="editorial"] .doc-header { padding-top: 20px !important; }
-    html[data-ai-theme="editorial"] .overview-grid.five-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    html[data-ai-theme="editorial"] .overview-grid.five-cols > .overview-item:nth-child(n) { grid-column: auto; }
-    html[data-ai-theme="editorial"] .overview-grid.five-cols > .overview-item:last-child { grid-column: 1 / -1; }
-    html[data-ai-theme="editorial"] .overview { padding: var(--ai-card-pad); }
-    html[data-ai-theme="editorial"] :is(.news-card, .weekly-news-card, .insight-card) { padding: var(--ai-card-pad) !important; }
-    html[data-ai-theme="editorial"] .callout { padding: 20px; }
-    html[data-ai-theme="editorial"] .sidebar-collapse-btn { display: none; }
-    html[data-ai-theme="editorial"] .sidebar-nav { display: none; }
-    html[data-ai-theme="editorial"] .layout-wrapper { display: block; }
-    html[data-ai-theme="editorial"] .coverage-bar { flex-wrap: wrap; gap: 12px; }
-    html[data-ai-theme="editorial"] .coverage-bar .bar { min-width: 100px; }
-    html[data-ai-theme="editorial"] .evidence-strip { padding: 20px; }
-    html[data-ai-theme="editorial"] .evidence-strip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    html[data-ai-theme="editorial"] .evidence-strip-grid > div { padding: 16px; }
-    html[data-ai-theme="editorial"] .evidence-strip-grid > div:nth-child(3),
-    html[data-ai-theme="editorial"] .evidence-strip-grid .evidence-boundary { grid-column: 1 / -1; }
-}
-@media (max-width: 479px) {
-    html[data-ai-page="home"] .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    html[data-ai-page="home"] .stat-card { border-right: 0; padding-left: 0; }
-    html[data-ai-page="home"] .stat-card:last-child { grid-column: 1 / -1; border-top: 1px solid var(--ai-line); padding-top: 16px; }
-    html[data-ai-page="home"] .header a { padding: 12px 16px !important; flex-wrap: wrap; }
-    html[data-ai-theme="editorial"] .overview-grid.five-cols { grid-template-columns: minmax(0, 1fr); }
-    html[data-ai-theme="editorial"] .overview-grid.five-cols > .overview-item:nth-child(n) { grid-column: auto; }
-    html[data-ai-theme="editorial"] .overview-item { padding: 14px 16px; }
-    html[data-ai-theme="editorial"] .header-meta { gap: 8px 16px; }
-    html[data-ai-page="home"] .calendar-day { font-size: var(--ai-small); }
+    :root[data-ai-theme="editorial"] { --ai-title: 22px; --ai-heading-size: 18px; --ai-card-pad: 20px; --ai-section-gap: 24px; }
+    .ai-masthead-inner { padding: 12px 20px; gap: 12px; flex-wrap: wrap; min-height: 76px; }
+    html[data-ai-theme="editorial"] .ai-brand { font-size: 24px; }
+    .ai-brand-description { display: none; }
+    .ai-breadcrumb { gap: 8px; }
+    html[data-ai-theme="editorial"] :is(.container, .layout-wrapper) { padding: 28px 20px 48px; }
+    html[data-ai-theme="editorial"] :is(.overview-grid, .overview-items) { grid-template-columns: minmax(0, 1fr); }
+    html[data-ai-theme="editorial"] .evidence-strip-grid > div { padding: 12px; font-size: var(--ai-small); }
+    html[data-ai-theme="editorial"] :is(.tab-nav, .tab-navigation) { overflow-x: auto; }
+    html[data-ai-theme="editorial"] .tab-btn { padding: 12px; white-space: nowrap; }
+    html[data-ai-page="home"] .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
+    html[data-ai-page="home"] .stat-card { padding: 8px 16px; }
+    html[data-ai-page="home"] .stat-card:nth-child(odd) { padding-left: 0; }
+    html[data-ai-page="home"] .stat-card:nth-child(even) { border-right: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-    html[data-ai-theme="editorial"] { scroll-behavior: auto; }
-    html[data-ai-theme="editorial"] *,
-    html[data-ai-theme="editorial"] *::before,
-    html[data-ai-theme="editorial"] *::after {
-        animation: none !important;
-        transition: none !important;
-    }
+    html[data-ai-theme="editorial"] * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 @media print {
-    html[data-ai-theme="editorial"] body { background: white !important; font-size: 12pt; }
-    html[data-ai-theme="editorial"] :is(.sidebar-nav, .sidebar-collapse-btn, .tab-nav, .tab-navigation, .scroll-to-top) { display: none !important; }
+    html[data-ai-theme="editorial"] :is(.ai-masthead, .sidebar, .sidebar-nav, .tab-nav, .tab-navigation, .subscribe-section) { display: none; }
+    html[data-ai-theme="editorial"] .layout-wrapper { display: block; padding: 0; }
     html[data-ai-theme="editorial"] .tab-panel { display: block !important; }
-    html[data-ai-theme="editorial"] :is(.container, .content-inner) { max-width: none; padding: 0; }
-    html[data-ai-theme="editorial"] :is(.table-wrap, .table-container) { overflow: visible; }
-    html[data-ai-theme="editorial"] .heat-body { overflow: visible; }
-    html[data-ai-theme="editorial"] .heat-table { min-width: 0; }
-    html[data-ai-theme="editorial"] .heat-table :is(th, td) { min-width: 0 !important; padding: 8px; white-space: normal; }
-    html[data-ai-theme="editorial"] :is(.news-card, .insight-card, .overview) { break-inside: avoid; }
-    html[data-ai-theme="editorial"] a { color: #1A1A1A; text-decoration: underline; }
+    html[data-ai-theme="editorial"] [data-ai-component="panel"] { break-inside: avoid; border: 0; padding: 16px 0; }
+    html[data-ai-theme="editorial"] :is(.table-wrap, .table-container, .heat-body) { overflow: visible; }
 }
 </style>
 </head>
-<body>
+<body><!-- ai-editorial-chrome:start --><header class="ai-masthead" data-ai-chrome="true"><div class="ai-masthead-inner"><a class="ai-brand" href="../../index.html"><span class="ai-brand-mark" aria-hidden="true"></span>AI 洞察</a><span class="ai-brand-description">持续追踪 AI 行业动态</span><nav class="ai-breadcrumb" aria-label="站点导航"><a href="../../index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">每周洞察</span></nav></div></header><!-- ai-editorial-chrome:end -->
 <a class="skip-to-content" href="#main-content">跳到主内容</a>
 <div class="layout-wrapper">
     <!-- SIDEBAR -->
-    <nav class="sidebar-nav" id="sidebar" aria-label="目录导航">
+    <nav class="sidebar-nav" id="sidebar" aria-label="目录导航" data-ai-component="navigation">
         <div class="sidebar-doc-title">AI 周报 2026-W17</div>
         <div class="toc-section">
             <div class="toc-group-label">目录</div>
@@ -1108,13 +727,13 @@ html[data-ai-theme="editorial"] .scroll-to-top {
     <!-- MAIN CONTENT -->
     <main class="main-content" id="main-content">
         <!-- HEADER -->
-        <div class="doc-header">
+        <div class="doc-header" data-ai-component="heading">
             <div class="header-badge-row">
-                <span class="header-badge">📊 AI 周报</span>
-                <span class="header-badge" style="background: var(--color-warning-50); border-color: rgba(217,119,6,0.2); color: var(--color-warning);">W17 · 2026</span>
+                <span class="header-badge" data-ai-component="meta">📊 AI 周报</span>
+                <span class="header-badge" data-ai-component="meta">W17 · 2026</span>
             </div>
-            <h1 class="header-title">AI 洞察周报<br>2026年第17周（04/20 - 04/26）</h1>
-            <p class="header-subtitle">GPT-5.5 × Claude Opus 4.7 同日双发 · OpenAI 史诗融资 $1220亿 · Cursor $500亿估值 · AI原生应用寒武纪大爆发</p>
+            <h1 class="header-title" data-ai-component="heading-text">AI 洞察周报<br>2026年第17周（04/20 - 04/26）</h1>
+            <p class="header-subtitle" data-ai-component="summary">GPT-5.5 × Claude Opus 4.7 同日双发 · OpenAI 史诗融资 $1220亿 · Cursor $500亿估值 · AI原生应用寒武纪大爆发</p>
             <div class="header-meta-row">
                 <span class="header-meta-chip">🗓 2026-04-27 生成</span>
                 <span class="header-meta-chip">📰 覆盖6天日报</span>
@@ -1126,7 +745,7 @@ html[data-ai-theme="editorial"] .scroll-to-top {
         <!-- OVERVIEW -->
         <section id="overview">
             <div class="doc-chapter-label">本周速览</div>
-            <h2>📋 本周概览</h2>
+            <h2 data-ai-component="heading-text">📋 本周概览</h2>
             <div class="overview-grid animate-on-scroll">
                 <div class="overview-card">
                     <div class="overview-card-label">🧠 大模型</div>
@@ -1154,43 +773,43 @@ html[data-ai-theme="editorial"] .scroll-to-top {
         <!-- TOP 5 -->
         <section id="top5">
             <div class="doc-chapter-label">核心事件</div>
-            <h2>🔥 本周 Top 5</h2>
+            <h2 data-ai-component="heading-text">🔥 本周 Top 5</h2>
 
-            <div class="news-card animate-on-scroll" style="--card-accent: var(--color-info);">
+            <div class="news-card animate-on-scroll" style="--card-accent: var(--color-info)" data-ai-component="story">
                 <div class="news-card-rank">No.1 · 资本格局</div>
-                <div class="news-card-title">OpenAI 完成史诗级融资 $1220 亿美元，科技史最大单笔</div>
+                <div class="news-card-title" data-ai-component="title">OpenAI 完成史诗级融资 $1220 亿美元，科技史最大单笔</div>
                 <div class="news-card-source">📎 OpenAI · 2026-04-21</div>
                 <div class="news-card-desc">OpenAI 完成科技史上最大单笔融资 $1220 亿美元，估值达 $1500 亿，由微软、英伟达等顶级机构领投。资本加注力度前所未有，奠定未来3-5年的计算资源与研发优势护城河。2026年Q1全球AI融资总额达$3000亿，其中80%流向AI初创公司，AI已成为资本市场最热赛道。</div>
                 <div class="news-card-why"><strong>为什么重要：</strong>AI基础设施竞争进入"赢家通吃"阶段，超大规模融资意味着后来者追赶成本指数级上升。同时这也是对未来技术不确定性的对冲——用资本换时间，用时间换技术迭代的容错空间。</div>
             </div>
 
-            <div class="news-card animate-on-scroll" style="--card-accent: var(--color-purple); transition-delay: 0.06s;">
+            <div class="news-card animate-on-scroll" style="--card-accent: var(--color-purple);transition-delay: 0.06s" data-ai-component="story">
                 <div class="news-card-rank">No.2 · 模型能力</div>
-                <div class="news-card-title">GPT-5.5 × Claude Opus 4.7 同日双发，Agentic Coding 元年正式开启</div>
+                <div class="news-card-title" data-ai-component="title">GPT-5.5 × Claude Opus 4.7 同日双发，Agentic Coding 元年正式开启</div>
                 <div class="news-card-source">📎 OpenAI & Anthropic · 2026-04-24</div>
                 <div class="news-card-desc">OpenAI 发布 GPT-5.5（Terminal-Bench 2.0 达82.7%，SWE-Bench Pro 达58.6%，定价 $5/$30 per 1M token）；同日 Anthropic 发布 Claude Opus 4.7 GA（93-task coding benchmark 提升13%，支持 2,576px 高分辨率视觉，定价 $5/$25）。两大旗舰同日发布，AI编程已从辅助工具升级为自主执行智能体。</div>
                 <div class="news-card-why"><strong>为什么重要：</strong>当 AI 能在真实工程环境中可靠地完成多步骤任务，开发者的工作流将从"写代码"转向"审代码"。Agentic Coding 时代的核心竞争力不再是 benchmark 分数，而是在生产环境中"不崩溃"的可靠性。</div>
             </div>
 
-            <div class="news-card animate-on-scroll" style="--card-accent: var(--color-success); transition-delay: 0.12s;">
+            <div class="news-card animate-on-scroll" style="--card-accent: var(--color-success);transition-delay: 0.12s" data-ai-component="story">
                 <div class="news-card-rank">No.3 · 赛道估值</div>
-                <div class="news-card-title">Cursor 完成 $20 亿融资，估值 $500 亿+，8个月翻倍</div>
+                <div class="news-card-title" data-ai-component="title">Cursor 完成 $20 亿融资，估值 $500 亿+，8个月翻倍</div>
                 <div class="news-card-source">📎 Cursor / a16z · 2026-04-25</div>
                 <div class="news-card-desc">AI 编程工具 Cursor 完成 $20 亿融资，估值突破 $500 亿，由 a16z 领投，NVIDIA 和 Thrive Capital 参与。2025年11月估值 $293 亿，仅8个月翻倍。Cursor 3 同步推出 Agents Window，支持多 Agent 并行运行，覆盖本地、云端和 SSH 环境，与 SpaceX 合作进入专业领域。</div>
                 <div class="news-card-why"><strong>为什么重要：</strong>AI编程工具赛道已被资本市场认可为千亿美元级别市场。产品体验与持续迭代能力是核心竞争壁垒，单工具估值突破千亿人民币预示行业格局重构加速。</div>
             </div>
 
-            <div class="news-card animate-on-scroll" style="--card-accent: var(--color-warning); transition-delay: 0.18s;">
+            <div class="news-card animate-on-scroll" style="--card-accent: var(--color-warning);transition-delay: 0.18s" data-ai-component="story">
                 <div class="news-card-rank">No.4 · 行业颠覆</div>
-                <div class="news-card-title">Claude Design + Workspace Agents 同周发布，AI原生应用寒武纪大爆发</div>
+                <div class="news-card-title" data-ai-component="title">Claude Design + Workspace Agents 同周发布，AI原生应用寒武纪大爆发</div>
                 <div class="news-card-source">📎 Anthropic Labs & OpenAI · 2026-04-22~23</div>
                 <div class="news-card-desc">Anthropic Labs 发布 Claude Design，支持自然语言生成完整设计作品，非专业人士也能"一步到位"完成设计；OpenAI 正式发布 ChatGPT Workspace Agents，基于 Codex 技术，企业可创建跨工具、跨团队自动运行的 AI 代理。两大产品同周落地，标志 AI 应用从概念验证进入规模化阶段。</div>
                 <div class="news-card-why"><strong>为什么重要：</strong>"端到端化"成为 AI 应用主流范式——不再只是单环节辅助，而是覆盖从输入到输出的完整链条。设计和办公自动化将迎来大规模颠覆，大量"长尾 AI 应用"即将涌现。</div>
             </div>
 
-            <div class="news-card animate-on-scroll" style="--card-accent: var(--color-danger); transition-delay: 0.24s;">
+            <div class="news-card animate-on-scroll" style="--card-accent: var(--color-danger);transition-delay: 0.24s" data-ai-component="story">
                 <div class="news-card-rank">No.5 · 迭代加速</div>
-                <div class="news-card-title">多模态模型进入"周更"时代，Qwen3.6 成本降80%，DeepL同传破200ms人类极限</div>
+                <div class="news-card-title" data-ai-component="title">多模态模型进入"周更"时代，Qwen3.6 成本降80%，DeepL同传破200ms人类极限</div>
                 <div class="news-card-source">📎 多家 · 2026-04-20~21</div>
                 <div class="news-card-desc">本周内：Qwen3.6-Flash（成本降80%，MoE架构）、DeepL Meeting Translator（200ms 延迟突破人类同传300ms极限）、GPT-5.4 Thinking 版、豆包2.0 Pro（对标 GPT-5.2 与 Gemini 3 Pro）相继发布。模型迭代进入"周更"节奏，竞争维度从"谁技术更强"转向"谁迭代更快"。</div>
                 <div class="news-card-why"><strong>为什么重要：</strong>Qwen3.6 的80%成本降幅使中小企业 AI 应用门槛大幅降低；DeepL 实时同传的技术突破将重构跨国会议、跨境客服等大量场景。当 token 成本不再是瓶颈，AI 应用的商业模式将迎来根本性变革。</div>
@@ -1200,21 +819,21 @@ html[data-ai-theme="editorial"] .scroll-to-top {
         <!-- INSIGHT -->
         <section id="insight">
             <div class="doc-chapter-label">深度洞察</div>
-            <h2>🔮 本周洞察</h2>
+            <h2 data-ai-component="heading-text">🔮 本周洞察</h2>
 
-            <div class="insight-card animate-on-scroll">
+            <div class="insight-card animate-on-scroll" data-ai-component="panel">
                 <div class="insight-card-num">1</div>
                 <div class="insight-card-title">大模型竞争从"能力竞赛"转向"可靠性工程"</div>
                 <div class="insight-card-body">本周最值得关注的不是 benchmark 分数，而是各家对"稳定性"的强调。Claude Opus 4.7 的 loop resistance、GPT-5.5 的 Agentic Coding、Cursor 的多 Agent 协同——背后都指向同一个判断：AI 编程助手的真实价值，不在于单次任务得分，而在于「在真实工程环境中持续运行不崩溃」的可靠性。当 AI 能在企业生产环境中连续工作数小时，开发者的角色将从"执行者"升级为"监督者"。这是 2026 年大模型竞争的核心命题。</div>
             </div>
 
-            <div class="insight-card animate-on-scroll" style="transition-delay: 0.08s;">
+            <div class="insight-card animate-on-scroll" style="transition-delay: 0.08s" data-ai-component="panel">
                 <div class="insight-card-num">2</div>
                 <div class="insight-card-title">AI 应用寒武纪大爆发，"端到端化"成主流范式</div>
                 <div class="insight-card-body">Claude Design 和 Workspace Agents 的共同特点是"端到端"——不再只是流程中的一个环节，而是覆盖从输入到输出的完整链条。设计从"灵感"到"成稿"，办公从"需求"到"执行"，无需专业门槛。这一趋势预示：2026年将出现大量"长尾 AI 应用"——那些不值得雇佣 AI 团队、但用 AI 能显著提升效率的小场景。Figma、Canva 的 AI 升级 + DeepL 实时同传 + Notion 研究助理，都是这一浪潮中的冲浪板。</div>
             </div>
 
-            <div class="insight-card animate-on-scroll" style="transition-delay: 0.16s;">
+            <div class="insight-card animate-on-scroll" style="transition-delay: 0.16s" data-ai-component="panel">
                 <div class="insight-card-num">3</div>
                 <div class="insight-card-title">资本超级加速，但真正的分水岭在"落地能力"</div>
                 <div class="insight-card-body">本周 AI 融资事件密度极高：OpenAI $1220 亿、Cursor $20 亿、Q1 全球 AI 投资 $3000 亿（同比+150%）。但同时，摩根大通标杆案例（年投超10亿美元，已成全球第一 AI 企业）、特斯拉车机接入国产模型等落地事件同样引人注目。资本热潮下，真正的分水岭正在形成——谁能在真实业务场景中验证 ROI，谁就能在下一轮融资中赢得溢价。历史上搜索领域的谷歌、社交的 Facebook，都是在规模化落地中建立了护城河，而非仅靠技术领先。</div>
@@ -1224,7 +843,7 @@ html[data-ai-theme="editorial"] .scroll-to-top {
         <!-- LLM -->
         <section id="llm">
             <div class="doc-chapter-label">一、大模型</div>
-            <h2>🧠 大模型本周动态</h2>
+            <h2 data-ai-component="heading-text">🧠 大模型本周动态</h2>
             <div class="callout callout-purple animate-on-scroll">本周大模型赛场空前热闹：GPT-5.5 与 Claude Opus 4.7 同日双发，豆包 2.0 Pro 对标国际顶级，Qwen3.6-Flash 80%成本降幅重塑性价比赛道，多模态能力全面升级成标配。</div>
             <div class="table-wrap animate-on-scroll">
                 <table>
@@ -1247,7 +866,7 @@ html[data-ai-theme="editorial"] .scroll-to-top {
         <!-- AI CODING -->
         <section id="coding">
             <div class="doc-chapter-label">二、AI Coding</div>
-            <h2>⌨️ AI Coding 本周动态</h2>
+            <h2 data-ai-component="heading-text">⌨️ AI Coding 本周动态</h2>
             <div class="callout callout-info animate-on-scroll">AI编程工具完成了从"代码补全"到"Agent 中心"的范式转变。Cursor $500亿估值树立行业标杆，SpaceX 合作进入专业垂直领域，多 Agent 并行成为下一个竞争核心。</div>
             <div class="table-wrap animate-on-scroll">
                 <table>
@@ -1268,7 +887,7 @@ html[data-ai-theme="editorial"] .scroll-to-top {
         <!-- AI APP -->
         <section id="app">
             <div class="doc-chapter-label">三、AI 应用</div>
-            <h2>📱 AI 应用本周动态</h2>
+            <h2 data-ai-component="heading-text">📱 AI 应用本周动态</h2>
             <div class="callout callout-success animate-on-scroll">AI应用进入"端到端化"爆发阶段：Claude Design、Workspace Agents、Figma AI全面升级、Canva AI均指向同一趋势——覆盖完整工作链条，让非专业人士完成专业级工作。</div>
             <div class="table-wrap animate-on-scroll">
                 <table>
@@ -1290,7 +909,7 @@ html[data-ai-theme="editorial"] .scroll-to-top {
         <!-- AI INDUSTRY -->
         <section id="industry">
             <div class="doc-chapter-label">四、AI 行业</div>
-            <h2>🏭 AI 行业本周动态</h2>
+            <h2 data-ai-component="heading-text">🏭 AI 行业本周动态</h2>
             <div class="callout callout-warning animate-on-scroll">行业进入"超级资本周"：Q1 AI投资创$3000亿历史纪录，OpenAI $1220亿单笔融资改写历史，DeepSeek 完成首次融资，AI人才年薪百万成"起步价"。</div>
             <div class="table-wrap animate-on-scroll">
                 <table>
@@ -1311,7 +930,7 @@ html[data-ai-theme="editorial"] .scroll-to-top {
         <!-- ENTERPRISE -->
         <section id="enterprise">
             <div class="doc-chapter-label">五、企业AI转型</div>
-            <h2>🔄 企业 AI 转型本周动态</h2>
+            <h2 data-ai-component="heading-text">🔄 企业 AI 转型本周动态</h2>
             <div class="callout callout-success animate-on-scroll">企业AI转型从"实验期"进入"深水区"：摩根大通成为全球第一AI企业标杆，特斯拉车机接入国产模型标志跨行业融合，Web4.0概念涌现预示人机交互范式升级。</div>
             <div class="table-wrap animate-on-scroll">
                 <table>
@@ -1333,7 +952,7 @@ html[data-ai-theme="editorial"] .scroll-to-top {
         <!-- DATA -->
         <section id="data">
             <div class="doc-chapter-label">六、数据总览</div>
-            <h2>📊 本周数据总览</h2>
+            <h2 data-ai-component="heading-text">📊 本周数据总览</h2>
             <div class="stat-grid animate-on-scroll">
                 <div class="stat-card">
                     <div class="stat-num">20+</div>
@@ -1379,7 +998,7 @@ html[data-ai-theme="editorial"] .scroll-to-top {
         <!-- WATCHLIST -->
         <section id="watchlist">
             <div class="doc-chapter-label">七、下周关注</div>
-            <h2>👀 下周值得关注</h2>
+            <h2 data-ai-component="heading-text">👀 下周值得关注</h2>
             <div class="watch-item animate-on-scroll">
                 <div class="watch-badge watch-badge-hot">🔥 热</div>
                 <div class="watch-text"><strong>GPT-5.5 实际表现验证</strong> — 在真实企业工程场景中，GPT-5.5 的 Agentic Coding 能力能否超越 Claude Opus 4.7 的 loop resistance？第一批用户反馈将决定市场走向</div>
@@ -1405,7 +1024,7 @@ html[data-ai-theme="editorial"] .scroll-to-top {
         <!-- DAILY INDEX -->
         <section id="dailyindex">
             <div class="doc-chapter-label">附：日报索引</div>
-            <h2>📅 本周日报索引</h2>
+            <h2 data-ai-component="heading-text">📅 本周日报索引</h2>
             <ul class="daily-list">
                 <li class="daily-item animate-on-scroll">
                     <span class="daily-date">04-20 周一</span>
@@ -1443,7 +1062,7 @@ html[data-ai-theme="editorial"] .scroll-to-top {
         <!-- 本周学到的技术概念 -->
         <section style="margin-top:40px;">
             <div class="doc-chapter-label">八、技术词汇表</div>
-            <h2>📖 本周关键技术词汇</h2>
+            <h2 data-ai-component="heading-text">📖 本周关键技术词汇</h2>
             <div class="table-wrap animate-on-scroll">
                 <table>
                     <thead>
@@ -1466,7 +1085,7 @@ html[data-ai-theme="editorial"] .scroll-to-top {
         <!-- 本周宏观叙事 -->
         <section style="margin-top:20px;margin-bottom:48px;">
             <div class="doc-chapter-label">九、宏观叙事</div>
-            <h2>🌐 本周的宏观叙事</h2>
+            <h2 data-ai-component="heading-text">🌐 本周的宏观叙事</h2>
             <div class="callout callout-info animate-on-scroll">
                 <strong>主题：从工具到协作者，从辅助到主导</strong>
             </div>
