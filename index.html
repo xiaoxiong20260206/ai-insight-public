@@ -3081,6 +3081,34 @@ html[data-ai-theme="editorial"] [data-ai-component="heading"] .version-badge {
     font: 500 var(--ai-small)/1.8 var(--ai-font);
     vertical-align: middle;
 }
+html[data-ai-theme="editorial"] [data-ai-component="heading"] {
+    color: var(--ai-ink);
+    -webkit-text-fill-color: currentColor;
+}
+html[data-ai-theme="editorial"] [data-ai-component="heading"] .header-title {
+    color: var(--ai-ink);
+    -webkit-text-fill-color: currentColor;
+    background: none;
+    font: 700 var(--ai-display)/1.35 var(--ai-heading);
+    margin: 0 0 16px;
+    text-wrap: balance;
+}
+html[data-ai-theme="editorial"] [data-ai-component="heading"] :is(.header-date, .header-subtitle, .header-summary) {
+    color: var(--color-text-body);
+    -webkit-text-fill-color: currentColor;
+    font-size: var(--ai-body);
+    line-height: 1.8;
+    opacity: 1;
+}
+html[data-ai-theme="editorial"] [data-ai-component="heading"] .version-badge {
+    color: var(--ai-ink);
+    -webkit-text-fill-color: currentColor;
+    background: var(--ai-soft);
+    border: 1px solid var(--ai-line);
+    border-radius: 4px;
+    font: 500 var(--ai-small)/1.8 var(--ai-font);
+    vertical-align: middle;
+}
 </style>
 </head>
 <body><!-- ai-editorial-chrome:start --><header class="ai-masthead" data-ai-chrome="true"><div class="ai-masthead-inner"><a class="ai-brand" href="index.html"><span class="ai-brand-mark" aria-hidden="true"></span>AI 洞察</a><span class="ai-brand-description">持续追踪 AI 行业动态</span><nav class="ai-breadcrumb" aria-label="站点导航"><a href="index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">内容索引</span></nav></div></header><!-- ai-editorial-chrome:end -->
@@ -3104,15 +3132,15 @@ html[data-ai-theme="editorial"] [data-ai-component="heading"] .version-badge {
         <!-- Stats -->
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="stat-value green">88+</div>
+                <div class="stat-value green">分层</div>
                 <div class="stat-label">追踪人物</div>
             </div>
             <div class="stat-card">
-                <div class="stat-value blue">192+</div>
+                <div class="stat-value blue">分区</div>
                 <div class="stat-label">追踪公司</div>
             </div>
             <div class="stat-card">
-                <div class="stat-value purple">280+</div>
+                <div class="stat-value purple">分级</div>
                 <div class="stat-label">信息源</div>
             </div>
             <div class="stat-card">
@@ -3163,7 +3191,7 @@ html[data-ai-theme="editorial"] [data-ai-component="heading"] .version-badge {
                         <div class="flow-step-icon" style="background: linear-gradient(135deg, #059669, #10B981);">🎯</div>
                         <div class="flow-step-num">STEP 1</div>
                         <div class="flow-step-title">建立研究体系</div>
-                        <div class="flow-step-desc">追踪人而非新闻——22+核心人物、22+公司、280+信息源分三层管理</div>
+                        <div class="flow-step-desc">人物、公司与信源分层追踪，同一知识快照驱动检索与呈现</div>
                     </div>
                     <div class="flow-arrow">→</div>
                     <div class="flow-step">
@@ -4144,630 +4172,1219 @@ html[data-ai-theme="editorial"] [data-ai-component="heading"] .version-badge {
         </article>
         
         
-        <article id="tracking" class="tab-panel">
-            <section class="section" data-ai-component="panel">
-                <div class="section-header" data-ai-component="section-heading">
-                    <div class="section-icon" data-ai-component="decoration">🎯</div>
-                    <div>
-                        <h2 class="section-title" data-ai-component="title">追踪体系</h2>
-                        <p class="section-desc" data-ai-component="meta">AI行业人物、公司、信息源的系统化追踪清单（点击展开查看详情）</p>
-                    </div>
-                </div>
-
-                <!-- 搜索过滤 -->
-                <div class="tracking-search" style="margin: var(--spacing-md) 0 var(--spacing-lg); position: relative;">
-                    <input type="text" id="trackingSearch" placeholder="🔍 搜索人物、公司、关键词…" 
-                        style="width: 100%; padding: 12px 16px 12px 44px; font-size: 15px; border: 2px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); color: var(--color-text-primary); outline: none; transition: border-color 0.2s, box-shadow 0.2s;"
-                        onfocus="this.style.borderColor='var(--color-success)'; this.style.boxShadow='0 0 0 3px rgba(5,150,105,0.1)'"
-                        onblur="this.style.borderColor='var(--color-border)'; this.style.boxShadow='none'"
-                        oninput="filterTracking(this.value)">
-                    <svg style="position: absolute; left: 14px; top: 13px; width: 20px; height: 20px; color: var(--color-text-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="5"/><path d="M21 21l-4.35-4.35"/></svg>
-                    <div id="trackingSearchInfo" style="font-size: 12px; color: var(--color-text-muted); margin-top: 6px;"></div>
-                </div>
-
-                <!-- 人物追踪 -->
-                <div class="category-section">
-                    <div class="collapsible-header" onclick="toggleCollapsible(this)">
-                        <div class="collapsible-left">
-                            <span class="collapsible-emoji">👤</span>
-                            <span class="collapsible-title">人物追踪</span>
-                            <span class="collapsible-count">100+</span>
-                        </div>
-                        <span class="collapsible-icon">▼</span>
-                    </div>
-                    <div class="collapsible-content">
-                        <div style="padding: var(--spacing-md);">
-<h4 data-ai-component="heading-text">L1 实践者/构建者 — AI实验室核心</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>人物</th><th>公司/角色</th><th>主要渠道</th><th>追踪重点</th></tr></thead>
-<tbody>
-<tr><td><strong>Jason Wei</strong></td><td>OpenAI Research Lead</td><td>X, Papers</td><td>Chain-of-thought, 模型能力研究</td></tr>
-<tr><td><strong>Mark Chen</strong></td><td>OpenAI VP of Research</td><td>X, 采访</td><td>GPT/o-系列路线图</td></tr>
-<tr><td><strong>Noam Brown</strong></td><td>OpenAI Research (推理)</td><td>X, Papers</td><td>o1/o3 推理模型方法论</td></tr>
-<tr><td><strong>Barry Zhang</strong></td><td>Anthropic Head of Applied AI</td><td>X @barry_zyj</td><td>Agent设计原则, Skills范式</td></tr>
-<tr><td><strong>Amanda Askell</strong></td><td>Anthropic Alignment</td><td>X @amandaaskell</td><td>Claude System Prompt设计者</td></tr>
-<tr><td><strong>Alex Albert</strong></td><td>Anthropic Claude Relations</td><td>X @alexalbert__</td><td>Claude使用技巧, 功能更新</td></tr>
-<tr><td><strong>Jan Leike</strong></td><td>Anthropic Alignment Lead</td><td>X, Papers</td><td>超级对齐, 安全研究</td></tr>
-<tr><td><strong>Ilya Sutskever</strong></td><td>SSI 联合创始人</td><td>采访, 演讲</td><td>超级智能安全</td></tr>
-<tr><td><strong>Jeff Dean</strong></td><td>Google Chief Scientist</td><td>X, 演讲</td><td>AI系统架构方向</td></tr>
-<tr><td><strong>Yann LeCun</strong></td><td>Meta AI 首席科学家</td><td>X @ylecun</td><td>技术路线争鸣, 开源策略</td></tr>
-<tr><td><strong>Igor Babuschkin</strong></td><td>xAI 联合创始人</td><td>X, 采访</td><td>Grok技术架构</td></tr>
-</tbody>
-</table>
-</div>
-<h4 data-ai-component="heading-text">L1 实践者 — AI Coding 产品 & 实践者</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>人物</th><th>公司/角色</th><th>主要渠道</th><th>追踪重点</th></tr></thead>
-<tbody>
-<tr><td><strong>Michael Truell</strong></td><td>Cursor CEO</td><td>采访, Podcast</td><td>Cursor产品愿景</td></tr>
-<tr><td><strong>Aman Sanger</strong></td><td>Cursor CTO</td><td>X, 技术演讲</td><td>技术架构, Agent模式</td></tr>
-<tr><td><strong>Amjad Masad</strong></td><td>Replit CEO</td><td>X, 博客</td><td>AI Agent编程</td></tr>
-<tr><td><strong>Scott Wu</strong></td><td>Cognition (Devin) CEO</td><td>X, 博客</td><td>自主编程Agent</td></tr>
-<tr><td><strong>Omar Shams</strong></td><td>OpenAI Codex产品负责人</td><td>X, 采访</td><td>Codex CLI/Agent产品路线图</td></tr>
-<tr><td><strong>Addy Osmani</strong></td><td>Google Chrome 工程总监</td><td>addyosmani.com</td><td>LLM Coding Workflow</td></tr>
-<tr><td><strong>Kent Beck</strong></td><td>极限编程之父</td><td>X, Newsletter</td><td>TDD + AI Agent方法论</td></tr>
-<tr><td><strong>Steve Yegge</strong></td><td>Sourcegraph</td><td>sourcegraph.com</td><td>AI对开发者影响</td></tr>
-<tr><td><strong>Unclecode</strong></td><td>Crawl4AI创始人</td><td>X, GitHub</td><td>LLM友好网页爬取</td></tr>
-</tbody>
-</table>
-</div>
-<h4 data-ai-component="heading-text">L1 实践者 — 大模型核心研究者 & 具身智能</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>人物</th><th>公司/角色</th><th>主要渠道</th><th>追踪重点</th></tr></thead>
-<tbody>
-<tr><td><strong>Andrej Karpathy</strong></td><td>独立 (前OpenAI/Tesla)</td><td>YouTube, X</td><td>最通俗的技术深度解读</td></tr>
-<tr><td><strong>Jim Fan</strong></td><td>NVIDIA 机器人总监</td><td>X @DrJimFan</td><td>Physical AI, 具身智能</td></tr>
-<tr><td><strong>Tri Dao</strong></td><td>Together AI</td><td>X, Papers</td><td>FlashAttention, 推理效率</td></tr>
-<tr><td><strong>François Chollet</strong></td><td>ARC-AGI 创始人</td><td>X @fchollet</td><td>AGI评测, 批判性思考</td></tr>
-<tr><td><strong>姚顺雨</strong></td><td>OpenAI 研究员</td><td>播客, 演讲</td><td>Agent理论, 语言世界</td></tr>
-<tr><td><strong>Harrison Chase</strong></td><td>LangChain CEO</td><td>YouTube, 演讲</td><td>Agent工程, Deep Agents</td></tr>
-<tr><td><strong>Chris Lattner</strong></td><td>Modular/Mojo 创始人</td><td>X, 博客</td><td>AI编程语言, 编译器</td></tr>
-<tr><td><strong>Pieter Abbeel</strong></td><td>Covariant/UC Berkeley</td><td>X, Papers</td><td>机器人学习, 强化学习</td></tr>
-<tr><td><strong>Chelsea Finn</strong></td><td>Stanford</td><td>Papers, 演讲</td><td>元学习, 机器人AI</td></tr>
-<tr><td><strong>Fei-Fei Li</strong></td><td>Stanford HAI, World Labs</td><td>X, 演讲</td><td>计算机视觉, 空间智能</td></tr>
-<tr><td><strong>Saining Xie</strong></td><td>NYU (前Meta)</td><td>Papers</td><td>视觉Transformer, 架构设计</td></tr>
-<tr><td><strong>王兴兴</strong></td><td>宇树科技创始人</td><td>采访, 产品发布</td><td>四足/人形机器人</td></tr>
-</tbody>
-</table>
-</div>
-<h4 data-ai-component="heading-text">L1 实践者 — 企业AI/Agent & 学术界</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>人物</th><th>公司/角色</th><th>主要渠道</th><th>追踪重点</th></tr></thead>
-<tbody>
-<tr><td><strong>Bret Taylor</strong></td><td>Sierra CEO (前Salesforce)</td><td>采访, 演讲</td><td>企业AI Agent, 客服AI</td></tr>
-<tr><td><strong>Arvind Jain</strong></td><td>Glean CEO</td><td>采访</td><td>企业知识搜索</td></tr>
-<tr><td><strong>Winston Weinberg</strong></td><td>Harvey CEO</td><td>采访</td><td>法律AI</td></tr>
-<tr><td><strong>Percy Liang</strong></td><td>Stanford HAI, HELM</td><td>Papers, 演讲</td><td>模型评测, 基准测试</td></tr>
-<tr><td><strong>Sasha Rush</strong></td><td>Cornell/HuggingFace</td><td>X, Papers</td><td>Transformer架构</td></tr>
-<tr><td><strong>Andrew Ng</strong></td><td>DeepLearning.AI</td><td>YouTube, Newsletter</td><td>AI教育, 产业应用</td></tr>
-</tbody>
-</table>
-</div>
-<h4 data-ai-component="heading-text">L1 实践者 — 中国AI核心人物</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>人物</th><th>公司/角色</th><th>主要渠道</th><th>追踪重点</th></tr></thead>
-<tbody>
-<tr><td><strong>梁文锋</strong></td><td>DeepSeek 创始人</td><td>采访</td><td>开源大模型, MoE架构</td></tr>
-<tr><td><strong>杨植麟</strong></td><td>Moonshot AI / Kimi 创始人</td><td>采访, 演讲</td><td>长上下文, 消费级AI</td></tr>
-<tr><td><strong>唐杰</strong></td><td>智谱AI 首席科学家</td><td>论文, 演讲</td><td>GLM系列, Agent, AutoGLM</td></tr>
-<tr><td><strong>闫俊杰</strong></td><td>MiniMax 创始人/CEO</td><td>采访, 演讲</td><td>M2.7旗舰, 视频生成, Agent</td></tr>
-<tr><td><strong>王小川</strong></td><td>百川智能 CEO</td><td>X, 公众号</td><td>搜索增强, 企业AI</td></tr>
-<tr><td><strong>李彦宏</strong></td><td>百度 CEO</td><td>演讲, 采访</td><td>国内AI战略</td></tr>
-<tr><td><strong>朱松纯</strong></td><td>北大, 通用AI研究院</td><td>论文, 演讲</td><td>通用人工智能, 认知科学</td></tr>
-<tr><td><strong>刘知远</strong></td><td>清华大学, OpenBMB</td><td>Papers, GitHub</td><td>大模型高效微调, 开源</td></tr>
-<tr><td><strong>贾扬清</strong></td><td>阿里云AI (Caffe作者)</td><td>X, 采访</td><td>AI基础设施, 云原生AI</td></tr>
-<tr><td><strong>谢赛宁</strong></td><td>纽约大学/阶跃星辰</td><td>X, Papers</td><td>视觉生成, DiT架构</td></tr>
-</tbody>
-</table>
-</div>
-<h4 data-ai-component="heading-text">🆕 L1 实践者 — 中国AI Coding & 新晋力量</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>人物</th><th>公司/角色</th><th>主要渠道</th><th>追踪重点</th></tr></thead>
-<tbody>
-<tr><td><strong>陈鑫</strong></td><td>阿里云 通义灵码负责人</td><td>演讲, 采访</td><td>国内AI Coding标杆产品</td></tr>
-<tr><td><strong>郗杰</strong></td><td>字节跳动 Trae团队</td><td>演讲, 技术博客</td><td>国内AI IDE先驱</td></tr>
-<tr><td><strong>张俊林</strong></td><td>字节跳动 MarsCode</td><td>演讲, 采访</td><td>云端AI编程</td></tr>
-<tr><td><strong>张建锋</strong></td><td>蚂蚁集团 CodeFuse</td><td>GitHub, 演讲</td><td>开源AI编程框架</td></tr>
-<tr><td><strong>李大海</strong></td><td>面壁智能 CEO</td><td>采访, 演讲</td><td>端侧高效模型, MiniCPM</td></tr>
-<tr><td><strong>方汉</strong></td><td>昆仑万维 CEO</td><td>采访, 演讲</td><td>AI搜索, 天工大模型</td></tr>
-<tr><td><strong>王晓云</strong></td><td>蚂蚁集团 CTO</td><td>采访, 演讲</td><td>蚂蚁百灵, 金融AI</td></tr>
-</tbody>
-</table>
-</div>
-<h4 data-ai-component="heading-text">L1 实践者 — AI安全/对齐核心人物</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>人物</th><th>公司/角色</th><th>主要渠道</th><th>追踪重点</th></tr></thead>
-<tbody>
-<tr><td><strong>Stuart Russell</strong></td><td>UC Berkeley</td><td>书籍, 演讲</td><td>AI安全理论</td></tr>
-<tr><td><strong>Nick Bostrom</strong></td><td>牛津FHI</td><td>书籍, 论文</td><td>超级智能风险</td></tr>
-<tr><td><strong>Paul Christiano</strong></td><td>ARC (前OpenAI)</td><td>博客, 论文</td><td>对齐研究, RLHF</td></tr>
-<tr><td><strong>Dan Hendrycks</strong></td><td>CAIS</td><td>Papers, X</td><td>AI安全评测</td></tr>
-</tbody>
-</table>
-</div>
-<h4 data-ai-component="heading-text">L2 深度观察者 — Newsletter/博客 & AI工程</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>人物/媒体</th><th>平台</th><th>检查频率</th><th>价值定位</th></tr></thead>
-<tbody>
-<tr><td><strong>Simon Willison</strong></td><td>simonwillison.net</td><td>每日</td><td>最及时的AI工具评测</td></tr>
-<tr><td><strong>Gergely Orosz</strong></td><td>Pragmatic Engineer</td><td>每周2次</td><td>最深入的工程视角</td></tr>
-<tr><td><strong>Swyx</strong></td><td>Latent Space</td><td>每周1次</td><td>AI工程前沿, 深度访谈</td></tr>
-<tr><td><strong>Ethan Mollick</strong></td><td>oneusefulthing.org</td><td>每周2次</td><td>AI对工作方式的影响</td></tr>
-<tr><td><strong>Jack Clark</strong></td><td>Import AI</td><td>每周1次</td><td>AI政策与产业宏观</td></tr>
-<tr><td><strong>Eugene Yan</strong></td><td>eugeneyan.com</td><td>每周1次</td><td>AI工程最佳实践</td></tr>
-<tr><td><strong>Chip Huyen</strong></td><td>huyenchip.com</td><td>每周1次</td><td>MLOps, LLM系统设计</td></tr>
-<tr><td><strong>Jason Liu</strong></td><td>X @jxnlco</td><td>每周1次</td><td>结构化输出, LLM工程</td></tr>
-<tr><td><strong>Thomas Wolf</strong></td><td>Hugging Face CTO</td><td>每周1次</td><td>开源LLM生态</td></tr>
-<tr><td><strong>Nathan Benaich</strong></td><td>stateof.ai</td><td>每年</td><td>State of AI年度报告</td></tr>
-</tbody>
-</table>
-</div>
-<h4 data-ai-component="heading-text">L2 深度观察者 — 中文圈 & YouTube/播客</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>人物/媒体</th><th>平台</th><th>检查频率</th><th>价值定位</th></tr></thead>
-<tbody>
-<tr><td><strong>宝玉</strong></td><td>X @dotey, 微信公众号</td><td>每日</td><td>最快的海外AI信息翻译</td></tr>
-<tr><td><strong>李沐</strong></td><td>YouTube/B站</td><td>每周1次</td><td>中文世界最好的论文解读</td></tr>
-<tr><td><strong>潘乱</strong></td><td>乱翻书 (微信公众号)</td><td>每周1次</td><td>中国互联网深度分析</td></tr>
-<tr><td><strong>海外独角兽</strong></td><td>微信公众号</td><td>每周1次</td><td>硅谷创投深度报道</td></tr>
+        <article id="tracking" class="tab-panel" data-tracking-sha256="9624087d1ba2ebc4294f7a2559997c969ad3fd22515f12463caae80923e58182">
+<h2 class="section-title" data-ai-component="title">追踪体系 · 知识与检索联动</h2>
+<p>本轮核验：2026-12-13 · 版本：2026-12-13.1</p>
+<p>三张追踪表来自知识库 14。当前页面与检索消费同一快照；部分身份和官网可访问性仍待核验，不等于全部条目已最新。</p>
+<h3 data-ai-component="heading-text">本轮更新与保留</h3>
+<p>更新人物关系、历史产品别名和新闻时间规则；接通模型到八次首轮检索。保留五板块、国内／海外口径及新闻质量门。</p>
+<p>删除：0 页。60 组重复内容暂保留，规范路径与入链需要复核；未删除原始资料、历史报告或知识库结构。</p>
+<h3 data-ai-component="heading-text">保存在哪里</h3>
+<p>知识事实：远端知识库 14 的 tracking/ 与 wiki/entity-profiles/。通用实现：user-skills/sl-ai-insight/scripts/。运行快照与回执：ai-insight-runtime/data/。页面：ai-insight-runtime/index.html。它们用途不同，不是只存在页面里。</p>
+<h3 data-ai-component="heading-text">重点人物的证据边界</h3>
+<div style="overflow-x:auto"><table class="tracking-table"><tr><th>人物</th><th>当前记录</th><th>证据状态</th></tr>
+<tr><td>Jason Wei</td><td>Mercor / Chief Scientist</td><td>primary_page_text_obtained</td></tr>
+<tr><td>Yann LeCun</td><td>AMI Labs / Executive Chairman</td><td>primary_page_passage_in_search_result</td></tr>
+<tr><td>Boris Cherny</td><td>Anthropic / Head of Claude Code</td><td>official_page_passage_in_search_result</td></tr>
+<tr><td>姚顺雨</td><td>当前机构未确认</td><td>primary_confirmation_pending</td></tr>
+</table></div>
+<details><summary>AI公司追踪清单</summary>
+<h2 data-ai-component="heading-text">AI公司追踪清单</h2>
+<p><strong>版本</strong>: v1.4.0</p>
+<p><strong>更新时间</strong>: 2026-12-13（仅本轮差异核验）</p>
+<p><strong>本次Review重点</strong>: 新增国内AI Coding工具完整梯队(11家) + 补充4家大模型公司(蚂蚁/面壁/昆仑万维/360)</p>
+<p><strong>维护规则</strong>: 每月 Review 一次，根据产品发布频率和战略重要性动态调整</p>
+<h3 data-ai-component="heading-text">分类体系</h3>
+<p>采用<strong>多维度分类</strong>，每个公司可同时属于多个维度：</p>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>维度</th><th>分类</th><th>说明</th></tr>
+<tr><td><strong>地区</strong></td><td>海外 / 中国</td><td>公司总部所在地</td></tr>
+<tr><td><strong>类型</strong></td><td>实验室 / 工具 / 应用 / 基础设施</td><td>核心业务类型</td></tr>
+<tr><td><strong>规模</strong></td><td>Tier1 / Tier2 / Tier3</td><td>行业影响力等级</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">一、模型实验室 (Research Labs)</h3>
+<h4 data-ai-component="heading-text">海外 Tier 1 - 全球头部</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>核心产品</th><th>官方渠道</th><th>检查频率</th><th>追踪重点</th></tr>
+<tr><td><strong>OpenAI</strong></td><td>GPT-4/o系列, ChatGPT, Codex</td><td>openai.com/blog</td><td>每日</td><td>最强闭源模型, 推理能力, API</td></tr>
+<tr><td><strong>Anthropic</strong></td><td>Claude系列, Claude Code</td><td>anthropic.com/research</td><td>每日</td><td>安全对齐, Agent设计, 长上下文</td></tr>
+<tr><td><strong>Google DeepMind</strong></td><td>Gemini系列, AlphaFold</td><td>deepmind.google/research</td><td>每周2次</td><td>多模态, 推理, 科学AI</td></tr>
+<tr><td><strong>Meta AI (FAIR)</strong></td><td>Llama系列</td><td>ai.meta.com/blog</td><td>每周2次</td><td>开源模型标杆, 研究前沿</td></tr>
+<tr><td><strong>SSI</strong></td><td>(研发中)</td><td>—</td><td>每周1次</td><td>Ilya领衔, 超级智能安全</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">海外 Tier 2 - 重要玩家</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>核心产品</th><th>官方渠道</th><th>检查频率</th><th>追踪重点</th></tr>
+<tr><td><strong>Mistral AI</strong></td><td>Mistral系列</td><td>mistral.ai/news</td><td>每周1次</td><td>欧洲开源模型, 高效架构</td></tr>
+<tr><td><strong>xAI</strong></td><td>Grok系列</td><td>x.ai/blog</td><td>每周1次</td><td>Musk系, 与X平台整合</td></tr>
+<tr><td><strong>Cohere</strong></td><td>Command系列</td><td>cohere.com/blog</td><td>每周1次</td><td>企业RAG, 嵌入模型</td></tr>
+<tr><td><strong>AI21 Labs</strong></td><td>Jamba</td><td>ai21.com/blog</td><td>每周1次</td><td>混合架构, 企业AI</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">中国 Tier 1 - 头部模型厂商</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>核心产品</th><th>官方渠道</th><th>检查频率</th><th>追踪重点</th></tr>
+<tr><td><strong>DeepSeek</strong></td><td>DeepSeek V3/R1</td><td>github.com/deepseek-ai</td><td>每日</td><td>开源标杆, MoE架构, 高效训练</td></tr>
+<tr><td><strong>智谱AI</strong></td><td>GLM系列, ChatGLM</td><td>zhipuai.cn/news</td><td>每周2次</td><td>GLM开源, Agent平台</td></tr>
+<tr><td><strong>Moonshot AI</strong></td><td>Kimi</td><td>moonshot.cn</td><td>每周2次</td><td>长上下文, 消费级AI</td></tr>
+<tr><td><strong>百川智能</strong></td><td>Baichuan系列</td><td>baichuan-ai.com</td><td>每周1次</td><td>搜索增强, 企业AI</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">中国 Tier 2 - 大厂AI部门</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>核心产品</th><th>官方渠道</th><th>检查频率</th><th>追踪重点</th></tr>
+<tr><td><strong>百度</strong></td><td>文心一言, ERNIE</td><td>wenxin.baidu.com</td><td>每周2次</td><td>国产标杆, 行业应用</td></tr>
+<tr><td><strong>阿里</strong></td><td>通义千问, Qwen</td><td>qwen.aliyun.com</td><td>每周2次</td><td>开源, 多模态, 云集成</td></tr>
+<tr><td><strong>字节跳动</strong></td><td>豆包</td><td>doubao.com</td><td>每周1次</td><td>消费级AI, 多模态</td></tr>
+<tr><td><strong>腾讯</strong></td><td>混元</td><td>hunyuan.tencent.com</td><td>每周1次</td><td>企业应用, 生态集成</td></tr>
+<tr><td><strong>华为</strong></td><td>盘古</td><td>huaweicloud.com/product/pangu</td><td>每周1次</td><td>行业大模型, 自主算力</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">中国 Tier 2.5 - 新晋独立力量 (NEW)</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>核心产品</th><th>官方渠道</th><th>检查频率</th><th>追踪重点</th></tr>
+<tr><td><strong>蚂蚁集团</strong></td><td>蚂蚁百灵, 阿福APP</td><td>antgroup.com</td><td>每周1次</td><td>独立基座大模型, 金融AI, 阿福登顶App Store</td></tr>
+<tr><td><strong>面壁智能</strong></td><td>MiniCPM系列</td><td>modelbest.cn</td><td>每周1次</td><td>端侧高效模型, 清华系, OPPO等手机厂商合作</td></tr>
+<tr><td><strong>昆仑万维</strong></td><td>天工大模型4.0, 天工AI搜索</td><td>tiangong.cn</td><td>每周1次</td><td>搜索增强AI, 国内首个AI搜索, Web+App</td></tr>
+<tr><td><strong>360</strong></td><td>360智脑</td><td>ai.360.com</td><td>每月1次</td><td>企业安全+AI, 颜水成领导, 2B+2C双线</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">中国 Tier 3 - 垂直/新锐</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>核心产品</th><th>追踪重点</th></tr>
+<tr><td><strong>MiniMax</strong></td><td>海螺AI</td><td>多模态, 语音生成, 已上市</td></tr>
+<tr><td><strong>阶跃星辰</strong></td><td>跃问</td><td>多模态, 视频生成, 开源音乐模型</td></tr>
+<tr><td><strong>零一万物</strong></td><td>万知</td><td>开源, 多模态, 产业大模型基地</td></tr>
+<tr><td><strong>商汤</strong></td><td>日日新</td><td>多模态, CV+LLM</td></tr>
+<tr><td><strong>科大讯飞</strong></td><td>星火</td><td>语音+大模型, 教育</td></tr>
+<tr><td><strong>某公司可灵</strong></td><td>Kling AI</td><td>视频生成, 国产Sora竞品</td></tr>
+<tr><td><strong>生数科技</strong></td><td>Vidu</td><td>视频生成, 清华系</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">二、AI Coding 工具</h3>
+<h4 data-ai-component="heading-text">Tier 1 - 头部产品</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>产品</th><th>官方渠道</th><th>检查频率</th><th>追踪重点</th></tr>
+<tr><td><strong>Anysphere</strong></td><td>Cursor</td><td>cursor.com/blog</td><td>每日</td><td>AI IDE标杆, Agent模式</td></tr>
+<tr><td><strong>Cognition</strong></td><td>Devin, Windsurf</td><td>cognition.ai/blog</td><td>每周2次</td><td>自主编程Agent</td></tr>
+<tr><td><strong>GitHub</strong></td><td>Copilot</td><td>github.blog</td><td>每周1次</td><td>企业级AI编程</td></tr>
+<tr><td><strong>Replit</strong></td><td>Ghostwriter, Agent</td><td>replit.com/blog</td><td>每周1次</td><td>云端AI编程, Agent</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">Tier 2 - 垂直/新锐</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>产品</th><th>官方渠道</th><th>检查频率</th><th>追踪重点</th></tr>
+<tr><td><strong>Sourcegraph</strong></td><td>Cody</td><td>sourcegraph.com/blog</td><td>每周1次</td><td>代码搜索+AI, 企业级</td></tr>
+<tr><td><strong>Tabnine</strong></td><td>Tabnine</td><td>tabnine.com/blog</td><td>每周1次</td><td>企业隐私合规</td></tr>
+<tr><td><strong>Augment Code</strong></td><td>Augment</td><td>augmentcode.com</td><td>每周1次</td><td>企业级代码理解</td></tr>
+<tr><td><strong>Codeium</strong></td><td>Codeium</td><td>codeium.com/blog</td><td>每周1次</td><td>免费AI编程, 企业版</td></tr>
+<tr><td><strong>Poolside</strong></td><td>(研发中)</td><td>—</td><td>每月1次</td><td>巨额融资, 代码模型</td></tr>
+<tr><td><strong>Lovable</strong></td><td>Lovable</td><td>lovable.dev</td><td>每周1次</td><td>欧洲独角兽, Vibe Coding</td></tr>
+<tr><td><strong>Bolt</strong></td><td>Bolt.new</td><td>bolt.new</td><td>每周1次</td><td>浏览器端AI开发</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">三、企业AI热点创业公司 (NEW)</h3>
+<h4 data-ai-component="heading-text">Enterprise AI - 垂直应用</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>产品</th><th>官方渠道</th><th>检查频率</th><th>追踪重点</th></tr>
+<tr><td><strong>Glean</strong></td><td>Glean</td><td>glean.com</td><td>每周1次</td><td>企业搜索+知识管理, 估值$46亿</td></tr>
+<tr><td><strong>Harvey</strong></td><td>Harvey</td><td>harvey.ai</td><td>每周1次</td><td>法律AI, Sequoia明星项目</td></tr>
+<tr><td><strong>Sierra</strong></td><td>Sierra Agent</td><td>sierra.ai</td><td>每周1次</td><td>客服AI Agent, Bret Taylor创立</td></tr>
+<tr><td><strong>Hebbia</strong></td><td>Matrix</td><td>hebbia.ai</td><td>每月1次</td><td>金融分析AI, RAG先驱</td></tr>
+<tr><td><strong>Decagon</strong></td><td>Decagon</td><td>decagon.ai</td><td>每月1次</td><td>客服AI Agent, YC系</td></tr>
+<tr><td><strong>Mercor</strong></td><td>Mercor</td><td>mercor.com</td><td>每月1次</td><td>AI招聘平台</td></tr>
+<tr><td><strong>Writer</strong></td><td>Writer</td><td>writer.com</td><td>每周1次</td><td>企业写作AI, 自有模型</td></tr>
+<tr><td><strong>EvenUp</strong></td><td>EvenUp</td><td>evenuplaw.com</td><td>每月1次</td><td>法律AI, 伤残索赔</td></tr>
+<tr><td><strong>Abridge</strong></td><td>Abridge</td><td>abridge.com</td><td>每月1次</td><td>医疗AI, 临床对话摘要</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">Enterprise AI Platform - 基础设施</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>产品</th><th>官方渠道</th><th>检查频率</th><th>追踪重点</th></tr>
+<tr><td><strong>Salesforce</strong></td><td>Agentforce</td><td>salesforce.com</td><td>每周1次</td><td>CRM + AI Agent, 企业级标杆</td></tr>
+<tr><td><strong>ServiceNow</strong></td><td>Now AI</td><td>servicenow.com</td><td>每周1次</td><td>IT服务 + AI Agent</td></tr>
+<tr><td><strong>Workday</strong></td><td>Workday AI</td><td>workday.com</td><td>每月1次</td><td>HR + 财务 AI</td></tr>
+<tr><td><strong>Databricks</strong></td><td>Mosaic</td><td>databricks.com/blog</td><td>每周1次</td><td>数据平台 + LLM 训练</td></tr>
+<tr><td><strong>Snowflake</strong></td><td>Cortex</td><td>snowflake.com</td><td>每月1次</td><td>数据云 + AI</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">四、AI 应用产品</h3>
+<h4 data-ai-component="heading-text">AI 搜索</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>产品</th><th>官方渠道</th><th>检查频率</th><th>追踪重点</th></tr>
+<tr><td><strong>Perplexity</strong></td><td>Perplexity</td><td>perplexity.ai/blog</td><td>每周2次</td><td>AI搜索标杆, RAG</td></tr>
+<tr><td><strong>You.com</strong></td><td>You</td><td>you.com/blog</td><td>每周1次</td><td>AI搜索, 多模态</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">AI 写作/创作</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>产品</th><th>官方渠道</th><th>检查频率</th><th>追踪重点</th></tr>
+<tr><td><strong>Jasper</strong></td><td>Jasper</td><td>jasper.ai/blog</td><td>每周1次</td><td>营销AI, 企业级</td></tr>
+<tr><td><strong>Copy.ai</strong></td><td>Copy.ai</td><td>copy.ai/blog</td><td>每周1次</td><td>销售+营销AI</td></tr>
+<tr><td><strong>Grammarly</strong></td><td>Grammarly</td><td>grammarly.com/blog</td><td>每周1次</td><td>写作助手, 企业级</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">AI 设计/视频</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>产品</th><th>官方渠道</th><th>检查频率</th><th>追踪重点</th></tr>
+<tr><td><strong>Canva</strong></td><td>Canva AI</td><td>canva.com/blog</td><td>每周1次</td><td>设计AI, 大众市场</td></tr>
+<tr><td><strong>Runway</strong></td><td>Gen-3</td><td>research.runwayml.com</td><td>每周1次</td><td>AI视频生成标杆</td></tr>
+<tr><td><strong>Pika</strong></td><td>Pika</td><td>pika.art</td><td>每周1次</td><td>AI视频生成新锐</td></tr>
+<tr><td><strong>Suno</strong></td><td>Suno</td><td>suno.ai</td><td>每周1次</td><td>AI音乐生成</td></tr>
+<tr><td><strong>Midjourney</strong></td><td>Midjourney</td><td>midjourney.com</td><td>每周1次</td><td>AI图像生成标杆</td></tr>
+<tr><td><strong>Stability AI</strong></td><td>Stable Diffusion</td><td>stability.ai</td><td>每周1次</td><td>开源图像生成, SD3</td></tr>
+<tr><td><strong>Ideogram</strong></td><td>Ideogram</td><td>ideogram.ai</td><td>每周1次</td><td>文字图像生成, 设计师友好</td></tr>
+<tr><td><strong>Luma AI</strong></td><td>Dream Machine</td><td>lumalabs.ai</td><td>每周1次</td><td>3D+视频生成</td></tr>
+<tr><td><strong>ElevenLabs</strong></td><td>ElevenLabs</td><td>elevenlabs.io</td><td>每周1次</td><td>AI语音合成标杆</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">AI 生产力/知识</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>产品</th><th>官方渠道</th><th>检查频率</th><th>追踪重点</th></tr>
+<tr><td><strong>Vercel</strong></td><td>v0.dev</td><td>vercel.com/blog</td><td>每周1次</td><td>AI前端生成</td></tr>
+<tr><td><strong>Notion</strong></td><td>Notion AI</td><td>notion.so/blog</td><td>每周1次</td><td>知识管理+AI</td></tr>
+<tr><td><strong>Mem</strong></td><td>Mem</td><td>mem.ai/blog</td><td>每月1次</td><td>AI知识管理</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">四、AI 基础设施</h3>
+<h4 data-ai-component="heading-text">开源平台/工具链</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>产品</th><th>官方渠道</th><th>检查频率</th><th>追踪重点</th></tr>
+<tr><td><strong>Hugging Face</strong></td><td>Transformers, Hub</td><td>huggingface.co/blog</td><td>每周2次</td><td>开源模型Hub, 社区生态</td></tr>
+<tr><td><strong>LangChain</strong></td><td>LangChain, LangGraph</td><td>langchain.com/blog</td><td>每周1次</td><td>Agent框架, RAG工具链</td></tr>
+<tr><td><strong>LlamaIndex</strong></td><td>LlamaIndex</td><td>llamaindex.ai/blog</td><td>每周1次</td><td>RAG框架</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">推理/部署</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>产品</th><th>官方渠道</th><th>检查频率</th><th>追踪重点</th></tr>
+<tr><td><strong>Together AI</strong></td><td>Together Inference</td><td>together.ai/blog</td><td>每周1次</td><td>开源模型推理, Tri Dao</td></tr>
+<tr><td><strong>Groq</strong></td><td>Groq Chips</td><td>groq.com/blog</td><td>每周1次</td><td>LPU推理加速, 最快推理</td></tr>
+<tr><td><strong>Fireworks</strong></td><td>Fireworks</td><td>fireworks.ai/blog</td><td>每周1次</td><td>模型推理API</td></tr>
+<tr><td><strong>Modal</strong></td><td>Modal</td><td>modal.com/blog</td><td>每周1次</td><td>无服务器GPU</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">数据/评测</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>产品</th><th>官方渠道</th><th>检查频率</th><th>追踪重点</th></tr>
+<tr><td><strong>Scale AI</strong></td><td>Scale</td><td>scale.com/blog</td><td>每周1次</td><td>数据标注, RLHF, 评测</td></tr>
+<tr><td><strong>Weights &amp; Biases</strong></td><td>W&amp;B</td><td>wandb.ai/blog</td><td>每周1次</td><td>MLOps, 实验管理</td></tr>
+<tr><td><strong>Mosaic (Databricks)</strong></td><td>MosaicML</td><td>databricks.com/blog</td><td>每周1次</td><td>训练平台, 企业AI</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">AI芯片</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>产品</th><th>官方渠道</th><th>检查频率</th><th>追踪重点</th></tr>
+<tr><td><strong>NVIDIA</strong></td><td>H100/B200, CUDA</td><td>nvidia.com/blog</td><td>每周1次</td><td>AI芯片霸主, 软件生态</td></tr>
+<tr><td><strong>AMD</strong></td><td>MI300</td><td>amd.com/ai</td><td>每月1次</td><td>GPU竞争者</td></tr>
+<tr><td><strong>Cerebras</strong></td><td>CS-3</td><td>cerebras.ai/blog</td><td>每月1次</td><td>超大芯片</td></tr>
+<tr><td><strong>SambaNova</strong></td><td>SN40L</td><td>sambanova.ai/blog</td><td>每月1次</td><td>RDU, 企业推理</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">五、垂直行业AI</h3>
+<h4 data-ai-component="heading-text">机器人/具身智能</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>产品</th><th>官方渠道</th><th>检查频率</th><th>追踪重点</th></tr>
+<tr><td><strong>Figure</strong></td><td>Figure 01/02</td><td>figure.ai</td><td>每月1次</td><td>人形机器人, OpenAI合作</td></tr>
+<tr><td><strong>1X</strong></td><td>Neo</td><td>1x.tech</td><td>每月1次</td><td>人形机器人</td></tr>
+<tr><td><strong>银河通用</strong></td><td>GalaxyBot</td><td>—</td><td>每月1次</td><td>中国具身智能</td></tr>
+<tr><td><strong>宇树科技</strong></td><td>Unitree</td><td>unitree.com</td><td>每月1次</td><td>四足/人形机器人, 春晚亮相</td></tr>
+<tr><td><strong>智元机器人</strong></td><td>远征A2</td><td>—</td><td>每月1次</td><td>中国人形机器人, 估值超70亿</td></tr>
+<tr><td><strong>魔法原子</strong></td><td>MagicLab</td><td>—</td><td>每月1次</td><td>人形机器人, 春晚亮相</td></tr>
+<tr><td><strong>松延动力</strong></td><td>Noetix</td><td>—</td><td>每月1次</td><td>人形机器人</td></tr>
+<tr><td><strong>源智机器人</strong></td><td>—</td><td>—</td><td>每月1次</td><td>智源孵化, 物理AI模型</td></tr>
+<tr><td><strong>Covariant (NEW)</strong></td><td>RFM-1</td><td>covariant.ai</td><td>每月1次</td><td>机器人基础模型</td></tr>
+<tr><td><strong>Physical Intelligence</strong></td><td>PI0</td><td>physicalintelligence.company</td><td>每月1次</td><td>具身智能基础模型, $4亿融资</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">七、互联网头部公司AI转型追踪 (NEW)</h3>
+<p>重点追踪全球互联网Top20公司的AI战略布局和产品进展</p>
+<h4 data-ai-component="heading-text">海外 Big Tech</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>AI核心产品/战略</th><th>追踪重点</th><th>检查频率</th></tr>
+<tr><td><strong>Google/Alphabet</strong></td><td>Gemini, Search AI, Cloud AI</td><td>多模态模型, AI搜索, Workspace AI</td><td>每周2次</td></tr>
+<tr><td><strong>Microsoft</strong></td><td>Copilot, Azure OpenAI</td><td>Office AI, GitHub Copilot, 企业AI</td><td>每周2次</td></tr>
+<tr><td><strong>Amazon</strong></td><td>Bedrock, Rufus, Q</td><td>云AI服务, 电商AI, 企业助手</td><td>每周1次</td></tr>
+<tr><td><strong>Apple</strong></td><td>Apple Intelligence</td><td>设备端AI, Siri升级, 隐私AI</td><td>每周1次</td></tr>
+<tr><td><strong>Meta</strong></td><td>Llama, Meta AI</td><td>开源模型, 社交AI, AR/VR AI</td><td>每周2次</td></tr>
+<tr><td><strong>Netflix</strong></td><td>推荐AI, 内容AI</td><td>个性化推荐, AI辅助创作</td><td>每月1次</td></tr>
+<tr><td><strong>Uber</strong></td><td>AI调度, 自动驾驶</td><td>出行优化, Waymo合作</td><td>每月1次</td></tr>
+<tr><td><strong>Airbnb</strong></td><td>AI搜索, 智能定价</td><td>旅行AI助手, 房东工具</td><td>每月1次</td></tr>
+<tr><td><strong>Shopify</strong></td><td>Sidekick, Magic</td><td>电商AI助手, AI生成内容</td><td>每周1次</td></tr>
+<tr><td><strong>Spotify</strong></td><td>DJ, 推荐AI</td><td>音乐AI, 个性化体验</td><td>每月1次</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">中国互联网头部</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>AI核心产品/战略</th><th>追踪重点</th><th>检查频率</th></tr>
+<tr><td><strong>字节跳动</strong></td><td>豆包, 即梦, 可灵</td><td>多模态应用, 视频生成, 消费级AI</td><td>每周2次</td></tr>
+<tr><td><strong>阿里巴巴</strong></td><td>通义千问, 钉钉AI</td><td>开源模型, 企业AI, 电商AI</td><td>每周2次</td></tr>
+<tr><td><strong>腾讯</strong></td><td>混元, 腾讯元宝</td><td>企业AI, 游戏AI, 社交AI</td><td>每周1次</td></tr>
+<tr><td><strong>百度</strong></td><td>文心一言, 萝卜快跑</td><td>搜索AI, 自动驾驶, 企业AI</td><td>每周1次</td></tr>
+<tr><td><strong>美团</strong></td><td>AI外卖/调度</td><td>配送优化, 无人配送, LLM应用</td><td>每月1次</td></tr>
+<tr><td><strong>京东</strong></td><td>言犀, 京东云AI</td><td>电商AI, 供应链AI, 物流AI</td><td>每月1次</td></tr>
+<tr><td><strong>拼多多</strong></td><td>商品推荐AI</td><td>社交电商AI, 农业AI</td><td>每月1次</td></tr>
+<tr><td><strong>某公司</strong></td><td>可灵AI, 快影</td><td>视频生成, 创作者工具, 直播AI</td><td>每周1次</td></tr>
+<tr><td><strong>网易</strong></td><td>网易AI, 游戏AI</td><td>游戏AI, 教育AI, 音乐AI</td><td>每月1次</td></tr>
+<tr><td><strong>小红书</strong></td><td>内容推荐AI</td><td>社区AI, 电商AI, 创作AI</td><td>每月1次</td></tr>
+<tr><td><strong>携程</strong></td><td>TripGenie</td><td>旅行AI助手, 智能客服</td><td>每月1次</td></tr>
+<tr><td><strong>滴滴</strong></td><td>AI调度, 自动驾驶</td><td>出行AI, 安全AI</td><td>每月1次</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">八、传统IT企业AI转型追踪 (NEW)</h3>
+<p>重点追踪传统IT巨头的AI战略转型</p>
+<h4 data-ai-component="heading-text">海外传统IT</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>AI核心战略</th><th>追踪重点</th><th>检查频率</th></tr>
+<tr><td><strong>IBM</strong></td><td>watsonx, Granite</td><td>企业AI平台, AI基础设施</td><td>每周1次</td></tr>
+<tr><td><strong>Oracle</strong></td><td>Oracle AI, Fusion AI</td><td>数据库AI, 企业应用AI</td><td>每月1次</td></tr>
+<tr><td><strong>SAP</strong></td><td>Joule, Business AI</td><td>ERP AI, 企业流程AI</td><td>每月1次</td></tr>
+<tr><td><strong>Cisco</strong></td><td>AI Assistant, Webex AI</td><td>网络AI, 协作AI, 安全AI</td><td>每月1次</td></tr>
+<tr><td><strong>Dell</strong></td><td>AI Factory</td><td>AI基础设施, 边缘AI</td><td>每月1次</td></tr>
+<tr><td><strong>HP/HPE</strong></td><td>AI服务器</td><td>AI计算硬件, 企业AI解决方案</td><td>每月1次</td></tr>
+<tr><td><strong>Accenture</strong></td><td>AI Refinery</td><td>AI咨询, 企业AI部署</td><td>每月1次</td></tr>
+<tr><td><strong>Adobe</strong></td><td>Firefly, Sensei</td><td>创意AI, 内容生成</td><td>每周1次</td></tr>
+<tr><td><strong>Intuit</strong></td><td>Intuit Assist</td><td>财务AI, 小企业AI</td><td>每月1次</td></tr>
+<tr><td><strong>Autodesk</strong></td><td>Autodesk AI</td><td>设计AI, 建筑AI</td><td>每月1次</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">中国传统IT/软件</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>AI核心战略</th><th>追踪重点</th><th>检查频率</th></tr>
+<tr><td><strong>华为</strong></td><td>盘古大模型, 昇腾</td><td>自主AI芯片, 行业大模型</td><td>每周1次</td></tr>
+<tr><td><strong>中兴</strong></td><td>星云AI</td><td>通信AI, 网络智能</td><td>每月1次</td></tr>
+<tr><td><strong>浪潮</strong></td><td>源1.0, AI服务器</td><td>AI基础设施, 行业AI</td><td>每月1次</td></tr>
+<tr><td><strong>用友</strong></td><td>YonGPT</td><td>企业AI, ERP智能化</td><td>每月1次</td></tr>
+<tr><td><strong>金蝶</strong></td><td>苍穹AI</td><td>财务AI, 企业管理AI</td><td>每月1次</td></tr>
+<tr><td><strong>中软国际</strong></td><td>AI开发服务</td><td>软件AI化, 企业数字化</td><td>每月1次</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">九、AI安全与评测</h3>
+<h4 data-ai-component="heading-text">医疗/科研</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>产品</th><th>追踪重点</th></tr>
+<tr><td><strong>Recursion</strong></td><td>AI药物发现</td><td>AI制药</td></tr>
+<tr><td><strong>Insilico</strong></td><td>AI药物设计</td><td>中国AI制药</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">九、AI安全与评测</h3>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>产品</th><th>追踪重点</th></tr>
+<tr><td><strong>Anthropic</strong></td><td>Constitutional AI</td><td>AI安全标杆</td></tr>
+<tr><td><strong>Zenity</strong></td><td>Agent安全</td><td>AI Agent安全, Fortune Cyber 60</td></tr>
+<tr><td><strong>LMSYS</strong></td><td>Chatbot Arena</td><td>模型评测排行榜</td></tr>
+<tr><td><strong>ARC-AGI</strong></td><td>ARC评测</td><td>AGI能力评测</td></tr>
+<tr><td><strong>Scale AI</strong></td><td>SEAL评测</td><td>企业级模型评测</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">追踪优先级调整规则</h3>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>信号</th><th>动作</th></tr>
+<tr><td>发布重大产品更新</td><td>提升检查频率</td></tr>
+<tr><td>连续1个月无重要更新</td><td>降低检查频率</td></tr>
+<tr><td>获得大额融资(&gt;1亿美元)</td><td>加强关注, 考虑升级Tier</td></tr>
+<tr><td>发布开源模型</td><td>测试评估, 加入追踪</td></tr>
+<tr><td>核心人物离职</td><td>关注后续动态</td></tr>
+<tr><td>出现重大负面新闻</td><td>风险标注</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">快速索引 (按热度)</h3>
+<p><strong>海外必追</strong>: OpenAI, Anthropic, Cursor, Perplexity, Hugging Face, Glean, Sierra</p>
+<p><strong>中国大模型必追</strong>: DeepSeek, 智谱, Kimi, 阿里通义, 字节豆包, 百度文心, 蚂蚁百灵</p>
+<p><strong>中国AI Coding必追</strong>: 字节Trae, 阿里通义灵码, 智谱CodeGeeX, 百度文心快码, MarsCode（Trae历史别名，不独立必追）</p>
+<p><strong>新锐关注</strong>: SSI, Poolside, Groq, Figure, Lovable, Harvey, Physical Intelligence</p>
+<p><strong>企业转型</strong>: Google, Microsoft, Meta, 字节, 阿里, 华为, Salesforce, Adobe</p>
+<p>*清单由AI洞察维护，每月 Review 一次*</p>
+<h3 data-ai-component="heading-text">2026-12-13 核验与执行边界</h3>
+<p>本轮为有界更新，未逐项核验全部公司、产品和信源；旧表条目只作研究线索。</p>
+<p>新闻必须逐条核对原文发布日期与事实，任何信源等级均不免除验证。日报窗口为上海前一日08:00（含）至当日08:00（不含）；历史研究、播客和常青内容只能用于深度分析，不能混入 news。</p>
+<p>可访问性、最近原创内容、相关性、引用表现分别核验；网页读取失败不等于网站关停。企业转型须核产品状态、客户采用、财报、组织流程和ROI；营销公告不等于效果证据。CSDN／知乎禁用及既有独立性、地域、真实性和发布质量门不变。</p>
+</details>
+<details><summary>AI行业人物追踪清单</summary>
+<h2 data-ai-component="heading-text">AI行业人物追踪清单</h2>
+<p><strong>版本</strong>: v1.4.0</p>
+<p><strong>更新时间</strong>: 2026-12-13（仅本轮差异核验）</p>
+<p><strong>本次Review重点</strong>: 新增国内AI Coding关键人物(5人) + 补充大模型公司核心人物(3人)</p>
+<p><strong>维护规则</strong>: 每月 Review 一次，根据输出质量和频率动态调整优先级</p>
+<h3 data-ai-component="heading-text">追踪体系说明</h3>
+<p>三层人物矩阵:</p>
+<p>  L1 实践者/构建者 → 在一线做产品、写代码、有原创思想框架</p>
+<p>  L2 深度观察者    → 有最深入的行业解读，Newsletter/播客</p>
+<p>  L3 战略决策者    → CEO/首席科学家，定方向</p>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>层级</th><th>追踪方式</th><th>搜索频率</th><th>价值密度</th></tr>
+<tr><td>L1</td><td>定向人物搜索 + 源直查</td><td>每日</td><td>★★★★★</td></tr>
+<tr><td>L2</td><td>源直查(博客/Newsletter)</td><td>每日</td><td>★★★★☆</td></tr>
+<tr><td>L3</td><td>官方博客 + 采访搜索</td><td>每周</td><td>★★★☆☆</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">L1 实践者/构建者</h3>
+<h4 data-ai-component="heading-text">OpenAI</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物</th><th>角色</th><th>主要渠道</th><th>搜索关键词</th><th>追踪重点</th></tr>
+<tr><td><strong>Mark Chen</strong></td><td>VP of Research</td><td>X, 采访</td><td><code>&quot;Mark Chen&quot; OpenAI</code></td><td>GPT/o-系列路线图, 代码生成</td></tr>
+<tr><td><strong>Noam Brown</strong></td><td>Research (推理方向)</td><td>X, Papers</td><td><code>&quot;Noam Brown&quot; OpenAI reasoning</code></td><td>o1/o3 推理模型方法论</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">Anthropic (Claude / Claude Code)</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物</th><th>角色</th><th>主要渠道</th><th>搜索关键词</th><th>代表输出</th></tr>
+<tr><td><strong>Barry Zhang</strong> (张宇杰)</td><td>Head of Applied AI</td><td>X @barry_zyj, YouTube 演讲</td><td><code>&quot;Barry Zhang&quot; anthropic</code></td><td>Agent 设计原则, Skills 范式</td></tr>
+<tr><td><strong>Amanda Askell</strong></td><td>Alignment/Prompt 专家</td><td>X @amandaaskell</td><td><code>&quot;Amanda Askell&quot; anthropic prompt</code></td><td>Claude System Prompt 设计者</td></tr>
+<tr><td><strong>Alex Albert</strong></td><td>Claude Relations</td><td>X @alexalbert__</td><td><code>&quot;Alex Albert&quot; claude</code></td><td>Claude 使用技巧, 功能更新</td></tr>
+<tr><td><strong>Jan Leike</strong></td><td>Alignment Lead (前OpenAI)</td><td>X @janleike, Papers</td><td><code>&quot;Jan Leike&quot; anthropic alignment</code></td><td>超级对齐, 安全研究</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">SSI (Safe Superintelligence)</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物</th><th>角色</th><th>主要渠道</th><th>搜索关键词</th><th>追踪重点</th></tr>
+<tr><td><strong>Ilya Sutskever</strong></td><td>联合创始人 (前OpenAI首席科学家)</td><td>采访, 演讲</td><td><code>&quot;Ilya Sutskever&quot; SSI</code></td><td>超级智能安全, 技术路线</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">Google DeepMind</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物</th><th>角色</th><th>主要渠道</th><th>搜索关键词</th><th>追踪重点</th></tr>
+<tr><td><strong>Jeff Dean</strong></td><td>Chief Scientist</td><td>X, 演讲</td><td><code>&quot;Jeff Dean&quot; Google AI</code></td><td>AI 系统架构方向</td></tr>
+<tr><td><strong>Oriol Vinyals</strong></td><td>VP Research</td><td>X, Papers</td><td><code>&quot;Oriol Vinyals&quot; deepmind gemini</code></td><td>Gemini 系列研究</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">xAI</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物</th><th>角色</th><th>主要渠道</th><th>搜索关键词</th><th>追踪重点</th></tr>
+<tr><td><strong>Igor Babuschkin</strong></td><td>联合创始人</td><td>X, 采访</td><td><code>&quot;Igor Babuschkin&quot; xAI Grok</code></td><td>Grok技术架构</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">Meta AI (FAIR)</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物</th><th>角色</th><th>主要渠道</th><th>搜索关键词</th><th>追踪重点</th></tr>
+<tr><td><strong>Yann LeCun</strong></td><td>AMI Labs Executive Chairman；NYU学术身份单列</td><td>主页、Threads、LinkedIn；X仅线索</td><td><code>&quot;Yann LeCun&quot;</code></td><td>技术路线争鸣, 开源策略</td></tr>
+<tr><td><strong>Joelle Pineau</strong></td><td>VP of AI Research</td><td>采访, Papers</td><td><code>&quot;Joelle Pineau&quot; meta AI</code></td><td>FAIR 研究方向</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">AI Coding 产品领导者</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物</th><th>公司/角色</th><th>主要渠道</th><th>搜索关键词</th><th>追踪重点</th></tr>
+<tr><td><strong>Michael Truell</strong></td><td>Cursor CEO</td><td>采访, Podcast</td><td><code>&quot;Michael Truell&quot; cursor anysphere</code></td><td>Cursor 产品愿景</td></tr>
+<tr><td><strong>Aman Sanger</strong></td><td>Cursor CTO</td><td>X, 技术演讲</td><td><code>&quot;Aman Sanger&quot; cursor</code></td><td>技术架构, Agent 模式</td></tr>
+<tr><td><strong>Amjad Masad</strong></td><td>Replit CEO</td><td>X, replit.com/blog</td><td><code>&quot;Amjad Masad&quot; replit agent</code></td><td>AI Agent 编程</td></tr>
+<tr><td><strong>Scott Wu</strong></td><td>Cognition (Devin+Windsurf) CEO</td><td>X, cognition.ai/blog</td><td><code>&quot;Scott Wu&quot; cognition devin</code></td><td>自主编程 Agent</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">AI Coding 关键实践者</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物</th><th>公司/角色</th><th>主要渠道</th><th>搜索关键词</th><th>代表输出</th></tr>
+<tr><td><strong>Addy Osmani</strong></td><td>Google Chrome 工程总监</td><td>addyosmani.com/blog</td><td><code>&quot;Addy Osmani&quot; AI coding LLM</code></td><td>LLM Coding Workflow</td></tr>
+<tr><td><strong>Kent Beck</strong></td><td>极限编程之父</td><td>X, Pragmatic Engineer</td><td><code>&quot;Kent Beck&quot; AI coding TDD</code></td><td>TDD + AI Agent 方法论</td></tr>
+<tr><td><strong>Steve Yegge</strong></td><td>Sourcegraph</td><td>sourcegraph.com/blog</td><td><code>&quot;Steve Yegge&quot; AI coding</code></td><td>AI 对开发者影响</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">AI基础设施/工具开源实践者 (NEW)</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物</th><th>公司/角色</th><th>主要渠道</th><th>搜索关键词</th><th>追踪重点</th></tr>
+<tr><td><strong>Unclecode (Hossein)</strong></td><td>Crawl4AI创始人, Kidocode CEO</td><td>X @unclecode, GitHub</td><td><code>&quot;unclecode&quot; crawl4ai</code></td><td>LLM友好网页爬取, 开源AI工具</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">大模型核心研究者（独立/跨机构）</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物</th><th>公司/角色</th><th>主要渠道</th><th>搜索关键词</th><th>追踪重点</th></tr>
+<tr><td><strong>Andrej Karpathy</strong></td><td>独立 (前 OpenAI/Tesla)</td><td>YouTube, X @karpathy</td><td><code>&quot;Andrej Karpathy&quot;</code></td><td>最通俗的技术深度解读</td></tr>
+<tr><td><strong>Jim Fan</strong></td><td>NVIDIA 机器人总监</td><td>X @DrJimFan</td><td><code>&quot;Jim Fan&quot; NVIDIA AI</code></td><td>物理 AI, 具身智能</td></tr>
+<tr><td><strong>Tri Dao</strong></td><td>Together AI</td><td>X, Papers</td><td><code>&quot;Tri Dao&quot; FlashAttention</code></td><td>推理效率, 架构创新</td></tr>
+<tr><td><strong>François Chollet</strong></td><td>ARC-AGI 创始人</td><td>X @fchollet</td><td><code>&quot;François Chollet&quot; ARC AGI</code></td><td>AGI 评测, 批判性思考</td></tr>
+<tr><td><strong>姚顺雨</strong></td><td>OpenAI 研究员</td><td>播客, 演讲</td><td><code>&quot;姚顺雨&quot; OpenAI</code></td><td>Agent理论, 语言世界</td></tr>
+<tr><td><strong>Harrison Chase</strong></td><td>LangChain CEO</td><td>YouTube, 演讲</td><td><code>&quot;Harrison Chase&quot; LangChain</code></td><td>Agent 工程, Deep Agents</td></tr>
+<tr><td><strong>Chris Lattner</strong></td><td>Modular/Mojo 创始人</td><td>X @clattner_llvm, 博客</td><td><code>&quot;Chris Lattner&quot; Mojo AI</code></td><td>AI 编程语言, 编译器</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">具身智能/机器人核心人物</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物</th><th>公司/角色</th><th>主要渠道</th><th>搜索关键词</th><th>追踪重点</th></tr>
+<tr><td><strong>Pieter Abbeel</strong></td><td>Covariant/UC Berkeley</td><td>X @paboreel, Papers</td><td><code>&quot;Pieter Abbeel&quot; robotics AI</code></td><td>机器人学习, 强化学习</td></tr>
+<tr><td><strong>Chelsea Finn</strong></td><td>Stanford</td><td>Papers, 演讲</td><td><code>&quot;Chelsea Finn&quot; Stanford robot</code></td><td>元学习, 机器人AI</td></tr>
+<tr><td><strong>Fei-Fei Li</strong></td><td>Stanford HAI, World Labs</td><td>X @drfeifei, 演讲</td><td><code>&quot;Fei-Fei Li&quot; Stanford AI</code></td><td>计算机视觉, 空间智能</td></tr>
+<tr><td><strong>Sergey Levine</strong></td><td>UC Berkeley</td><td>Papers</td><td><code>&quot;Sergey Levine&quot; robot learning</code></td><td>机器人强化学习</td></tr>
+<tr><td><strong>王兴兴</strong></td><td>宇树科技创始人</td><td>采访, 产品发布</td><td><code>宇树科技 Unitree 王兴兴</code></td><td>四足/人形机器人</td></tr>
+<tr><td><strong>彭志辉</strong></td><td>智元机器人创始人</td><td>采访</td><td><code>智元机器人 彭志辉 远征</code></td><td>人形机器人</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">多模态/视觉AI核心人物</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物</th><th>公司/角色</th><th>主要渠道</th><th>搜索关键词</th><th>追踪重点</th></tr>
+<tr><td><strong>Saining Xie</strong></td><td>NYU (前Meta)</td><td>Papers</td><td><code>&quot;Saining Xie&quot; vision</code></td><td>视觉模型架构, ConvNeXt</td></tr>
+<tr><td><strong>Alec Radford</strong></td><td>OpenAI</td><td>Papers</td><td><code>&quot;Alec Radford&quot; OpenAI CLIP</code></td><td>CLIP, GPT, 多模态</td></tr>
+<tr><td><strong>Aditya Ramesh</strong></td><td>OpenAI</td><td>Papers</td><td><code>&quot;Aditya Ramesh&quot; DALL-E</code></td><td>图像生成, DALL-E</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">企业AI/Agent核心创业者</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物</th><th>公司/角色</th><th>主要渠道</th><th>搜索关键词</th><th>追踪重点</th></tr>
+<tr><td><strong>Bret Taylor</strong></td><td>Sierra CEO (前Salesforce)</td><td>采访, 演讲</td><td><code>&quot;Bret Taylor&quot; Sierra AI</code></td><td>企业AI Agent, 客服AI</td></tr>
+<tr><td><strong>Arvind Jain</strong></td><td>Glean CEO</td><td>采访</td><td><code>&quot;Arvind Jain&quot; Glean enterprise</code></td><td>企业知识搜索</td></tr>
+<tr><td><strong>Winston Weinberg</strong></td><td>Harvey CEO</td><td>采访</td><td><code>&quot;Winston Weinberg&quot; Harvey legal AI</code></td><td>法律AI</td></tr>
+<tr><td><strong>Gabriel Pereyra</strong></td><td>Harvey CTO</td><td>Papers, X</td><td><code>&quot;Gabriel Pereyra&quot; Harvey AI</code></td><td>法律AI技术</td></tr>
+<tr><td><strong>Jesse Zhang</strong></td><td>Decagon CEO</td><td>采访, YC</td><td><code>&quot;Jesse Zhang&quot; Decagon agent</code></td><td>客服AI Agent</td></tr>
+<tr><td><strong>Siqi Chen</strong></td><td>Runway CEO</td><td>X @blader</td><td><code>&quot;Siqi Chen&quot; Runway video AI</code></td><td>AI视频生成</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">学术界核心人物</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物</th><th>机构/角色</th><th>主要渠道</th><th>搜索关键词</th><th>追踪重点</th></tr>
+<tr><td><strong>Percy Liang</strong></td><td>Stanford HAI, HELM</td><td>Papers, 演讲</td><td><code>&quot;Percy Liang&quot; Stanford HELM</code></td><td>模型评测, 基准测试</td></tr>
+<tr><td><strong>Sasha Rush</strong></td><td>Cornell/HuggingFace</td><td>X @srush_nlp, Papers</td><td><code>&quot;Sasha Rush&quot; transformer</code></td><td>Transformer 架构, 高效推理</td></tr>
+<tr><td><strong>Jonathan Frankle</strong></td><td>MosaicML/Databricks</td><td>X, Papers</td><td><code>&quot;Jonathan Frankle&quot; lottery ticket</code></td><td>模型稀疏化, 高效训练</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">中国 AI 核心人物</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物</th><th>公司/角色</th><th>主要渠道</th><th>搜索关键词</th><th>追踪重点</th></tr>
+<tr><td><strong>梁文锋</strong></td><td>DeepSeek 创始人</td><td>采访, 公司博客</td><td><code>DeepSeek 梁文锋</code></td><td>开源大模型, MoE 架构</td></tr>
+<tr><td><strong>杨植麟</strong></td><td>Moonshot AI / Kimi 创始人</td><td>采访, 演讲</td><td><code>Moonshot 杨植麟 kimi</code></td><td>长上下文, 消费级 AI</td></tr>
+<tr><td><strong>唐杰</strong></td><td>智谱AI 首席科学家</td><td>论文, 演讲</td><td><code>智谱 GLM 唐杰</code></td><td>GLM 系列, Agent</td></tr>
+<tr><td><strong>王小川</strong></td><td>百川智能 CEO</td><td>X, 公众号</td><td><code>百川智能 王小川</code></td><td>搜索增强, 企业AI</td></tr>
+<tr><td><strong>李彦宏</strong></td><td>百度 CEO</td><td>演讲, 采访</td><td><code>李彦宏 AI 百度</code></td><td>国内 AI 战略</td></tr>
+<tr><td><strong>朱松纯</strong></td><td>北大通班, 通用人工智能研究院</td><td>论文, 演讲</td><td><code>朱松纯 AGI 北大</code></td><td>通用人工智能, 认知科学</td></tr>
+<tr><td><strong>颜水成</strong></td><td>360 AI CEO (前新加坡国大)</td><td>采访, 演讲</td><td><code>颜水成 360 AI</code></td><td>多模态, 企业AI</td></tr>
+<tr><td><strong>刘知远</strong></td><td>清华大学, OpenBMB</td><td>Papers, GitHub</td><td><code>刘知远 清华 NLP</code></td><td>大模型高效微调, 开源</td></tr>
+<tr><td><strong>贾扬清</strong></td><td>阿里云AI (Caffe作者)</td><td>X, 采访</td><td><code>贾扬清 阿里 AI</code></td><td>AI基础设施, 云原生AI</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">中国 AI Coding 核心人物 (NEW)</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物</th><th>公司/角色</th><th>主要渠道</th><th>搜索关键词</th><th>追踪重点</th></tr>
+<tr><td><strong>陈鑫</strong></td><td>阿里云 通义灵码产品技术负责人</td><td>演讲, 采访</td><td><code>陈鑫 通义灵码 AI编程</code></td><td>国内AI Coding标杆产品负责人, 产品方向</td></tr>
+<tr><td><strong>郗杰</strong></td><td>字节跳动 Trae团队</td><td>演讲, 技术博客</td><td><code>Trae AI IDE 字节 郗杰</code></td><td>国内AI IDE先驱, 对标Cursor</td></tr>
+<tr><td><strong>刘知远</strong></td><td>清华/智谱 CodeGeeX</td><td>论文, GitHub</td><td><code>刘知远 清华 NLP CodeGeeX</code></td><td>开源代码大模型研究</td></tr>
+<tr><td><strong>张俊林</strong></td><td>字节跳动 MarsCode</td><td>演讲, 采访</td><td><code>MarsCode 云IDE 字节</code></td><td>云端AI编程, 零配置开发环境</td></tr>
+<tr><td><strong>张建锋</strong></td><td>蚂蚁集团 CodeFuse</td><td>GitHub, 演讲</td><td><code>CodeFuse 蚂蚁 AI编程</code></td><td>开源AI编程框架, 企业内部实践</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">中国大模型新增核心人物 (NEW)</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物</th><th>公司/角色</th><th>主要渠道</th><th>搜索关键词</th><th>追踪重点</th></tr>
+<tr><td><strong>李大海</strong></td><td>面壁智能 CEO</td><td>采访, 演讲</td><td><code>面壁智能 李大海 MiniCPM</code></td><td>端侧高效模型, 清华系, 手机部署</td></tr>
+<tr><td><strong>方汉</strong></td><td>昆仑万维 CEO</td><td>采访, 演讲</td><td><code>昆仑万维 方汉 天工</code></td><td>AI搜索, 天工大模型</td></tr>
+<tr><td><strong>王晓云</strong></td><td>蚂蚁集团 CTO</td><td>采访, 演讲</td><td><code>蚂蚁 百灵 王晓云</code></td><td>蚂蚁百灵大模型, 金融AI</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">AI安全/对齐核心人物</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物</th><th>公司/角色</th><th>主要渠道</th><th>搜索关键词</th><th>追踪重点</th></tr>
+<tr><td><strong>Stuart Russell</strong></td><td>UC Berkeley</td><td>书籍, 演讲</td><td><code>&quot;Stuart Russell&quot; AI safety</code></td><td>AI安全理论</td></tr>
+<tr><td><strong>Nick Bostrom</strong></td><td>牛津FHI</td><td>书籍, 论文</td><td><code>&quot;Nick Bostrom&quot; superintelligence</code></td><td>超级智能风险</td></tr>
+<tr><td><strong>Paul Christiano</strong></td><td>ARC (前OpenAI)</td><td>博客, 论文</td><td><code>&quot;Paul Christiano&quot; alignment</code></td><td>对齐研究, RLHF</td></tr>
+<tr><td><strong>Dan Hendrycks</strong></td><td>CAIS</td><td>Papers, X</td><td><code>&quot;Dan Hendrycks&quot; AI safety</code></td><td>AI安全评测</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">L2 深度观察者</h3>
+<h4 data-ai-component="heading-text">必读 Newsletter / 博客作者</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物/媒体</th><th>平台 URL</th><th>检查频率</th><th>价值定位</th></tr>
+<tr><td><strong>Simon Willison</strong></td><td>simonwillison.net</td><td>每日</td><td>最及时的工具评测、AI编程实践</td></tr>
+<tr><td><strong>Gergely Orosz</strong></td><td>newsletter.pragmaticengineer.com</td><td>每周2次</td><td>最深入的工程视角</td></tr>
+<tr><td><strong>Swyx (Shawn Wang)</strong></td><td>latent.space</td><td>每周1次</td><td>AI 工程前沿, 深度访谈</td></tr>
+<tr><td><strong>Ethan Mollick</strong></td><td>oneusefulthing.org</td><td>每周2次</td><td>AI 对工作方式的影响</td></tr>
+<tr><td><strong>Ben Thompson</strong></td><td>stratechery.com</td><td>每周1次</td><td>商业战略分析</td></tr>
+<tr><td><strong>Jack Clark</strong></td><td>importai.net</td><td>每周1次</td><td>AI 政策与产业宏观视角</td></tr>
+<tr><td><strong>Andrew Ng</strong></td><td>deeplearning.ai/the-batch</td><td>每周1次</td><td>AI 教育与产业洞察</td></tr>
+<tr><td><strong>Nathan Lebenz</strong></td><td>cognitiverevolution.ai</td><td>每周1次</td><td>AI 深度访谈播客</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">YouTube 重要创作者</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物</th><th>频道</th><th>检查频率</th><th>价值定位</th></tr>
 <tr><td><strong>Yannic Kilcher</strong></td><td>YouTube</td><td>每周1次</td><td>最深入的论文解读</td></tr>
 <tr><td><strong>Two Minute Papers</strong></td><td>YouTube</td><td>每周2次</td><td>最快的论文摘要</td></tr>
-<tr><td><strong>Lex Fridman</strong></td><td>YouTube</td><td>按嘉宾</td><td>长对话, 深度思想交流</td></tr>
-<tr><td><strong>泓君</strong></td><td>硅谷101 (播客)</td><td>每周</td><td>最好的硅谷科技播客</td></tr>
-<tr><td><strong>张小珺</strong></td><td>小宇宙 (播客)</td><td>每周</td><td>科技创业深度访谈</td></tr>
-</tbody>
-</table>
-</div>
-<h4 data-ai-component="heading-text">L3 战略决策者</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>人物</th><th>公司/角色</th><th>主要渠道</th><th>信号权重</th></tr></thead>
-<tbody>
-<tr><td><strong>Sam Altman</strong></td><td>OpenAI CEO</td><td>Blog, X</td><td>GPT路线图</td></tr>
-<tr><td><strong>Dario Amodei</strong></td><td>Anthropic CEO</td><td>长文Essays</td><td>Claude战略方向</td></tr>
-<tr><td><strong>Jensen Huang</strong></td><td>NVIDIA CEO</td><td>GTC演讲</td><td>AI基础设施方向</td></tr>
-<tr><td><strong>Sundar Pichai</strong></td><td>Google CEO</td><td>采访, GTC</td><td>Google AI战略</td></tr>
-<tr><td><strong>Satya Nadella</strong></td><td>Microsoft CEO</td><td>采访, LinkedIn</td><td>Copilot战略</td></tr>
-<tr><td><strong>Mark Zuckerberg</strong></td><td>Meta CEO</td><td>公开信, 采访</td><td>开源AI策略</td></tr>
-<tr><td><strong>Marc Benioff</strong></td><td>Salesforce CEO</td><td>X, 采访</td><td>企业AI Agent</td></tr>
-<tr><td><strong>Arvind Krishna</strong></td><td>IBM CEO</td><td>采访, 财报会</td><td>企业AI转型</td></tr>
-<tr><td><strong>Andy Jassy</strong></td><td>Amazon CEO</td><td>股东信, 采访</td><td>AWS AI战略</td></tr>
-<tr><td><strong>Guillermo Rauch</strong></td><td>Vercel CEO</td><td>X, Blog</td><td>AI前端 / v0.dev</td></tr>
-</tbody>
-</table>
-</div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- 公司追踪 -->
-                <div class="category-section">
-                    <div class="collapsible-header" onclick="toggleCollapsible(this)">
-                        <div class="collapsible-left">
-                            <span class="collapsible-emoji">🏢</span>
-                            <span class="collapsible-title">公司追踪</span>
-                            <span class="collapsible-count">140+</span>
-                        </div>
-                        <span class="collapsible-icon">▼</span>
-                    </div>
-                    <div class="collapsible-content">
-                        <div style="padding: var(--spacing-md);">
-<h4 data-ai-component="heading-text">模型实验室 — 海外头部</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>公司</th><th>核心产品</th><th>检查频率</th><th>追踪重点</th></tr></thead>
-<tbody>
-<tr><td><strong>OpenAI</strong></td><td>GPT-4/o系列, ChatGPT, Codex</td><td>每日</td><td>最强闭源模型, 推理能力</td></tr>
-<tr><td><strong>Anthropic</strong></td><td>Claude系列, Claude Code</td><td>每日</td><td>安全对齐, Agent设计</td></tr>
-<tr><td><strong>Google DeepMind</strong></td><td>Gemini系列, AlphaFold</td><td>每周2次</td><td>多模态, 推理, 科学AI</td></tr>
-<tr><td><strong>Meta AI (FAIR)</strong></td><td>Llama系列</td><td>每周2次</td><td>开源模型标杆</td></tr>
-<tr><td><strong>SSI</strong></td><td>(研发中)</td><td>每周1次</td><td>Ilya领衔, 超级智能安全</td></tr>
-<tr><td><strong>Mistral AI</strong></td><td>Mistral系列</td><td>每周1次</td><td>欧洲开源模型</td></tr>
-<tr><td><strong>xAI</strong></td><td>Grok系列</td><td>每周1次</td><td>Musk系, X平台整合</td></tr>
-<tr><td><strong>Cohere</strong></td><td>Command系列</td><td>每周1次</td><td>企业RAG, 嵌入模型</td></tr>
-</tbody>
-</table>
-</div>
-<h4 data-ai-component="heading-text">模型实验室 — 中国</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>公司</th><th>核心产品</th><th>检查频率</th><th>追踪重点</th></tr></thead>
-<tbody>
-<tr><td><strong>DeepSeek</strong></td><td>DeepSeek V3/R1</td><td>每日</td><td>开源标杆, MoE架构</td></tr>
-<tr><td><strong>智谱AI</strong></td><td>GLM系列, AutoGLM, CodeGeeX</td><td>每日</td><td>GLM-5旗舰, Agent平台, AI Coding</td></tr>
-<tr><td><strong>MiniMax</strong></td><td>M2.7, 海螺AI, Hub</td><td>每日</td><td>M2.7榜单#1, 视频生成, Agent工作流</td></tr>
-<tr><td><strong>Moonshot AI</strong></td><td>Kimi</td><td>每周2次</td><td>长上下文, 消费级AI</td></tr>
-<tr><td><strong>百川智能</strong></td><td>Baichuan系列</td><td>每周1次</td><td>搜索增强, 企业AI</td></tr>
-<tr><td><strong>百度</strong></td><td>文心一言, ERNIE</td><td>每周2次</td><td>国产标杆, 行业应用</td></tr>
-<tr><td><strong>阿里</strong></td><td>通义千问, Qwen</td><td>每周2次</td><td>开源, 多模态, 云集成</td></tr>
-<tr><td><strong>字节跳动</strong></td><td>豆包</td><td>每周1次</td><td>消费级AI, 多模态</td></tr>
-<tr><td><strong>腾讯</strong></td><td>混元, 腾讯元宝</td><td>每周2次</td><td>企业应用, 生态集成, 元器Agent平台</td></tr>
-<tr><td><strong>蚂蚁集团</strong></td><td>蚂蚁百灵, 阿福APP</td><td>每周1次</td><td>独立基座大模型, 金融AI</td></tr>
-<tr><td><strong>面壁智能</strong></td><td>MiniCPM系列</td><td>每周1次</td><td>端侧高效模型, 清华系</td></tr>
-<tr><td><strong>昆仑万维</strong></td><td>天工大模型4.0</td><td>每周1次</td><td>AI搜索, 天工</td></tr>
-<tr><td><strong>阶跃星辰</strong></td><td>跃问</td><td>每周1次</td><td>多模态, 视频生成</td></tr>
-<tr><td><strong>零一万物</strong></td><td>万知</td><td>每月1次</td><td>开源, 多模态</td></tr>
-<tr><td><strong>科大讯飞</strong></td><td>星火</td><td>每周1次</td><td>语音+大模型, 教育</td></tr>
-</tbody>
-</table>
-</div>
-<h4 data-ai-component="heading-text">AI Coding 工具 — 海外</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>公司</th><th>产品</th><th>检查频率</th><th>追踪重点</th></tr></thead>
-<tbody>
-<tr><td><strong>OpenAI</strong></td><td>Codex CLI, Codex Agent</td><td>每日</td><td>终端Agent, GPT-5.5驱动, 75K+ stars</td></tr>
-<tr><td><strong>Anysphere</strong></td><td>Cursor</td><td>每日</td><td>AI IDE标杆, Agent模式</td></tr>
-<tr><td><strong>Anthropic</strong></td><td>Claude Code</td><td>每日</td><td>终端Agent, 安全编码</td></tr>
-<tr><td><strong>Cognition</strong></td><td>Devin, Windsurf</td><td>每周2次</td><td>自主编程Agent</td></tr>
-<tr><td><strong>GitHub</strong></td><td>Copilot</td><td>每周1次</td><td>企业级AI编程</td></tr>
-<tr><td><strong>Replit</strong></td><td>Ghostwriter, Agent</td><td>每周1次</td><td>云端AI编程</td></tr>
-<tr><td><strong>Lovable</strong></td><td>Lovable</td><td>每周1次</td><td>欧洲独角兽, Vibe Coding</td></tr>
-<tr><td><strong>Bolt</strong></td><td>Bolt.new</td><td>每周1次</td><td>浏览器端AI开发</td></tr>
-<tr><td><strong>Sourcegraph</strong></td><td>Cody</td><td>每周1次</td><td>代码搜索 + AI</td></tr>
-<tr><td><strong>Google</strong></td><td>Gemini Code Assist</td><td>每周1次</td><td>企业级, 大上下文</td></tr>
-<tr><td><strong>Amazon</strong></td><td>CodeWhisperer/Q Developer</td><td>每周1次</td><td>AWS生态, 企业编码</td></tr>
-</tbody>
-</table>
-</div>
-<h4 data-ai-component="heading-text">🆕 AI Coding 工具 — 国内</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>公司</th><th>产品</th><th>检查频率</th><th>追踪重点</th></tr></thead>
-<tbody>
-<tr><td><strong>字节跳动</strong></td><td>Trae</td><td>每日</td><td>国内首个AI IDE, 对标Cursor</td></tr>
-<tr><td><strong>字节跳动</strong></td><td>Trae-Agent (开源)</td><td>每周2次</td><td>开源Agent框架, SWE-bench</td></tr>
-<tr><td><strong>阿里云</strong></td><td>通义灵码</td><td>每周2次</td><td>IDE插件, 模型升级</td></tr>
-<tr><td><strong>智谱AI</strong></td><td>CodeGeeX</td><td>每周2次</td><td>开源代码模型, 插件</td></tr>
-<tr><td><strong>百度</strong></td><td>文心快码 Comate</td><td>每周1次</td><td>企业级AI编程</td></tr>
-<tr><td><strong>字节跳动</strong></td><td>豆包MarsCode</td><td>每周1次</td><td>云IDE, AI编程助手</td></tr>
-<tr><td><strong>蚂蚁集团</strong></td><td>CodeFuse (开源)</td><td>每月1次</td><td>开源框架, 多模型支持</td></tr>
-</tbody>
-</table>
-</div>
-<h4 data-ai-component="heading-text">企业AI创业公司</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>公司</th><th>产品</th><th>领域</th><th>追踪重点</th></tr></thead>
-<tbody>
-<tr><td><strong>Glean</strong></td><td>Glean</td><td>企业搜索</td><td>知识管理, 估值$46亿</td></tr>
-<tr><td><strong>Harvey</strong></td><td>Harvey</td><td>法律AI</td><td>Sequoia明星项目</td></tr>
-<tr><td><strong>Sierra</strong></td><td>Sierra Agent</td><td>客服AI</td><td>Bret Taylor创立</td></tr>
-<tr><td><strong>Salesforce</strong></td><td>Agentforce</td><td>企业CRM</td><td>CRM + AI Agent标杆</td></tr>
-<tr><td><strong>ServiceNow</strong></td><td>Now AI</td><td>IT服务</td><td>IT服务 + AI Agent</td></tr>
-<tr><td><strong>Hebbia</strong></td><td>Matrix</td><td>金融AI</td><td>金融分析, RAG先驱</td></tr>
-<tr><td><strong>Writer</strong></td><td>Writer</td><td>企业写作</td><td>企业写作AI, 自有模型</td></tr>
-<tr><td><strong>Decagon</strong></td><td>Decagon</td><td>客服AI</td><td>AI Agent, YC系</td></tr>
-<tr><td><strong>Physical Intelligence</strong></td><td>π0</td><td>机器人AI</td><td>通用机器人基础模型, 2026新势力</td></tr>
-<tr><td><strong>Thinking Machines</strong></td><td>(研发中)</td><td>AI工具</td><td>前OpenAI CTO Mira Murati创立</td></tr>
-</tbody>
-</table>
-</div>
-<h4 data-ai-component="heading-text">AI 应用产品</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>公司</th><th>产品</th><th>领域</th><th>追踪重点</th></tr></thead>
-<tbody>
-<tr><td><strong>Perplexity</strong></td><td>Perplexity</td><td>AI搜索</td><td>AI搜索标杆, RAG</td></tr>
-<tr><td><strong>Midjourney</strong></td><td>Midjourney</td><td>AI图像</td><td>AI图像生成标杆</td></tr>
-<tr><td><strong>Runway</strong></td><td>Gen-3</td><td>AI视频</td><td>AI视频生成标杆</td></tr>
-<tr><td><strong>ElevenLabs</strong></td><td>ElevenLabs</td><td>AI语音</td><td>AI语音合成标杆</td></tr>
-<tr><td><strong>Suno</strong></td><td>Suno</td><td>AI音乐</td><td>AI音乐生成</td></tr>
-<tr><td><strong>Vercel</strong></td><td>v0.dev</td><td>AI前端</td><td>AI前端生成</td></tr>
-<tr><td><strong>Canva</strong></td><td>Canva AI</td><td>设计AI</td><td>大众市场设计AI</td></tr>
-<tr><td><strong>Stability AI</strong></td><td>Stable Diffusion</td><td>AI图像</td><td>开源图像生成</td></tr>
-</tbody>
-</table>
-</div>
-<h4 data-ai-component="heading-text">机器人/具身智能</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>公司</th><th>产品</th><th>追踪重点</th></tr></thead>
-<tbody>
-<tr><td><strong>Figure</strong></td><td>Figure 01/02</td><td>人形机器人, OpenAI合作</td></tr>
-<tr><td><strong>Physical Intelligence</strong></td><td>PI0</td><td>具身智能基础模型, $4亿融资</td></tr>
-<tr><td><strong>1X</strong></td><td>Neo</td><td>人形机器人</td></tr>
-<tr><td><strong>Covariant</strong></td><td>RFM-1</td><td>机器人基础模型</td></tr>
-<tr><td><strong>宇树科技</strong></td><td>Unitree</td><td>四足/人形机器人, 春晚亮相</td></tr>
-<tr><td><strong>智元机器人</strong></td><td>远征A2</td><td>中国人形机器人, 估值超70亿</td></tr>
-<tr><td><strong>银河通用</strong></td><td>GalaxyBot</td><td>中国具身智能</td></tr>
-</tbody>
-</table>
-</div>
-<h4 data-ai-component="heading-text">互联网头部AI转型</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>公司</th><th>AI核心产品</th><th>追踪重点</th></tr></thead>
-<tbody>
-<tr><td><strong>Google</strong></td><td>Gemini, Search AI, Cloud AI</td><td>多模态, AI搜索, Workspace AI</td></tr>
-<tr><td><strong>Microsoft</strong></td><td>Copilot, Azure OpenAI</td><td>Office AI, GitHub Copilot</td></tr>
-<tr><td><strong>Amazon</strong></td><td>Bedrock, Rufus, Q</td><td>云AI服务, 电商AI</td></tr>
-<tr><td><strong>Apple</strong></td><td>Apple Intelligence</td><td>设备端AI, Siri升级</td></tr>
-<tr><td><strong>Meta</strong></td><td>Llama, Meta AI</td><td>开源模型, 社交AI</td></tr>
-<tr><td><strong>字节跳动</strong></td><td>豆包, 即梦, 可灵</td><td>多模态, 视频生成</td></tr>
-<tr><td><strong>阿里巴巴</strong></td><td>通义千问, 钉钉AI</td><td>开源模型, 企业AI</td></tr>
-<tr><td><strong>腾讯</strong></td><td>混元, 腾讯元宝</td><td>企业AI, 游戏AI</td></tr>
-<tr><td><strong>百度</strong></td><td>文心一言, 萝卜快跑</td><td>搜索AI, 自动驾驶</td></tr>
-<tr><td><strong>Shopify</strong></td><td>Sidekick, Magic</td><td>电商AI助手</td></tr>
-<tr><td><strong>Adobe</strong></td><td>Firefly, Sensei</td><td>创意AI, 内容生成</td></tr>
-</tbody>
-</table>
-</div>
-<h4 data-ai-component="heading-text">AI基础设施 & 芯片</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>公司</th><th>产品</th><th>追踪重点</th></tr></thead>
-<tbody>
-<tr><td><strong>NVIDIA</strong></td><td>H100/B200, CUDA</td><td>AI芯片霸主, 软件生态</td></tr>
-<tr><td><strong>Hugging Face</strong></td><td>Transformers, Hub</td><td>开源模型Hub, 社区生态</td></tr>
-<tr><td><strong>LangChain</strong></td><td>LangChain, LangGraph</td><td>Agent框架, RAG工具链</td></tr>
-<tr><td><strong>Together AI</strong></td><td>Together Inference</td><td>开源模型推理</td></tr>
-<tr><td><strong>Groq</strong></td><td>LPU Chips</td><td>LPU推理加速, 最快推理</td></tr>
-<tr><td><strong>Scale AI</strong></td><td>Scale</td><td>数据标注, RLHF, 评测</td></tr>
-<tr><td><strong>Databricks</strong></td><td>Mosaic</td><td>数据平台 + LLM训练</td></tr>
-<tr><td><strong>AMD</strong></td><td>MI300</td><td>挑战NVIDIA, ROCm</td></tr>
-<tr><td><strong>华为</strong></td><td>昇腾, 盘古大模型</td><td>自主AI芯片, 行业模型</td></tr>
-</tbody>
-</table>
-</div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- 信息源 -->
-                <div class="category-section">
-                    <div class="collapsible-header" onclick="toggleCollapsible(this)">
-                        <div class="collapsible-left">
-                            <span class="collapsible-emoji">📡</span>
-                            <span class="collapsible-title">信息源</span>
-                            <span class="collapsible-count">200+</span>
-                        </div>
-                        <span class="collapsible-icon">▼</span>
-                    </div>
-                    <div class="collapsible-content">
-                        <div style="padding: var(--spacing-md);">
-<h4 data-ai-component="heading-text">官方博客 & 研究页</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>公司</th><th>URL</th><th>检查频率</th><th>内容类型</th></tr></thead>
-<tbody>
+<tr><td><strong>AI Explained</strong></td><td>YouTube</td><td>每周1次</td><td>AI 新闻深度分析</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">AI工程实践者 (NEW)</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物</th><th>平台/角色</th><th>主要渠道</th><th>检查频率</th><th>价值定位</th></tr>
+<tr><td><strong>Eugene Yan</strong></td><td>Amazon/独立</td><td>eugeneyan.com</td><td>每周1次</td><td>AI工程最佳实践, LLM应用</td></tr>
+<tr><td><strong>Jason Liu</strong></td><td>Instructor作者</td><td>X @jxnlco</td><td>每周1次</td><td>结构化输出, LLM工程</td></tr>
+<tr><td><strong>Thomas Wolf</strong></td><td>Hugging Face CTO</td><td>X @Thom_Wolf</td><td>每周1次</td><td>开源LLM生态</td></tr>
+<tr><td><strong>Nathan Benaich</strong></td><td>Air Street Capital</td><td>stateof.ai</td><td>每年</td><td>State of AI年度报告</td></tr>
+<tr><td><strong>Chip Huyen</strong></td><td>独立</td><td>huyenchip.com</td><td>每周1次</td><td>MLOps, LLM系统设计</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">中文圈关键声音</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物/媒体</th><th>平台</th><th>检查频率</th><th>价值定位</th></tr>
+<tr><td><strong>李沐</strong></td><td>YouTube / B站</td><td>每周1次</td><td>中文世界最好的论文解读</td></tr>
+<tr><td><strong>宝玉</strong></td><td>X @dotey, 微信公众号</td><td>每日</td><td>最快的海外AI信息翻译</td></tr>
+<tr><td><strong>潘乱</strong></td><td>乱翻书</td><td>每周1次</td><td>中国互联网行业深度分析</td></tr>
+<tr><td><strong>海外独角兽</strong></td><td>微信公众号</td><td>每周1次</td><td>硅谷创投深度报道</td></tr>
+<tr><td><strong>AI科技评论</strong></td><td>微信公众号</td><td>每日</td><td>国内AI产业动态</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">播客主持人</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物</th><th>播客名</th><th>平台</th><th>价值定位</th></tr>
+<tr><td><strong>Swyx + Alessio</strong></td><td>Latent Space</td><td>Apple/Spotify/YouTube</td><td>AI 工程最前沿访谈</td></tr>
+<tr><td><strong>Gergely Orosz</strong></td><td>Pragmatic Engineer Podcast</td><td>Apple/Spotify</td><td>工程视角 AI 深度对话</td></tr>
+<tr><td><strong>Lex Fridman</strong></td><td>Lex Fridman Podcast</td><td>YouTube</td><td>长对话, 深度思想交流</td></tr>
+<tr><td><strong>泓君</strong></td><td>硅谷101</td><td>Apple/Spotify</td><td>中文圈最好的硅谷科技播客</td></tr>
+<tr><td><strong>张小珺</strong></td><td>张小珺的播客</td><td>小宇宙</td><td>中国科技创业深度访谈</td></tr>
+<tr><td><strong>晚点</strong></td><td>晚点聊LateTalk</td><td>小宇宙</td><td>中国科技行业深度对话</td></tr>
+<tr><td><strong>疯投圈</strong></td><td>疯投圈</td><td>小宇宙</td><td>创投视角, 商业分析</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">State of AI / 行业报告作者 (NEW)</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物/机构</th><th>报告</th><th>平台</th><th>价值定位</th></tr>
+<tr><td><strong>Nathan Benaich</strong></td><td>State of AI Report</td><td>stateof.ai</td><td>年度AI行业全景报告</td></tr>
+<tr><td><strong>a16z</strong></td><td>AI Canon, AI投资趋势</td><td>a16z.com</td><td>顶级VC视角</td></tr>
+<tr><td><strong>Sequoia</strong></td><td>AI Ascent, AI 50</td><td>sequoiacap.com</td><td>AI投资热点</td></tr>
+<tr><td><strong>McKinsey</strong></td><td>State of AI in Enterprise</td><td>mckinsey.com</td><td>企业AI采纳调研</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">L3 战略决策者</h3>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物</th><th>公司/角色</th><th>主要渠道</th><th>搜索关键词</th><th>信号权重</th></tr>
+<tr><td><strong>Sam Altman</strong></td><td>OpenAI CEO</td><td>Blog, X</td><td><code>&quot;Sam Altman&quot; OpenAI</code></td><td>GPT 路线图</td></tr>
+<tr><td><strong>Dario Amodei</strong></td><td>Anthropic CEO</td><td>长文 Essays, 采访</td><td><code>&quot;Dario Amodei&quot;</code></td><td>Claude 战略方向</td></tr>
+<tr><td><strong>Sundar Pichai</strong></td><td>Google CEO</td><td>采访, GTC</td><td><code>&quot;Sundar Pichai&quot; AI Gemini</code></td><td>Google AI 战略</td></tr>
+<tr><td><strong>Satya Nadella</strong></td><td>Microsoft CEO</td><td>采访, LinkedIn</td><td><code>&quot;Satya Nadella&quot; AI copilot</code></td><td>Copilot 战略</td></tr>
+<tr><td><strong>Jensen Huang</strong></td><td>NVIDIA CEO</td><td>GTC 主题演讲</td><td><code>&quot;Jensen Huang&quot; NVIDIA</code></td><td>AI 基础设施方向</td></tr>
+<tr><td><strong>Mark Zuckerberg</strong></td><td>Meta CEO</td><td>公开信, 采访</td><td><code>&quot;Zuckerberg&quot; meta AI open source</code></td><td>开源 AI 策略</td></tr>
+<tr><td><strong>Guillermo Rauch</strong></td><td>Vercel CEO</td><td>X, Blog</td><td><code>&quot;Guillermo Rauch&quot; vercel AI</code></td><td>AI 前端 / v0.dev</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">企业CEO/AI战略决策者 (NEW)</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物</th><th>公司/角色</th><th>主要渠道</th><th>搜索关键词</th><th>信号权重</th></tr>
+<tr><td><strong>Marc Benioff</strong></td><td>Salesforce CEO</td><td>X, 采访</td><td><code>&quot;Marc Benioff&quot; Agentforce AI</code></td><td>企业AI Agent</td></tr>
+<tr><td><strong>Arvind Krishna</strong></td><td>IBM CEO</td><td>采访, 财报会</td><td><code>&quot;Arvind Krishna&quot; IBM watsonx</code></td><td>企业AI转型</td></tr>
+<tr><td><strong>Thomas Kurian</strong></td><td>Google Cloud CEO</td><td>采访, GTC</td><td><code>&quot;Thomas Kurian&quot; Google Cloud AI</code></td><td>云AI战略</td></tr>
+<tr><td><strong>Andy Jassy</strong></td><td>Amazon CEO</td><td>股东信, 采访</td><td><code>&quot;Andy Jassy&quot; Amazon AI Bedrock</code></td><td>AWS AI战略</td></tr>
+<tr><td><strong>Christian Klein</strong></td><td>SAP CEO</td><td>采访</td><td><code>&quot;Christian Klein&quot; SAP Joule AI</code></td><td>ERP AI</td></tr>
+<tr><td><strong>Bill McDermott</strong></td><td>ServiceNow CEO</td><td>采访</td><td><code>&quot;Bill McDermott&quot; ServiceNow AI</code></td><td>IT服务AI</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">优先级动态调整规则</h3>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>信号</th><th>动作</th></tr>
+<tr><td>某人连续 2 周无新输出</td><td>降低搜索频率到每周</td></tr>
+<tr><td>某人发布重大内容 (&gt;10K浏览)</td><td>下一期重点追踪</td></tr>
+<tr><td>新发现有影响力的声音</td><td>加入 L1 或 L2 清单</td></tr>
+<tr><td>追踪名单超过 40 人</td><td>Review 清除低频低质源</td></tr>
+</table></div>
+<p>*清单由AI洞察维护，每月 Review 一次*</p>
+<h3 data-ai-component="heading-text">本轮确认的人物关系</h3>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>人物</th><th>当前记录</th><th>历史关系</th><th>来源与边界</th></tr>
+<tr><td>Jason Wei</td><td>Mercor Chief Scientist</td><td>Meta、OpenAI、Google Brain</td><td>https://www.jasonwei.net/；个人主页正文已取得，未独立核HTTP跳转</td></tr>
+<tr><td>Yann LeCun</td><td>AMI Labs Executive Chairman；NYU身份单列</td><td>Meta</td><td>http://yann.lecun.com/ex/index.html#1；主页搜索段落，直读失败</td></tr>
+<tr><td>Boris Cherny</td><td>Anthropic；Claude Code creator</td><td>不再绑定Meta</td><td>Anthropic官方活动页列Head of Claude Code；历史页，不等于当前任职目录确认</td></tr>
+<tr><td>姚顺雨</td><td>当前机构待一手确认</td><td>OpenAI历史经历</td><td>腾讯首席AI科学家为报道记录，不能标作已核现职</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">2026-12-13 核验与执行边界</h3>
+<p>本轮为有界更新，未逐项核验全部公司、产品和信源；旧表条目只作研究线索。</p>
+<p>新闻必须逐条核对原文发布日期与事实，任何信源等级均不免除验证。日报窗口为上海前一日08:00（含）至当日08:00（不含）；历史研究、播客和常青内容只能用于深度分析，不能混入 news。</p>
+<p>可访问性、最近原创内容、相关性、引用表现分别核验；网页读取失败不等于网站关停。企业转型须核产品状态、客户采用、财报、组织流程和ROI；营销公告不等于效果证据。CSDN／知乎禁用及既有独立性、地域、真实性和发布质量门不变。</p>
+</details>
+<details><summary>AI信息源追踪清单</summary>
+<h2 data-ai-component="heading-text">AI信息源追踪清单</h2>
+<p><strong>版本</strong>: v1.8.0</p>
+<p><strong>更新时间</strong>: 2026-12-13（仅本轮差异核验）</p>
+<p><strong>本次Review重点</strong>: 信源风险分级（禁用CSDN/知乎，降级掘金/开源中国）+ AI Coding产品刷新（MarsCode→Trae合并，新增CodeBuddy）</p>
+<p><strong>维护规则</strong>: 每月 Review 一次，根据信息质量和时效性动态调整</p>
+<h3 data-ai-component="heading-text">⚠️ 信源风险分级（v1.8 新增）</h3>
+<p><strong>教训</strong>: 2026-03-08/09连续两天因CSDN来源引发质量事故（过时链接+事实错误）。</p>
+<p>以下分级适用于<strong>所有日报/周报/深度调研</strong>的信源选择。</p>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>级别</th><th>标记</th><th>含义</th><th>信源</th></tr>
+<tr><td>🟢 <strong>安全</strong></td><td>✅</td><td>优先取证，但仍须逐条核验发布日期与事实</td><td>产品官网、机器之心、量子位、36氪、TechCrunch、少数派、IT之家、InfoQ</td></tr>
+<tr><td>🟡 <strong>高危</strong></td><td>⚠️</td><td>可引用但<strong>必须逐条验证发布日期</strong>，UGC内容需交叉确认</td><td>掘金(juejin.cn)、开源中国(oschina.net)、博客园(cnblogs.com)</td></tr>
+<tr><td>🔴 <strong>禁用</strong></td><td>❌</td><td><strong>绝对禁止作为日报信源</strong>，SEO排名高但信息过时/日期不可靠/无编审</td><td>CSDN(csdn.net)、知乎回答(zhihu.com)</td></tr>
+</table></div>
+<p><strong>禁用来源的具体问题</strong>:</p>
+<p>- <strong>CSDN</strong>: 社区聚合页标注&quot;持续更新&quot;实则无更新；博客日期混用&quot;发布/编辑&quot;不可信；已导致2次用户可感知的质量事故（2026-03-08过时链接、2026-03-09事实错误）</p>
+<p>- <strong>知乎</strong>: 回答按投票排序而非时间排序，旧答案长期霸榜；日期显示不透明；分析类回答容易包含过时判断</p>
+<p><strong>高危来源使用规则</strong>:</p>
+<p>1. 必须在文章页面确认明确的发布日期</p>
+<p>2. 日报新闻须在上海前一日08:00至当日08:00窗口内；历史资料另列深度分析</p>
+<p>3. 关键事实必须与安全来源交叉确认</p>
+<h3 data-ai-component="heading-text">🔄 月度配置保鲜检查（v1.8 新增）</h3>
+<p><strong>教训</strong>: 2026-03-09日报因搜索配置过时（MarsCode仍作为独立产品列出）导致系统性产出错误信息。配置文件是&quot;设好就忘&quot;的，没有主动刷新机制就会腐烂。</p>
+<p><strong>每月1日执行，耗时约15分钟：</strong></p>
+<h4 data-ai-component="heading-text">检查项1：产品状态扫描</h4>
+<p>逐条检查&quot;AI Coding产品（国内）&quot;和&quot;官方博客/研究页&quot;中的每个URL：</p>
+<p>- [ ] 产品是否仍在运营？（打开URL看是否404或重定向）</p>
+<p>- [ ] 产品名称是否变更？（如MarsCode→Trae）</p>
+<p>- [ ] 产品归属公司是否变化？（收购/独立/关停）</p>
+<p>如有变更 → 立即更新本文件 + daily-report.md搜索关键词 + 技能定义文件</p>
+<h4 data-ai-component="heading-text">检查项2：信源质量复查</h4>
+<p>回顾过去一个月日报中实际引用的所有来源：</p>
+<p>- [ ] 是否有来源多次出现日期不准确的情况？→ 考虑降级/禁用</p>
+<p>- [ ] 是否有新发现的高质量来源？→ 考虑加入清单</p>
+<p>- [ ] 禁用/高危来源是否有改善？→ 考虑是否调整级别</p>
+<h4 data-ai-component="heading-text">检查项3：搜索关键词保鲜</h4>
+<p>对照当前AI Coding/大模型/AI应用的实际竞争格局：</p>
+<p>- [ ] 搜索关键词中是否有已不存在的产品名？</p>
+<p>- [ ] 是否有新的重要产品未加入关键词？</p>
+<p>- [ ] 关键词对应的公司/产品关系是否仍然正确？</p>
+<h3 data-ai-component="heading-text">信息源分类</h3>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>类型</th><th>定义</th><th>检查频率</th><th>价值特点</th><th>数量</th></tr>
+<tr><td><strong>官方博客</strong></td><td>公司官方发布渠道</td><td>每日/每周</td><td>一手信息, 产品更新</td><td>20+</td></tr>
+<tr><td><strong>Newsletter</strong></td><td>个人/机构深度分析</td><td>每周2-3次</td><td>深度洞察, 趋势解读</td><td><strong>20+</strong></td></tr>
+<tr><td><strong>微信公众号</strong></td><td>中文信息核心渠道</td><td>每日/每周</td><td>本土视角, 全面覆盖</td><td><strong>50+</strong></td></tr>
+<tr><td><strong>Discord社区</strong></td><td>实时社区交流</td><td>按需</td><td>一手讨论, 产品反馈</td><td><strong>10+</strong></td></tr>
+<tr><td><strong>X/Twitter账号</strong></td><td>关键人物动态</td><td>每日</td><td>最快信息源, 行业洞察</td><td><strong>20+</strong></td></tr>
+<tr><td><strong>播客</strong></td><td>长对话, 深度访谈</td><td>每周</td><td>思想碰撞, 一手观点</td><td>15+</td></tr>
+<tr><td><strong>YouTube/B站</strong></td><td>视频内容</td><td>每周</td><td>论文解读, 教程</td><td><strong>13+</strong></td></tr>
+<tr><td><strong>学术源</strong></td><td>论文/评测/期刊</td><td>每周</td><td>前沿研究</td><td><strong>15+</strong></td></tr>
+<tr><td><strong>AI安全机构</strong></td><td>对齐/安全研究</td><td>每月</td><td>长期安全视角</td><td><strong>6+</strong></td></tr>
+<tr><td><strong>媒体</strong></td><td>新闻/投融资报道</td><td>每日</td><td>市场动态, 资本信号</td><td><strong>20+</strong></td></tr>
+<tr><td><strong>社区/论坛</strong></td><td>开源/讨论社区</td><td>每日/每周</td><td>技术讨论, 项目发现</td><td><strong>10+</strong></td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">官方博客/研究页</h3>
+<h4 data-ai-component="heading-text">实验室</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>URL</th><th>检查频率</th><th>内容类型</th></tr>
 <tr><td><strong>OpenAI</strong></td><td>openai.com/blog</td><td>每周2次</td><td>产品发布, 安全研究</td></tr>
 <tr><td><strong>Anthropic</strong></td><td>anthropic.com/research</td><td>每周2次</td><td>研究论文, 产品博客</td></tr>
-<tr><td><strong>Cursor</strong></td><td>cursor.com/blog, changelog</td><td>每日</td><td>产品更新, 技术博客</td></tr>
-<tr><td><strong>DeepMind</strong></td><td>deepmind.google/research</td><td>每周1次</td><td>研究论文, 技术突破</td></tr>
-<tr><td><strong>Meta AI</strong></td><td>ai.meta.com/blog</td><td>每周1次</td><td>Llama系列, 开源</td></tr>
+<tr><td><strong>Google DeepMind</strong></td><td>deepmind.google/research</td><td>每周1次</td><td>研究论文, 技术突破</td></tr>
+<tr><td><strong>Meta AI</strong></td><td>ai.meta.com/blog</td><td>每周1次</td><td>Llama 系列, 开源</td></tr>
+<tr><td><strong>Mistral</strong></td><td>mistral.ai/news</td><td>每周1次</td><td>开源模型, 商业化</td></tr>
 <tr><td><strong>DeepSeek</strong></td><td>github.com/deepseek-ai</td><td>每周2次</td><td>开源模型, 论文</td></tr>
-<tr><td><strong>Trae (字节)</strong></td><td>trae.cn</td><td>每日</td><td>国内AI IDE</td></tr>
-<tr><td><strong>通义灵码</strong></td><td>tongyi.aliyun.com/lingma</td><td>每周2次</td><td>IDE插件, 模型升级</td></tr>
-<tr><td><strong>CodeGeeX</strong></td><td>codegeex.cn</td><td>每周2次</td><td>开源代码模型</td></tr>
-</tbody>
-</table>
-</div>
-<h4 data-ai-component="heading-text">Newsletter & 博客</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>名称</th><th>作者</th><th>价值定位</th></tr></thead>
-<tbody>
-<tr><td><strong>Simon Willison Blog</strong></td><td>Simon Willison</td><td>最及时的AI工具评测</td></tr>
-<tr><td><strong>Pragmatic Engineer</strong></td><td>Gergely Orosz</td><td>最深入的工程视角</td></tr>
-<tr><td><strong>Latent Space</strong></td><td>Swyx</td><td>AI工程前沿, 深度访谈</td></tr>
-<tr><td><strong>One Useful Thing</strong></td><td>Ethan Mollick</td><td>AI对工作方式的影响</td></tr>
-<tr><td><strong>Stratechery</strong></td><td>Ben Thompson</td><td>商业战略分析</td></tr>
-<tr><td><strong>Import AI</strong></td><td>Jack Clark</td><td>AI政策+技术研究</td></tr>
-<tr><td><strong>The Batch</strong></td><td>Andrew Ng</td><td>AI教育+行业洞察</td></tr>
-<tr><td><strong>Ben's Bites</strong></td><td>Ben Tossell</td><td>14万+订阅, AI工具+新闻</td></tr>
-<tr><td><strong>The Rundown AI</strong></td><td>Rowan Cheung</td><td>100万+订阅, 5分钟AI动态</td></tr>
-<tr><td><strong>Superhuman AI</strong></td><td>Zain Kahn</td><td>100万+订阅, 3分钟AI快报</td></tr>
-</tbody>
-</table>
-</div>
-<h4 data-ai-component="heading-text">🆕 微信公众号（50+）— 中文AI信息核心渠道</h4>
-<p style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: var(--spacing-md); padding: 8px 12px; background: #FEF3C7; border-radius: 8px;">通过搜狗微信搜索 + MCP工具自动化追踪，覆盖技术媒体、深度分析、学术解读、创投视角等维度</p>
-<h5 style="font-size: 13px; color: var(--color-text-secondary); margin: var(--spacing-md) 0 8px;">AI综合媒体</h5>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>公众号</th><th>定位</th><th>频率</th><th>价值</th></tr></thead>
-<tbody>
-<tr><td><strong>机器之心</strong></td><td>AI技术媒体</td><td>每日</td><td>最全面的AI技术新闻、论文解读</td></tr>
-<tr><td><strong>量子位</strong></td><td>AI综合媒体</td><td>每日</td><td>国内AI新闻、产品评测、融资</td></tr>
-<tr><td><strong>新智元</strong></td><td>AI资讯媒体</td><td>每日</td><td>大模型动态、国际视野</td></tr>
-<tr><td><strong>AI科技评论</strong></td><td>AI技术媒体</td><td>每日</td><td>产业动态、学术会议</td></tr>
-<tr><td><strong>AI科技大本营</strong></td><td>CSDN旗下</td><td>每日</td><td>技术教程、开发者社区</td></tr>
-<tr><td><strong>智东西</strong></td><td>智能硬件+AI</td><td>每日</td><td>AI硬件、机器人、智能汽车</td></tr>
-<tr><td><strong>雷峰网</strong></td><td>AI深度媒体</td><td>每日</td><td>深度报道、人物访谈</td></tr>
-</tbody>
-</table>
-</div>
-<h5 style="font-size: 13px; color: var(--color-text-secondary); margin: var(--spacing-md) 0 8px;">深度洞察/商业分析</h5>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>公众号</th><th>作者/机构</th><th>频率</th><th>价值</th></tr></thead>
-<tbody>
-<tr><td><strong>宝玉</strong></td><td>宝玉 @dotey</td><td>每日</td><td>最快的海外AI信息翻译</td></tr>
-<tr><td><strong>海外独角兽</strong></td><td>—</td><td>每周1次</td><td>硅谷创投深度报道</td></tr>
-<tr><td><strong>甲子光年</strong></td><td>科技产业媒体</td><td>每周2次</td><td>AI产业深度研究、投融资</td></tr>
-<tr><td><strong>晚点LatePost</strong></td><td>晚点团队</td><td>每周1次</td><td>科技行业深度独家报道</td></tr>
-<tr><td><strong>潘乱/乱翻书</strong></td><td>潘乱</td><td>每周1次</td><td>互联网/AI行业深度分析</td></tr>
-<tr><td><strong>卫夕指北</strong></td><td>卫夕</td><td>每周1次</td><td>科技圈底层逻辑拆解</td></tr>
-<tr><td><strong>极客公园</strong></td><td>极客公园</td><td>每日</td><td>科技创新、创业者访谈</td></tr>
-</tbody>
-</table>
-</div>
-<h5 style="font-size: 13px; color: var(--color-text-secondary); margin: var(--spacing-md) 0 8px;">行业垂直 & 技术解读</h5>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>公众号</th><th>定位</th><th>频率</th><th>价值</th></tr></thead>
-<tbody>
-<tr><td><strong>36氪</strong></td><td>科技商业媒体</td><td>每日</td><td>AI投融资、商业分析</td></tr>
-<tr><td><strong>虎嗅</strong></td><td>商业科技媒体</td><td>每日</td><td>深度商业评论</td></tr>
-<tr><td><strong>钛媒体</strong></td><td>科技财经媒体</td><td>每日</td><td>科技财经深度</td></tr>
-<tr><td><strong>InfoQ</strong></td><td>技术社区</td><td>每周2次</td><td>软件开发、AI工程实践</td></tr>
-<tr><td><strong>PaperWeekly</strong></td><td>学术社区</td><td>每周2次</td><td>顶会论文解读</td></tr>
-<tr><td><strong>夕小瑶科技说</strong></td><td>NLP/深度学习</td><td>每周2次</td><td>NLP技术解读、实战</td></tr>
-</tbody>
-</table>
-</div>
-<h5 style="font-size: 13px; color: var(--color-text-secondary); margin: var(--spacing-md) 0 8px;">大模型/AGI专项</h5>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>公众号</th><th>定位</th><th>频率</th><th>价值</th></tr></thead>
-<tbody>
-<tr><td><strong>符尧</strong></td><td>大模型研究者</td><td>每周1次</td><td>Scaling Law、研究洞察</td></tr>
-<tr><td><strong>李rumor</strong></td><td>AI研究者</td><td>每周1次</td><td>LLM技术解读</td></tr>
-<tr><td><strong>苏剑林科学空间</strong></td><td>苏剑林</td><td>每周1次</td><td>NLP理论、数学推导</td></tr>
-<tr><td><strong>大模型日知录</strong></td><td>—</td><td>每周2次</td><td>大模型每日动态</td></tr>
-</tbody>
-</table>
-</div>
-<h5 style="font-size: 13px; color: var(--color-text-secondary); margin: var(--spacing-md) 0 8px;">AI产品/应用 & 创投</h5>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>公众号</th><th>定位</th><th>频率</th><th>价值</th></tr></thead>
-<tbody>
-<tr><td><strong>AI产品经理大本营</strong></td><td>产品视角</td><td>每周2次</td><td>AI产品设计、落地案例</td></tr>
-<tr><td><strong>AI工具集</strong></td><td>工具聚合</td><td>每周2次</td><td>AI工具推荐、使用教程</td></tr>
-<tr><td><strong>歸藏的AI工具箱</strong></td><td>歸藏</td><td>每周2次</td><td>AI工具深度测评</td></tr>
-<tr><td><strong>红杉汇</strong></td><td>红杉中国</td><td>每周1次</td><td>顶级VC视角、AI投资趋势</td></tr>
-<tr><td><strong>奇绩创坛</strong></td><td>陆奇团队</td><td>每月1次</td><td>创业方法论、AI趋势</td></tr>
-</tbody>
-</table>
-</div>
-<h5 style="font-size: 13px; color: var(--color-text-secondary); margin: var(--spacing-md) 0 8px;">公司/实验室官方号</h5>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>公众号</th><th>所属公司</th><th>频率</th><th>价值</th></tr></thead>
-<tbody>
-<tr><td><strong>智谱AI</strong></td><td>智谱</td><td>每日</td><td>GLM模型更新、AutoGLM、CodeGeeX</td></tr>
-<tr><td><strong>深度求索DeepSeek</strong></td><td>DeepSeek</td><td>每日</td><td>开源模型、技术论文</td></tr>
-<tr><td><strong>MiniMax</strong></td><td>MiniMax</td><td>每日</td><td>M2.7、视频生成、海螺AI</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">AI Coding 产品（海外）</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>URL</th><th>检查频率</th><th>内容类型</th></tr>
+<tr><td><strong>Cursor</strong></td><td>cursor.com/blog, cursor.com/changelog</td><td>每日</td><td>产品更新, 技术博客</td></tr>
+<tr><td><strong>GitHub (Copilot)</strong></td><td>github.blog</td><td>每周1次</td><td>Copilot 更新</td></tr>
+<tr><td><strong>Replit</strong></td><td>replit.com/blog</td><td>每周1次</td><td>Agent 编程</td></tr>
+<tr><td><strong>Cognition</strong></td><td>cognition.ai/blog</td><td>每周1次</td><td>Devin 进展</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">AI Coding 产品（国内） (v1.8 刷新)</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司/产品</th><th>URL</th><th>检查频率</th><th>内容类型</th></tr>
+<tr><td><strong>Trae (字节)</strong></td><td>trae.ai / trae.cn</td><td>每日</td><td>国内首个AI原生IDE, 产品更新</td></tr>
+<tr><td><strong>Trae-Agent 开源</strong></td><td>github.com/bytedance/trae-agent</td><td>每周2次</td><td>开源Agent框架, SWE-bench成绩</td></tr>
+<tr><td><strong>通义灵码 (阿里)</strong></td><td>tongyi.aliyun.com/lingma</td><td>每周2次</td><td>IDE插件更新, 模型升级</td></tr>
+<tr><td><strong>CodeBuddy (腾讯)</strong></td><td>codebuddy.qq.com</td><td>每周2次</td><td>AI原生IDE, 微信生态集成</td></tr>
+<tr><td><strong>Comate (百度)</strong></td><td>comate.baidu.com</td><td>每周1次</td><td>企业级AI编程, 文心大模型集成</td></tr>
+<tr><td><strong>CodeGeeX (智谱)</strong></td><td>codegeex.cn</td><td>每周1次</td><td>开源代码模型, IDE插件</td></tr>
+<tr><td><strong>CodeGeeX GitHub</strong></td><td>github.com/THUDM/CodeGeeX</td><td>每周1次</td><td>开源模型发布, 技术文档</td></tr>
+<tr><td><strong>CodeFuse (蚂蚁)</strong></td><td>github.com/codefuse-ai</td><td>每月1次</td><td>开源框架, 多模型支持</td></tr>
+</table></div>
+<p>⚠️ v1.8注意: MarsCode已于2025年更名为Trae（同一产品），不再单独列出。原marscode.cn已重定向到trae.ai。</p>
+<h4 data-ai-component="heading-text">企业AI / Agent平台 (NEW)</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>URL</th><th>检查频率</th><th>内容类型</th></tr>
+<tr><td><strong>Salesforce</strong></td><td>salesforce.com/news</td><td>每周1次</td><td>Agentforce, 企业AI</td></tr>
+<tr><td><strong>ServiceNow</strong></td><td>servicenow.com/blogs</td><td>每月1次</td><td>IT服务AI</td></tr>
+<tr><td><strong>Glean</strong></td><td>glean.com/blog</td><td>每周1次</td><td>企业搜索AI</td></tr>
+<tr><td><strong>Sierra</strong></td><td>sierra.ai/blog</td><td>每月1次</td><td>客服AI Agent</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">视频/图像生成 (NEW)</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>URL</th><th>检查频率</th><th>内容类型</th></tr>
+<tr><td><strong>Runway</strong></td><td>research.runwayml.com</td><td>每周1次</td><td>视频生成研究</td></tr>
+<tr><td><strong>Stability AI</strong></td><td>stability.ai/news</td><td>每周1次</td><td>开源图像生成</td></tr>
+<tr><td><strong>ElevenLabs</strong></td><td>elevenlabs.io/blog</td><td>每月1次</td><td>语音AI</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">具身智能/机器人 (NEW)</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公司</th><th>URL</th><th>检查频率</th><th>内容类型</th></tr>
+<tr><td><strong>Figure</strong></td><td>figure.ai/news</td><td>每月1次</td><td>人形机器人</td></tr>
+<tr><td><strong>Physical Intelligence</strong></td><td>physicalintelligence.company</td><td>每月1次</td><td>机器人基础模型</td></tr>
+<tr><td><strong>Covariant</strong></td><td>covariant.ai/insights</td><td>每月1次</td><td>机器人AI</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">Newsletter / 博客</h3>
+<h4 data-ai-component="heading-text">海外顶级</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>名称</th><th>作者</th><th>URL</th><th>检查频率</th><th>价值定位</th></tr>
+<tr><td><strong>Simon Willison&#x27;s Blog</strong></td><td>Simon Willison</td><td>simonwillison.net</td><td>每日</td><td>最及时的AI工具评测</td></tr>
+<tr><td><strong>The Pragmatic Engineer</strong></td><td>Gergely Orosz</td><td>newsletter.pragmaticengineer.com</td><td>每周2次</td><td>最深入的工程视角</td></tr>
+<tr><td><strong>Latent Space</strong></td><td>Swyx</td><td>latent.space</td><td>每周1次</td><td>AI 工程前沿, 深度访谈</td></tr>
+<tr><td><strong>One Useful Thing</strong></td><td>Ethan Mollick</td><td>oneusefulthing.org</td><td>每周2次</td><td>AI 对工作方式的影响</td></tr>
+<tr><td><strong>Stratechery</strong></td><td>Ben Thompson</td><td>stratechery.com</td><td>每周1次</td><td>商业战略分析</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">AI工程/实践类</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>名称</th><th>作者</th><th>URL</th><th>检查频率</th><th>价值定位</th></tr>
+<tr><td><strong>Eugene Yan Blog</strong></td><td>Eugene Yan</td><td>eugeneyan.com</td><td>每周1次</td><td>AI工程最佳实践</td></tr>
+<tr><td><strong>Chip Huyen Blog</strong></td><td>Chip Huyen</td><td>huyenchip.com</td><td>每周1次</td><td>ML系统设计</td></tr>
+<tr><td><strong>The Batch</strong></td><td>Andrew Ng</td><td>deeplearning.ai/the-batch</td><td>每周1次</td><td>AI教育+行业洞察</td></tr>
+<tr><td><strong>AI Snake Oil</strong></td><td>Arvind Narayanan</td><td>aisnakeoil.com</td><td>每周1次</td><td>AI批判性视角</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">高订阅量必读 (NEW)</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>名称</th><th>作者</th><th>URL</th><th>订阅量</th><th>价值定位</th></tr>
+<tr><td><strong>Import AI</strong></td><td>Jack Clark</td><td>jack-clark.net</td><td>顶级</td><td>Anthropic联合创始人，AI政策+技术研究，2016年创立</td></tr>
+<tr><td><strong>Ben&#x27;s Bites</strong></td><td>Ben Tossell</td><td>bensbites.com</td><td>14万+</td><td>轻松风格的AI工具+新闻，创业圈最流行</td></tr>
+<tr><td><strong>The Rundown AI</strong></td><td>Rowan Cheung</td><td>therundown.ai</td><td>100万+</td><td>5分钟掌握AI动态，商业应用导向</td></tr>
+<tr><td><strong>Superhuman AI</strong></td><td>Zain Kahn</td><td>superhuman.ai</td><td>100万+</td><td>3分钟AI快报，职场人首选</td></tr>
+<tr><td><strong>There&#x27;s An AI For That</strong></td><td>John Hayes</td><td>theresanaiforthat.com</td><td>170万+</td><td>AI工具聚合，发现新工具首选</td></tr>
+<tr><td><strong>Lenny&#x27;s Newsletter</strong></td><td>Lenny Rachitsky</td><td>lennysnewsletter.com</td><td>100万+</td><td>产品策略+AI趋势，PM必读</td></tr>
+<tr><td><strong>AI Optimist</strong></td><td>Hugo Pickford-Wardle</td><td>substack</td><td>—</td><td>C-suite战略简报，领导者视角</td></tr>
+<tr><td><strong>Visually AI</strong></td><td>Heather B. Cooper</td><td>substack</td><td>1万+</td><td>AI+视觉设计，Wired推荐</td></tr>
+<tr><td><strong>Marketing AI Institute</strong></td><td>Paul Roetzer</td><td>marketingaiinstitute.com</td><td>4万+</td><td>营销+AI应用，非技术友好</td></tr>
+<tr><td><strong>Almost Timely</strong></td><td>Christopher S. Penn</td><td>substack</td><td>—</td><td>AI营销分析，数据驱动视角</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">中文圈</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>名称</th><th>作者</th><th>平台</th><th>检查频率</th><th>价值定位</th></tr>
+<tr><td><strong>宝玉的Twitter/公众号</strong></td><td>宝玉</td><td>X @dotey, 微信公众号</td><td>每日</td><td>最快的海外AI信息翻译</td></tr>
+<tr><td><strong>李沐论文精读</strong></td><td>李沐</td><td>YouTube / B站</td><td>每周1次</td><td>中文世界最好的论文解读</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">微信公众号</h3>
+<p><strong>说明</strong>: 微信公众号是中文AI信息的重要渠道，覆盖技术媒体、深度分析、学术解读等多个维度</p>
+<h4 data-ai-component="heading-text">AI综合媒体类</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公众号名称</th><th>定位</th><th>检查频率</th><th>价值定位</th></tr>
+<tr><td><strong>机器之心</strong></td><td>AI技术媒体</td><td>每日</td><td>最全面的AI技术新闻、论文解读、行业报告</td></tr>
+<tr><td><strong>量子位</strong></td><td>AI综合媒体</td><td>每日</td><td>国内AI新闻、产品评测、融资动态、接地气</td></tr>
+<tr><td><strong>新智元</strong></td><td>AI资讯媒体</td><td>每日</td><td>AI行业综合资讯、大模型动态、国际视野</td></tr>
+<tr><td><strong>AI科技评论</strong></td><td>AI技术媒体</td><td>每日</td><td>国内AI产业动态、学术会议、技术趋势</td></tr>
+<tr><td><strong>智东西</strong></td><td>智能硬件+AI</td><td>每日</td><td>AI硬件、机器人、智能汽车、产业链</td></tr>
+<tr><td><strong>雷峰网</strong></td><td>AI深度媒体</td><td>每日</td><td>深度报道、人物访谈、产业分析</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">深度洞察/商业分析类</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公众号名称</th><th>作者/机构</th><th>检查频率</th><th>价值定位</th></tr>
+<tr><td><strong>宝玉</strong></td><td>宝玉 @dotey</td><td>每日</td><td>最快的海外AI信息翻译、一手观点</td></tr>
+<tr><td><strong>海外独角兽</strong></td><td>—</td><td>每周1次</td><td>硅谷创投深度报道、海外AI公司分析</td></tr>
+<tr><td><strong>甲子光年</strong></td><td>科技产业媒体</td><td>每周2次</td><td>AI产业深度研究、投融资分析、行业报告</td></tr>
+<tr><td><strong>晚点LatePost</strong></td><td>晚点团队</td><td>每周1次</td><td>科技行业深度独家报道、公司内幕</td></tr>
+<tr><td><strong>潘乱/乱翻书</strong></td><td>潘乱</td><td>每周1次</td><td>中国互联网/AI行业深度分析、犀利观点</td></tr>
+<tr><td><strong>卫夕指北</strong></td><td>卫夕</td><td>每周1次</td><td>科技圈底层逻辑拆解、商业模式分析</td></tr>
+<tr><td><strong>极客公园</strong></td><td>极客公园</td><td>每日</td><td>科技创新报道、IF大会、创业者访谈</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">行业垂直类</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公众号名称</th><th>定位</th><th>检查频率</th><th>价值定位</th></tr>
+<tr><td><strong>36氪</strong></td><td>科技商业媒体</td><td>每日</td><td>AI投融资、商业分析、创业动态</td></tr>
+<tr><td><strong>虎嗅</strong></td><td>商业科技媒体</td><td>每日</td><td>深度商业评论、科技趋势、行业洞察</td></tr>
+<tr><td><strong>钛媒体</strong></td><td>科技财经媒体</td><td>每日</td><td>科技财经深度、全球科技、产业分析</td></tr>
+<tr><td><strong>InfoQ</strong></td><td>技术社区</td><td>每周2次</td><td>软件开发、架构、AI工程实践</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">学术/技术解读类</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公众号名称</th><th>作者/机构</th><th>检查频率</th><th>价值定位</th></tr>
+<tr><td><strong>PaperWeekly</strong></td><td>学术社区</td><td>每周2次</td><td>顶会论文解读、学术前沿、研究方法</td></tr>
+<tr><td><strong>夕小瑶科技说</strong></td><td>夕小瑶</td><td>每周2次</td><td>NLP/深度学习技术解读、实战教程</td></tr>
+<tr><td><strong>王喆的机器学习笔记</strong></td><td>王喆</td><td>每周1次</td><td>推荐系统、深度学习、工程实践</td></tr>
+<tr><td><strong>机器学习研究组订阅</strong></td><td>—</td><td>每周1次</td><td>ML论文速递、研究进展</td></tr>
+<tr><td><strong>我爱计算机视觉</strong></td><td>—</td><td>每周2次</td><td>CV领域论文解读、技术分享</td></tr>
+<tr><td><strong>AI前线</strong></td><td>InfoQ</td><td>每周2次</td><td>AI工程实践、落地案例、技术趋势</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">大模型/AGI专项类</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公众号名称</th><th>定位</th><th>检查频率</th><th>价值定位</th></tr>
+<tr><td><strong>符尧</strong></td><td>大模型研究者</td><td>每周1次</td><td>大模型技术深度、Scaling Law、研究洞察</td></tr>
+<tr><td><strong>李rumor</strong></td><td>AI研究者</td><td>每周1次</td><td>LLM技术解读、Prompt Engineering</td></tr>
+<tr><td><strong>苏剑林科学空间</strong></td><td>苏剑林</td><td>每周1次</td><td>NLP理论、大模型原理、数学推导</td></tr>
+<tr><td><strong>大模型日知录</strong></td><td>—</td><td>每周2次</td><td>大模型每日动态、论文速递</td></tr>
+<tr><td><strong>LLM学习社</strong></td><td>—</td><td>每周1次</td><td>LLM学习资源、实战教程</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">AI产品/应用类</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公众号名称</th><th>定位</th><th>检查频率</th><th>价值定位</th></tr>
+<tr><td><strong>AI产品经理大本营</strong></td><td>产品视角</td><td>每周2次</td><td>AI产品设计、落地案例、方法论</td></tr>
+<tr><td><strong>AI工具集</strong></td><td>工具聚合</td><td>每周2次</td><td>AI工具推荐、使用教程、效率提升</td></tr>
+<tr><td><strong>一起用AI</strong></td><td>AI应用</td><td>每周1次</td><td>AI工具实测、场景应用、效率技巧</td></tr>
+<tr><td><strong>歸藏的AI工具箱</strong></td><td>歸藏</td><td>每周2次</td><td>AI工具深度测评、实用技巧</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">AI创投/VC视角类</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公众号名称</th><th>作者/机构</th><th>检查频率</th><th>价值定位</th></tr>
+<tr><td><strong>红杉汇</strong></td><td>红杉中国</td><td>每周1次</td><td>顶级VC视角、AI投资趋势、行业洞察</td></tr>
+<tr><td><strong>高榕资本</strong></td><td>高榕资本</td><td>每月1次</td><td>AI投资观点、创业者分享</td></tr>
+<tr><td><strong>真格基金</strong></td><td>真格基金</td><td>每月1次</td><td>早期AI创业、投资逻辑</td></tr>
+<tr><td><strong>峰瑞资本</strong></td><td>峰瑞资本</td><td>每月1次</td><td>AI投资分析、行业研究</td></tr>
+<tr><td><strong>奇绩创坛</strong></td><td>陆奇团队</td><td>每月1次</td><td>创业方法论、AI趋势、技术商业化</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">公司/实验室官方号</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>公众号名称</th><th>所属公司</th><th>检查频率</th><th>价值定位</th></tr>
+<tr><td><strong>智谱AI</strong></td><td>智谱</td><td>每周2次</td><td>GLM系列模型更新、技术博客</td></tr>
 <tr><td><strong>月之暗面Moonshot</strong></td><td>月之暗面</td><td>每周1次</td><td>Kimi更新、产品动态</td></tr>
-<tr><td><strong>字节跳动技术团队</strong></td><td>字节跳动</td><td>每周1次</td><td>豆包、Trae、技术分享</td></tr>
+<tr><td><strong>百川智能</strong></td><td>百川智能</td><td>每周1次</td><td>模型发布、技术分享</td></tr>
+<tr><td><strong>深度求索DeepSeek</strong></td><td>DeepSeek</td><td>每周2次</td><td>开源模型、技术论文</td></tr>
+<tr><td><strong>MiniMax稀宇科技</strong></td><td>MiniMax</td><td>每周1次</td><td>模型更新、产品动态</td></tr>
 <tr><td><strong>阿里云</strong></td><td>阿里巴巴</td><td>每周1次</td><td>通义系列、云AI服务</td></tr>
-<tr><td><strong>百度AI</strong></td><td>百度</td><td>每周1次</td><td>文心一言、自动驾驶</td></tr>
-<tr><td><strong>腾讯AI实验室</strong></td><td>腾讯</td><td>每周1次</td><td>混元、AI研究</td></tr>
-</tbody>
-</table>
-</div>
-<h5 style="font-size: 13px; color: var(--color-text-secondary); margin: var(--spacing-md) 0 8px;">研究院/智库</h5>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>公众号</th><th>所属机构</th><th>频率</th><th>价值</th></tr></thead>
-<tbody>
-<tr><td><strong>腾讯研究院</strong></td><td>腾讯</td><td>每日</td><td>AI产业研究、政策分析、趋势报告</td></tr>
-<tr><td><strong>甲子光年</strong></td><td>甲子光年</td><td>每周2次</td><td>AI产业深度研究、投融资</td></tr>
-</tbody>
-</table>
-</div>
-<h4 data-ai-component="heading-text">🆕 Discord社区</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>社区</th><th>频率</th><th>价值定位</th></tr></thead>
-<tbody>
-<tr><td><strong>Cursor (Official)</strong></td><td>每日</td><td>Bug反馈、功能讨论、最佳实践</td></tr>
-<tr><td><strong>Anthropic Claude</strong></td><td>每周2次</td><td>Claude使用技巧、API更新</td></tr>
-<tr><td><strong>OpenAI</strong></td><td>每周2次</td><td>ChatGPT、API更新</td></tr>
-<tr><td><strong>Midjourney</strong></td><td>每日</td><td>AI图像社区</td></tr>
-<tr><td><strong>Hugging Face</strong></td><td>每周1次</td><td>开源模型讨论</td></tr>
-<tr><td><strong>LangChain</strong></td><td>每周1次</td><td>Agent开发、工具链</td></tr>
-<tr><td><strong>Replit</strong></td><td>每周1次</td><td>云端AI编程</td></tr>
-<tr><td><strong>Lovable</strong></td><td>每周1次</td><td>Vibe Coding社区</td></tr>
-</tbody>
-</table>
-</div>
-<h4 data-ai-component="heading-text">🆕 X/Twitter 关键账号</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>账号</th><th>身份</th><th>频率</th><th>价值定位</th></tr></thead>
-<tbody>
-<tr><td><strong>@dotey (宝玉)</strong></td><td>翻译+评论</td><td>每日</td><td>最快的海外AI信息中文翻译</td></tr>
-<tr><td><strong>@DrJimFan</strong></td><td>NVIDIA Jim Fan</td><td>每日</td><td>具身智能、Physical AI</td></tr>
-<tr><td><strong>@ylecun</strong></td><td>Meta Yann LeCun</td><td>每日</td><td>技术路线争论</td></tr>
-<tr><td><strong>@fchollet</strong></td><td>François Chollet</td><td>每周2次</td><td>AGI评测、批判性思考</td></tr>
-<tr><td><strong>@karpathy</strong></td><td>Andrej Karpathy</td><td>每周2次</td><td>AI教育、技术解读</td></tr>
-<tr><td><strong>@barry_zyj</strong></td><td>Barry Zhang</td><td>每周2次</td><td>Agent设计、Anthropic动态</td></tr>
-<tr><td><strong>@amandaaskell</strong></td><td>Amanda Askell</td><td>每周1次</td><td>Claude System Prompt</td></tr>
-<tr><td><strong>@alexalbert__</strong></td><td>Alex Albert</td><td>每周1次</td><td>Claude功能更新</td></tr>
-<tr><td><strong>@bindureddy</strong></td><td>Bindu Reddy</td><td>每周1次</td><td>AI创业生态</td></tr>
-<tr><td><strong>@sama</strong></td><td>Sam Altman</td><td>每周1次</td><td>OpenAI战略信号</td></tr>
-<tr><td><strong>@swaboredai</strong></td><td>Swyx</td><td>每周1次</td><td>AI工程、Latent Space</td></tr>
-</tbody>
-</table>
-</div>
-<h4 data-ai-component="heading-text">播客</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>播客名</th><th>主持人</th><th>平台</th><th>价值定位</th></tr></thead>
-<tbody>
-<tr><td><strong>Latent Space</strong></td><td>Swyx + Alessio</td><td>YouTube/Spotify</td><td>AI工程最前沿访谈</td></tr>
-<tr><td><strong>Lex Fridman Podcast</strong></td><td>Lex Fridman</td><td>YouTube</td><td>长对话, 深度思想交流</td></tr>
-<tr><td><strong>Gradient Dissent</strong></td><td>Weights & Biases</td><td>YouTube/Spotify</td><td>ML从业者访谈</td></tr>
-<tr><td><strong>硅谷101</strong></td><td>泓君</td><td>Apple/Spotify</td><td>中文圈最好的硅谷科技播客</td></tr>
-<tr><td><strong>晚点聊</strong></td><td>晚点</td><td>小宇宙</td><td>中国科技行业深度对话</td></tr>
-<tr><td><strong>张小珺的访谈</strong></td><td>张小珺</td><td>小宇宙</td><td>科技创业深度访谈</td></tr>
-<tr><td><strong>What's Next 科技早知道</strong></td><td>硅谷101</td><td>Apple/Spotify</td><td>科技趋势预判</td></tr>
-<tr><td><strong>OnBoard!</strong></td><td>—</td><td>小宇宙</td><td>真格基金出品, AI创业者访谈</td></tr>
-</tbody>
-</table>
-</div>
-<h4 data-ai-component="heading-text">YouTube / B站</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>频道</th><th>平台</th><th>频率</th><th>价值定位</th></tr></thead>
-<tbody>
-<tr><td><strong>Yannic Kilcher</strong></td><td>YouTube</td><td>每周1次</td><td>最深入的论文解读</td></tr>
-<tr><td><strong>Two Minute Papers</strong></td><td>YouTube</td><td>每周2次</td><td>最快的论文摘要</td></tr>
-<tr><td><strong>3Blue1Brown</strong></td><td>YouTube</td><td>按发布</td><td>最好的数学/ML可视化</td></tr>
-<tr><td><strong>AI Explained</strong></td><td>YouTube</td><td>每周1次</td><td>AI新闻深度解读</td></tr>
-<tr><td><strong>李沐</strong></td><td>YouTube/B站</td><td>每周1次</td><td>中文论文解读</td></tr>
-<tr><td><strong>跟李沐学AI</strong></td><td>B站</td><td>每周1次</td><td>AI教程</td></tr>
-<tr><td><strong>AIPRM</strong></td><td>YouTube</td><td>每周1次</td><td>Prompt工程</td></tr>
-</tbody>
-</table>
-</div>
-<h4 data-ai-component="heading-text">学术 & 社区</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>平台</th><th>URL</th><th>频率</th><th>价值定位</th></tr></thead>
-<tbody>
+<tr><td><strong>腾讯AI Lab</strong></td><td>腾讯</td><td>每周1次</td><td>混元、研究论文</td></tr>
+<tr><td><strong>字节跳动技术团队</strong></td><td>字节跳动</td><td>每周1次</td><td>豆包、Trae、技术分享</td></tr>
+<tr><td><strong>百度AI</strong></td><td>百度</td><td>每周1次</td><td>文心一言、AI技术</td></tr>
+<tr><td><strong>华为云</strong></td><td>华为</td><td>每周1次</td><td>盘古大模型、云服务</td></tr>
+<tr><td><strong>微软亚洲研究院</strong></td><td>微软</td><td>每周1次</td><td>前沿研究、技术洞察</td></tr>
+<tr><td><strong>谷歌黑板报</strong></td><td>Google</td><td>每周1次</td><td>Gemini、AI研究进展</td></tr>
+<tr><td><strong>蚂蚁技术AntTech</strong></td><td>蚂蚁集团</td><td>每周1次</td><td>蚂蚁百灵大模型、CodeFuse、金融AI</td></tr>
+<tr><td><strong>面壁智能</strong></td><td>面壁智能</td><td>每月1次</td><td>MiniCPM系列、端侧模型、开源动态</td></tr>
+<tr><td><strong>OpenBMB开源社区</strong></td><td>面壁智能/清华</td><td>每月1次</td><td>开源模型、技术博客、评测框架</td></tr>
+<tr><td><strong>昆仑万维</strong></td><td>昆仑万维</td><td>每月1次</td><td>天工大模型、AI搜索</td></tr>
+<tr><td><strong>360智脑</strong></td><td>360</td><td>每月1次</td><td>企业安全AI、大模型动态</td></tr>
+<tr><td><strong>阶跃星辰</strong></td><td>阶跃星辰</td><td>每周1次</td><td>Step系列模型、跃问产品动态</td></tr>
+<tr><td><strong>零一万物</strong></td><td>零一万物</td><td>每月1次</td><td>Yi系列开源模型、产业应用</td></tr>
+<tr><td><strong>科大讯飞</strong></td><td>科大讯飞</td><td>每周1次</td><td>星火大模型、语音AI、教育AI</td></tr>
+<tr><td><strong>商汤科技</strong></td><td>商汤</td><td>每月1次</td><td>日日新大模型、代码小浣熊</td></tr>
+<tr><td><strong>CodeGeeX</strong></td><td>智谱AI</td><td>每周2次</td><td>开源代码模型、AI编程助手更新</td></tr>
+<tr><td><strong>通义灵码</strong></td><td>阿里云</td><td>每周1次</td><td>AI编程助手更新、技术博客</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">播客</h3>
+<h4 data-ai-component="heading-text">海外必听</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>播客名</th><th>主持人</th><th>平台</th><th>检查频率</th><th>价值定位</th></tr>
+<tr><td><strong>Latent Space Podcast</strong></td><td>Swyx + Alessio</td><td>Apple/Spotify/YouTube</td><td>每周</td><td>AI 工程最前沿访谈</td></tr>
+<tr><td><strong>Pragmatic Engineer Podcast</strong></td><td>Gergely Orosz</td><td>Apple/Spotify</td><td>每周</td><td>工程视角 AI 深度对话</td></tr>
+<tr><td><strong>Lex Fridman Podcast</strong></td><td>Lex Fridman</td><td>YouTube</td><td>按嘉宾</td><td>长对话, 深度思想交流</td></tr>
+<tr><td><strong>Cognitive Revolution</strong></td><td>Nathan Lebenz</td><td>Apple/Spotify</td><td>每周</td><td>AI 深度访谈</td></tr>
+<tr><td><strong>AI Breakdown</strong></td><td>NLW</td><td>Apple/Spotify</td><td>每日</td><td>AI 每日新闻摘要</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">中文播客</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>播客名</th><th>主持人</th><th>平台</th><th>检查频率</th><th>价值定位</th></tr>
+<tr><td><strong>硅谷101</strong></td><td>泓君</td><td>Apple/Spotify</td><td>每周</td><td>中文圈最好的硅谷科技播客</td></tr>
+<tr><td><strong>张小珺的播客</strong></td><td>张小珺</td><td>小宇宙</td><td>每周</td><td>中国科技创业深度访谈</td></tr>
+<tr><td><strong>晚点聊LateTalk</strong></td><td>晚点</td><td>小宇宙</td><td>每周</td><td>中国科技行业深度对话</td></tr>
+<tr><td><strong>疯投圈</strong></td><td>—</td><td>小宇宙</td><td>每周</td><td>创投视角, 商业分析</td></tr>
+<tr><td><strong>OnBoard</strong></td><td>—</td><td>小宇宙</td><td>每周</td><td>海外科技产品深度</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">VC/投资视角 (NEW)</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>播客名</th><th>主持人</th><th>平台</th><th>检查频率</th><th>价值定位</th></tr>
+<tr><td><strong>20VC</strong></td><td>Harry Stebbings</td><td>YouTube/Spotify</td><td>每周</td><td>VC视角AI创业</td></tr>
+<tr><td><strong>BG2Pod</strong></td><td>Bill Gurley/Brad Gerstner</td><td>YouTube</td><td>按更新</td><td>顶级投资人AI讨论</td></tr>
+<tr><td><strong>All-In Podcast</strong></td><td>Chamath/Sacks等</td><td>YouTube</td><td>每周</td><td>科技投资热点</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">YouTube 频道</h3>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>频道</th><th>创作者</th><th>检查频率</th><th>价值定位</th></tr>
+<tr><td><strong>Yannic Kilcher</strong></td><td>Yannic Kilcher</td><td>每周1次</td><td>最深入的论文解读</td></tr>
+<tr><td><strong>Two Minute Papers</strong></td><td>Károly Zsolnai-Fehér</td><td>每周2次</td><td>最快的论文摘要</td></tr>
+<tr><td><strong>AI Explained</strong></td><td>—</td><td>每周1次</td><td>AI 新闻深度分析</td></tr>
+<tr><td><strong>Andrej Karpathy</strong></td><td>Andrej Karpathy</td><td>按更新</td><td>技术深度教程</td></tr>
+<tr><td><strong>李沐</strong></td><td>李沐</td><td>每周1次</td><td>中文最好的论文解读</td></tr>
+<tr><td><strong>sentdex</strong></td><td>Harrison Kinsley</td><td>每周1次</td><td>Python/AI 教程</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">B站/国内视频平台 (NEW)</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>UP主/频道</th><th>B站ID</th><th>粉丝量</th><th>内容定位</th></tr>
+<tr><td><strong>跟李沐学AI</strong></td><td>跟李沐学AI</td><td>100万+</td><td>论文精读、深度学习教程</td></tr>
+<tr><td><strong>ShowMeAI</strong></td><td>ShowMeAI研究中心</td><td>10万+</td><td>AI硬核资料库、系统化教程</td></tr>
+<tr><td><strong>同济子豪兄</strong></td><td>同济子豪兄</td><td>20万+</td><td>CV/深度学习、工程实践</td></tr>
+<tr><td><strong>刘二大人</strong></td><td>刘二大人</td><td>30万+</td><td>PyTorch入门教程</td></tr>
+<tr><td><strong>Shusen Wang</strong></td><td>王树森</td><td>10万+</td><td>机器学习白板推导系列</td></tr>
+<tr><td><strong>3Blue1Brown中文</strong></td><td>3Blue1Brown</td><td>—</td><td>数学可视化、神经网络直观理解</td></tr>
+<tr><td><strong>莫烦Python</strong></td><td>莫烦Python</td><td>20万+</td><td>Python/ML教程、入门友好</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">学术/研究源</h3>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>类型</th><th>平台</th><th>URL</th><th>检查频率</th><th>价值定位</th></tr>
+<tr><td><strong>预印本</strong></td><td>ArXiv CS.AI/CL/LG</td><td>arxiv.org/list/cs.AI</td><td>每周2次</td><td>最前沿论文</td></tr>
+<tr><td><strong>论文追踪</strong></td><td>Papers With Code</td><td>paperswithcode.com</td><td>每周1次</td><td>论文+代码</td></tr>
+<tr><td><strong>模型排行</strong></td><td>Hugging Face Hub</td><td>huggingface.co/models</td><td>每周1次</td><td>模型热度/新模型</td></tr>
+<tr><td><strong>评测排行</strong></td><td>LMSYS Leaderboard</td><td>chat.lmsys.org</td><td>每周1次</td><td>模型对比评测</td></tr>
+<tr><td><strong>AI会议</strong></td><td>NeurIPS/ICML/ICLR</td><td>会议官网</td><td>按会议</td><td>年度重要论文</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">年度报告/行业研究 (NEW)</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>类型</th><th>来源</th><th>URL</th><th>检查频率</th><th>价值定位</th></tr>
+<tr><td><strong>State of AI Report</strong></td><td>Nathan Benaich</td><td>stateof.ai</td><td>每年10月</td><td>年度AI全景报告</td></tr>
+<tr><td><strong>AI Index Report</strong></td><td>Stanford HAI</td><td>hai.stanford.edu</td><td>每年</td><td>学术权威AI指标</td></tr>
+<tr><td><strong>a16z AI Canon</strong></td><td>a16z</td><td>a16z.com</td><td>持续更新</td><td>AI学习资源</td></tr>
+<tr><td><strong>Sequoia AI 50</strong></td><td>Sequoia</td><td>sequoiacap.com</td><td>每年</td><td>AI投资热点公司</td></tr>
+<tr><td><strong>McKinsey AI Survey</strong></td><td>McKinsey</td><td>mckinsey.com</td><td>每年</td><td>企业AI采纳调研</td></tr>
+<tr><td><strong>Gartner Hype Cycle</strong></td><td>Gartner</td><td>gartner.com</td><td>每年</td><td>AI技术成熟度</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">社区/开源</h3>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>平台</th><th>URL</th><th>检查频率</th><th>价值定位</th></tr>
 <tr><td><strong>GitHub Trending</strong></td><td>github.com/trending</td><td>每日</td><td>开源热门项目</td></tr>
 <tr><td><strong>Hacker News</strong></td><td>news.ycombinator.com</td><td>每日</td><td>技术社区热点</td></tr>
-<tr><td><strong>ArXiv</strong></td><td>arxiv.org/list/cs.AI</td><td>每周2次</td><td>最前沿论文</td></tr>
-<tr><td><strong>LMSYS</strong></td><td>chat.lmsys.org</td><td>每周1次</td><td>模型对比评测</td></tr>
-<tr><td><strong>Papers With Code</strong></td><td>paperswithcode.com</td><td>每周1次</td><td>论文+代码+排行榜</td></tr>
-<tr><td><strong>Hugging Face Daily</strong></td><td>huggingface.co/papers</td><td>每日</td><td>热门论文日榜</td></tr>
-<tr><td><strong>Reddit r/MachineLearning</strong></td><td>reddit.com/r/ML</td><td>每日</td><td>ML社区讨论</td></tr>
-<tr><td><strong>Reddit r/LocalLLaMA</strong></td><td>reddit.com/r/LocalLLaMA</td><td>每日</td><td>本地部署社区</td></tr>
-</tbody>
-</table>
-</div>
-<h4 data-ai-component="heading-text">🆕 AI安全/对齐研究机构</h4>
-<div class="table-wrap" style="overflow-x: auto;">
-<table class="tracking-table">
-<thead><tr><th>机构</th><th>URL</th><th>追踪重点</th></tr></thead>
-<tbody>
-<tr><td><strong>Anthropic Safety</strong></td><td>anthropic.com/research</td><td>Constitutional AI, RLHF</td></tr>
-<tr><td><strong>OpenAI Safety</strong></td><td>openai.com/safety</td><td>超级对齐, 红队测试</td></tr>
-<tr><td><strong>MIRI</strong></td><td>intelligence.org</td><td>AI对齐理论</td></tr>
-<tr><td><strong>ARC</strong></td><td>alignment.org</td><td>RLHF, 对齐研究</td></tr>
-<tr><td><strong>CAIS</strong></td><td>safe.ai</td><td>AI安全评测</td></tr>
-<tr><td><strong>Future of Life</strong></td><td>futureoflife.org</td><td>AI治理, 政策倡导</td></tr>
-</tbody>
-</table>
-</div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </article>
+<tr><td><strong>Reddit r/MachineLearning</strong></td><td>reddit.com/r/MachineLearning</td><td>每周2次</td><td>ML 社区讨论</td></tr>
+<tr><td><strong>Reddit r/LocalLLaMA</strong></td><td>reddit.com/r/LocalLLaMA</td><td>每周2次</td><td>本地部署社区</td></tr>
+<tr><td><strong>Product Hunt AI</strong></td><td>producthunt.com</td><td>每周2次</td><td>AI产品发布首选平台</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">其他重要社区 (NEW)</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>平台</th><th>URL</th><th>检查频率</th><th>价值定位</th></tr>
+<tr><td><strong>LessWrong</strong></td><td>lesswrong.com</td><td>每周1次</td><td>AI安全/对齐核心讨论社区</td></tr>
+<tr><td><strong>Alignment Forum</strong></td><td>alignmentforum.org</td><td>每周1次</td><td>对齐研究专业论坛</td></tr>
+<tr><td><strong>AI Grant</strong></td><td>aigrant.org</td><td>每月1次</td><td>AI创业投资，创业者资源</td></tr>
+<tr><td><strong>小宇宙 AI播客</strong></td><td>xiaoyuzhoufm.com</td><td>每周1次</td><td>中文AI播客聚合平台</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">Discord社区 (NEW)</h4>
+<p><strong>说明</strong>: Discord是AI社区实时交流的主要平台，可获得产品更新、技术讨论、一手信息</p>
+<h5>公司官方Discord</h5>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>社区</th><th>邀请链接</th><th>成员规模</th><th>价值定位</th></tr>
+<tr><td><strong>OpenAI</strong></td><td>discord.gg/openai</td><td>100万+</td><td>ChatGPT/Sora官方社区，产品更新、开发者交流</td></tr>
+<tr><td><strong>Anthropic</strong></td><td>discord.gg/anthropic</td><td>10万+</td><td>Claude官方，MCP讨论、API支持、模型变更报告</td></tr>
+<tr><td><strong>Hugging Face</strong></td><td>discord.gg/hugging-face</td><td>20万+</td><td>开源ML社区，NLP/CV讨论、模型分享</td></tr>
+<tr><td><strong>Mistral AI</strong></td><td>discord.gg/mistral-ai</td><td>—</td><td>开源模型讨论，Le Chat支持</td></tr>
+<tr><td><strong>Midjourney</strong></td><td>discord.gg/midjourney</td><td>1500万+</td><td>最活跃的AI艺术社区，图像生成</td></tr>
+<tr><td><strong>ElevenLabs</strong></td><td>discord.gg/elevenlabs</td><td>—</td><td>语音AI，TTS技术讨论</td></tr>
+</table></div>
+<h5>研究/学习型Discord</h5>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>社区</th><th>邀请链接</th><th>定位</th><th>价值定位</th></tr>
+<tr><td><strong>Eleuther AI</strong></td><td>discord.gg/eleutherai</td><td>开源LLM研究</td><td>顶级研究者聚集地，GPT-NeoX等</td></tr>
+<tr><td><strong>GPU Mode</strong></td><td>discord.gg/gpumode</td><td>GPU优化</td><td>CUDA编程、推理优化、性能调优</td></tr>
+<tr><td><strong>ML Collective</strong></td><td>discord.gg/mlcollective</td><td>ML研究社区</td><td>论文讨论、研究协作</td></tr>
+<tr><td><strong>Learn AI Together</strong></td><td>discord.gg/learnaitogether</td><td>学习社区</td><td>入门学习、项目协作、导师指导</td></tr>
+<tr><td><strong>Learn Prompting</strong></td><td>discord.gg/learn-prompting</td><td>提示工程</td><td>Prompt Engineering专项学习</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">X/Twitter关键账号 (NEW)</h3>
+<p><strong>说明</strong>: X/Twitter是AI一手信息的重要渠道，关键人物的动态往往比正式发布更早</p>
+<h4 data-ai-component="heading-text">AI实验室领袖</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>账号</th><th>身份</th><th>关注价值</th></tr>
+<tr><td><strong>@sama</strong></td><td>Sam Altman</td><td>OpenAI CEO，产品方向、行业观点</td></tr>
+<tr><td><strong>@DarioAmodei</strong></td><td>Dario Amodei</td><td>Anthropic CEO，AI安全思想领袖</td></tr>
+<tr><td><strong>@demaborges</strong></td><td>Demis Hassabis</td><td>DeepMind CEO，AGI视角</td></tr>
+<tr><td><strong>@JeffDean</strong></td><td>Jeff Dean</td><td>Google AI负责人，技术突破</td></tr>
+<tr><td><strong>@ylecun</strong></td><td>Yann LeCun</td><td>AMI Labs Executive Chairman；X作二级线索，原创优先主页／Threads／LinkedIn</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">AI研究者/工程师</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>账号</th><th>身份</th><th>关注价值</th></tr>
+<tr><td><strong>@karpathy</strong></td><td>Andrej Karpathy</td><td>前OpenAI/Tesla，教育视频、技术洞察</td></tr>
+<tr><td><strong>@fchollet</strong></td><td>François Chollet</td><td>Keras创始人，AGI思考、ARC挑战</td></tr>
+<tr><td><strong>@delaboratory</strong></td><td>Jim Fan</td><td>NVIDIA研究，具身智能、Foundation Agent</td></tr>
+<tr><td><strong>@ilonakar</strong></td><td>Ilya Sutskever</td><td>OpenAI联合创始人，Scaling思想</td></tr>
+<tr><td><strong>@emollick</strong></td><td>Ethan Mollick</td><td>沃顿教授，AI对工作影响研究</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">AI实践者/Builder</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>账号</th><th>身份</th><th>关注价值</th></tr>
+<tr><td><strong>@swyx</strong></td><td>Swyx</td><td>Latent Space主理人，AI工程前沿</td></tr>
+<tr><td><strong>@simonw</strong></td><td>Simon Willison</td><td>AI工具评测，LLM实践</td></tr>
+<tr><td><strong>@mattshumer_</strong></td><td>Matt Shumer</td><td>HyperWrite CEO，AI实践分享</td></tr>
+<tr><td><strong>@aabordes</strong></td><td>Antoine Bordes</td><td>AI创业者，产品视角</td></tr>
+<tr><td><strong>@dotey</strong></td><td>宝玉</td><td>海外AI信息翻译，中文圈必关注</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">政策/安全研究者</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>账号</th><th>身份</th><th>关注价值</th></tr>
+<tr><td><strong>@Miles_Brundage</strong></td><td>Miles Brundage</td><td>AI政策研究，安全治理</td></tr>
+<tr><td><strong>@jackclarkSF</strong></td><td>Jack Clark</td><td>Anthropic联合创始人，Import AI作者</td></tr>
+<tr><td><strong>@GaryMarcus</strong></td><td>Gary Marcus</td><td>AI批评家，AGI怀疑论</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">AI安全/对齐研究机构 (NEW)</h3>
+<p><strong>说明</strong>: AI安全是长期重要议题，以下机构是该领域最权威的研究来源</p>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>机构</th><th>网站</th><th>定位</th><th>检查频率</th></tr>
+<tr><td><strong>MIRI</strong></td><td>intelligence.org</td><td>AI对齐先驱，长期安全研究</td><td>每月1次</td></tr>
+<tr><td><strong>ARC (Alignment Research Center)</strong></td><td>alignment.org</td><td>对齐评估，模型安全评测</td><td>每月1次</td></tr>
+<tr><td><strong>Center for AI Safety (CAIS)</strong></td><td>safe.ai</td><td>AI安全倡导，风险研究</td><td>每月1次</td></tr>
+<tr><td><strong>Redwood Research</strong></td><td>redwoodresearch.org</td><td>技术对齐研究</td><td>每月1次</td></tr>
+<tr><td><strong>MATS Program</strong></td><td>matsprogram.org</td><td>对齐人才培养，顶级导师</td><td>每季度</td></tr>
+<tr><td><strong>Anthropic Alignment</strong></td><td>anthropic.com/research</td><td>Constitutional AI等</td><td>每周1次</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">安全相关论坛/社区</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>平台</th><th>URL</th><th>定位</th></tr>
+<tr><td><strong>LessWrong</strong></td><td>lesswrong.com</td><td>AI安全讨论核心社区</td></tr>
+<tr><td><strong>Alignment Forum</strong></td><td>alignmentforum.org</td><td>对齐研究专业论坛</td></tr>
+<tr><td><strong>EA Forum (AI tag)</strong></td><td>forum.effectivealtruism.org</td><td>有效利他主义视角的AI安全</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">媒体/投融资</h3>
+<h4 data-ai-component="heading-text">海外科技媒体</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>媒体</th><th>URL</th><th>检查频率</th><th>搜索关键词</th><th>内容类型</th></tr>
+<tr><td><strong>TechCrunch</strong></td><td>techcrunch.com</td><td>每日</td><td><code>site:techcrunch.com AI</code></td><td>融资新闻, 产品发布</td></tr>
+<tr><td><strong>The Verge</strong></td><td>theverge.com</td><td>每日</td><td><code>site:theverge.com AI</code></td><td>科技新闻, 产品评测</td></tr>
+<tr><td><strong>Ars Technica</strong></td><td>arstechnica.com</td><td>每周2次</td><td><code>site:arstechnica.com AI</code></td><td>技术深度分析</td></tr>
+<tr><td><strong>MIT Technology Review</strong></td><td>technologyreview.com</td><td>每周2次</td><td><code>site:technologyreview.com AI</code></td><td>最权威科技杂志之一</td></tr>
+<tr><td><strong>Wired</strong></td><td>wired.com</td><td>每周2次</td><td><code>site:wired.com artificial intelligence</code></td><td>科技文化深度</td></tr>
+<tr><td><strong>IEEE Spectrum</strong></td><td>spectrum.ieee.org</td><td>每周1次</td><td><code>IEEE Spectrum AI machine learning</code></td><td>工程视角</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">学术期刊/杂志 (NEW)</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>期刊</th><th>URL</th><th>检查频率</th><th>定位</th></tr>
+<tr><td><strong>Nature Machine Intelligence</strong></td><td>nature.com/natmachintell</td><td>每月1次</td><td>顶级AI学术期刊</td></tr>
+<tr><td><strong>Communications of ACM</strong></td><td>cacm.acm.org</td><td>每月1次</td><td>ACM官方杂志</td></tr>
+<tr><td><strong>AI Magazine (AAAI)</strong></td><td>aaai.org/ai-magazine</td><td>每季度</td><td>AAAI官方杂志</td></tr>
+<tr><td><strong>Journal of AI Research</strong></td><td>jair.org</td><td>每月1次</td><td>开放获取AI期刊</td></tr>
+<tr><td><strong>Distill.pub</strong></td><td>distill.pub</td><td>按更新</td><td>可视化ML研究解释</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">投融资数据</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>媒体</th><th>URL</th><th>检查频率</th><th>搜索关键词</th><th>内容类型</th></tr>
+<tr><td><strong>CB Insights</strong></td><td>cbinsights.com</td><td>每周1次</td><td><code>CB Insights AI funding</code></td><td>全球 AI 投融资数据</td></tr>
+<tr><td><strong>PitchBook</strong></td><td>pitchbook.com</td><td>每周1次</td><td><code>AI startup funding latest</code></td><td>融资轮次, 估值</td></tr>
+<tr><td><strong>IT桔子</strong></td><td>itjuzi.com</td><td>每周1次</td><td><code>AI 融资 IT桔子</code></td><td>国内 AI 投融资</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">中文科技媒体</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>媒体</th><th>URL</th><th>检查频率</th><th>搜索关键词</th><th>内容类型</th></tr>
+<tr><td><strong>机器之心</strong></td><td>jiqizhixin.com</td><td>每日</td><td><code>site:jiqizhixin.com</code></td><td>最全面的AI技术媒体</td></tr>
+<tr><td><strong>量子位</strong></td><td>qbitai.com</td><td>每日</td><td><code>site:qbitai.com</code></td><td>国内AI新闻, 产品评测</td></tr>
+<tr><td><strong>36氪</strong></td><td>36kr.com</td><td>每日</td><td><code>36氪 AI 融资</code></td><td>AI 投融资, 商业分析</td></tr>
+<tr><td><strong>虎嗅</strong></td><td>huxiu.com</td><td>每日</td><td><code>虎嗅 AI 大模型</code></td><td>深度商业评论</td></tr>
+<tr><td><strong>AI新智元</strong></td><td>—</td><td>每日</td><td><code>AI新智元 最新</code></td><td>国内AI综合资讯</td></tr>
+</table></div>
+<h4 data-ai-component="heading-text">企业 AI 转型研究</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>机构</th><th>URL</th><th>检查频率</th><th>搜索关键词</th><th>内容类型</th></tr>
+<tr><td><strong>Deloitte</strong></td><td>deloitte.com</td><td>每季度</td><td><code>Deloitte &quot;state of AI&quot; enterprise</code></td><td>企业 AI 采纳权威调研</td></tr>
+<tr><td><strong>McKinsey</strong></td><td>mckinsey.com</td><td>每季度</td><td><code>McKinsey AI enterprise productivity</code></td><td>AI 生产力影响分析</td></tr>
+<tr><td><strong>IDC</strong></td><td>idc.com</td><td>每季度</td><td><code>IDC AI enterprise adoption</code></td><td>企业 AI 采纳数据</td></tr>
+<tr><td><strong>Faros AI</strong></td><td>faros.ai/blog</td><td>每月</td><td><code>Faros AI coding ROI developer</code></td><td>AI 编程 ROI 度量</td></tr>
+<tr><td><strong>Accenture</strong></td><td>accenture.com</td><td>每季度</td><td><code>Accenture AI enterprise transformation</code></td><td>AI转型咨询</td></tr>
+<tr><td><strong>BCG</strong></td><td>bcg.com</td><td>每季度</td><td><code>BCG AI enterprise strategy</code></td><td>AI战略咨询</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">搜索执行策略</h3>
+<p>⚠️ <strong>国内覆盖强制规则 (v3.0)</strong></p>
+<p>- 国内搜索与海外搜索<strong>分开执行</strong>，各自独立完成，不允许&quot;海外搜完就跳过国内&quot;</p>
+<p>- 每日国内搜索必须覆盖<strong>三个维度</strong>：① 公司动态 ② 媒体报道 ③ 开发者社区</p>
+<p>- 每期日报国内新闻 ≥ 3条，分布在不同板块</p>
+<h4 data-ai-component="heading-text">每日必做 — 海外部分</h4>
+<p># L1 定向人物搜索 (轮换, 每天覆盖至少4组)</p>
+<p></p>
+<p># OpenAI 团队 (每日至少查1项)</p>
+<p>site:openai.com/blog</p>
+<p>&quot;Jason Wei&quot; Mercor research</p>
+<p>&quot;Mark Chen&quot; OpenAI latest</p>
+<p></p>
+<p># Anthropic 团队 (每日至少查1项)</p>
+<p>&quot;Barry Zhang&quot; anthropic 2026</p>
+<p>site:anthropic.com/research</p>
+<p></p>
+<p># Cursor 团队 (每日必查)</p>
+<p>site:cursor.com/blog</p>
+<p>site:cursor.com/changelog</p>
+<p></p>
+<p># AI Coding 实践者 (每日轮换2个)</p>
+<p>&quot;Addy Osmani&quot; AI coding latest</p>
+<p>&quot;Andrej Karpathy&quot; latest 2026</p>
+<p></p>
+<p># L2 源直查 (每日必做)</p>
+<p>直查: simonwillison.net (最近文章)</p>
+<p>site:simonwillison.net (最近7天)</p>
+<h4 data-ai-component="heading-text">每日必做 — 国内部分 (⭐ v3.0强化)</h4>
+<p><strong>执行顺序</strong>: 先完成海外搜索，再独立执行国内搜索。国内搜索不因海外内容已足够而跳过。</p>
+<p># ━━━━ 维度1: 国内AI公司动态 (每日至少查4组) ━━━━</p>
+<p></p>
+<p># 大模型公司 (每日至少查2家)</p>
+<p>DeepSeek 最新 发布 2026</p>
+<p>site:github.com/deepseek-ai</p>
+<p>Moonshot kimi 最新动态</p>
+<p>智谱 GLM ChatGLM 最新</p>
+<p>百度 文心一言 ERNIE 最新</p>
+<p>阿里 通义 千问 Qwen 最新</p>
+<p>字节 豆包 最新 发布</p>
+<p></p>
+<p># AI Coding产品 (每日至少查2家) ← v1.8刷新</p>
+<p>Trae 字节 AI编程 最新</p>
+<p>通义灵码 更新 发布</p>
+<p>CodeBuddy 腾讯 AI编程</p>
+<p>Comate 百度 编程助手</p>
+<p>CodeGeeX 智谱 更新</p>
+<p></p>
+<p># AI应用/创业公司 (轮换查2家)</p>
+<p>月之暗面 Kimi 产品更新</p>
+<p>MiniMax 海螺 最新</p>
+<p>百川智能 最新</p>
+<p>零一万物 Yi 最新</p>
+<p>阶跃星辰 最新</p>
+<p></p>
+<p># ━━━━ 维度2: 国内AI媒体报道 (每日必查) ━━━━</p>
+<p></p>
+<p># 网页直查 (每日必做)</p>
+<p>site:jiqizhixin.com (今日)        # 机器之心</p>
+<p>site:qbitai.com (今日)            # 量子位</p>
+<p>site:36kr.com AI (今日)           # 36氪AI频道</p>
+<p>site:ithome.com AI (今日)         # IT之家AI频道</p>
+<p></p>
+<p># 微信公众号 (每日必查 - 通过搜狗微信搜索 weixin.sogou.com)</p>
+<p>机器之心 (今日推送)</p>
+<p>量子位 (今日推送)</p>
+<p>新智元 (今日推送)</p>
+<p>宝玉 AI (最新翻译)</p>
+<p>AI科技评论 (今日推送)</p>
+<p></p>
+<p># ━━━━ v3.1新增: 微信话题热词搜索 ━━━━</p>
+<p># 原理: 账号搜索只覆盖已知公众号，话题搜索能发现圈外好文</p>
+<p># 执行: 从当天海外搜索中提取2-3个热门关键词，翻译后在微信中搜索</p>
+<p># 工具: 优先使用 weixin_search MCP，其次搜狗微信搜索</p>
+<p>#</p>
+<p># 热词映射示例:</p>
+<p>#   海外热词 &quot;GTC 2026 Feynman&quot;    → 搜: &quot;英伟达 GTC 费曼 深度&quot;</p>
+<p>#   海外热词 &quot;Claude Marketplace&quot;   → 搜: &quot;Claude 工具市场 解读&quot;  </p>
+<p>#   海外热词 &quot;AI Agent sandbox&quot;     → 搜: &quot;AI智能体 沙箱 安全&quot;</p>
+<p>#   海外热词 &quot;Vibe Coding&quot;          → 搜: &quot;Vibe Coding 编程 方法论&quot;</p>
+<p>#   海外热词 &quot;GPT-5 self-learning&quot;  → 搜: &quot;GPT-5 自我学习 突破&quot;</p>
+<p>#</p>
+<p># 搜索格式: &quot;{中文热词} 深度 OR 解读 OR 分析&quot;</p>
+<p># 筛选标准: 有独到视角(非简单翻译)，与已有条目形成互补</p>
+<p># 目标: 每日至少从微信话题搜索中采纳 1 篇优质文章</p>
+<p></p>
+<p># ━━━━ 维度3: 国内开发者社区 (每日轮换) ━━━━</p>
+<p># ⚠️ 以下为UGC平台，SEO排名高但日期/质量不可靠</p>
+<p># 禁用: CSDN、知乎回答（答案按投票排序非时间，旧答案排名极高）</p>
+<p># 高危可用: 掘金、开源中国（必须逐条验证发布日期）</p>
+<p></p>
+<p># 中文技术社区 (轮换查2个)</p>
+<p>site:juejin.cn AI 人工智能 (今日)     # 稀土掘金 ⚠️ 需验证日期</p>
+<p>site:sspai.com AI (最新)              # 少数派AI频道 ✅ 安全</p>
+<p>site:ithome.com AI (今日)             # IT之家 ✅ 安全（可从维度2移入）</p>
+<p></p>
+<p># B站/视频 (每周至少查2次)</p>
+<p>跟李沐学AI B站 最新</p>
+<p>AI技术 B站 热门视频</p>
+<h4 data-ai-component="heading-text">每周深度 — 海外部分</h4>
+<p># L3 官方博客检查</p>
+<p>直查: anthropic.com/research (新文章)</p>
+<p>直查: openai.com/blog (新文章)</p>
+<p>直查: deepmind.google/research (新文章)</p>
+<p></p>
+<p># 长文/播客</p>
+<p>&quot;Dario Amodei&quot; essay interview 2026</p>
+<p>&quot;Sam Altman&quot; blog interview 2026</p>
+<p>&quot;Lex Fridman&quot; AI podcast latest</p>
+<p></p>
+<p># 投融资专项</p>
+<p>AI startup funding round 2026</p>
+<h4 data-ai-component="heading-text">每周深度 — 国内部分 (⭐ v3.0强化)</h4>
+<p># 微信公众号深度 (每周至少2次)</p>
+<p># 通过搜狗微信搜索: weixin.sogou.com</p>
+<p>甲子光年 深度 (本周深度调研)</p>
+<p>晚点 AI (本周报道)</p>
+<p>潘乱 OR 卫夕指北 (本周分析)</p>
+<p>PaperWeekly 论文 (本周论文解读)</p>
+<p>符尧 OR 苏剑林 (本周技术文章)</p>
+<p>红杉汇 AI (本月观点)</p>
+<p>高瓴 AI (本月投资动态)</p>
+<p></p>
+<p># 国内投融资专项 (每周1次)</p>
+<p>AI 融资 投资 2026 中国</p>
+<p>中国 AI创业 融资 最新</p>
+<p>国内 大模型 融资 估值</p>
+<p></p>
+<p># 国内政策/产业 (每周1次)</p>
+<p>中国 AI政策 监管 最新</p>
+<p>工信部 人工智能 政策</p>
+<p>中国 AI产业 报告 2026</p>
+<h3 data-ai-component="heading-text">微信公众号使用指南</h3>
+<h4 data-ai-component="heading-text">搜索执行策略（双轨制 v3.1）</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>轨道</th><th>方式</th><th>目的</th><th>频率</th></tr>
+<tr><td><strong>轨道A: 账号搜索</strong></td><td>按公众号名称搜索</td><td>覆盖已知优质账号的日常产出</td><td>每日</td></tr>
+<tr><td><strong>轨道B: 话题搜索</strong></td><td>按热词关键词搜索</td><td>发现账号列表之外的优质好文</td><td>每日</td></tr>
+</table></div>
+<p><strong>轨道B的执行步骤：</strong></p>
+<p>1. 完成海外搜索后，提取当天 Top 2-3 热门话题</p>
+<p>2. 将英文热词翻译/适配为中文搜索词</p>
+<p>3. 在 weixin_search 中搜索，重点关注<strong>深度解读类</strong>文章</p>
+<p>4. 筛选标准：有独到视角、非简单翻译/转载、与现有条目形成互补</p>
+<h4 data-ai-component="heading-text">纳入标准（v3.1 强化）</h4>
+<p>- 每期日报 <strong>&gt;= 2条</strong> 新闻的 URL 直接指向微信文章</p>
+<p>- 仅在 source 字段标注&quot;(微信)&quot;但 URL 指向其他来源的<strong>不计入</strong>此数</p>
+<p>- 质量门控脚本 <code>daily_quality_gate.py</code> 会自动检查此项</p>
+<p>- 如某天确实无高质量微信文章可用，需在 JSON meta 中标注原因</p>
+<h4 data-ai-component="heading-text">如何高效追踪微信公众号</h4>
+<p>1. <strong>搜狗微信搜索</strong>: weixin.sogou.com - 最佳公众号内容搜索引擎</p>
+<p>2. <strong>微信读书</strong>: 部分公众号文章同步到微信读书</p>
+<p>3. <strong>RSS订阅</strong>: 使用 WeRSS / RSSHub 等工具将公众号转为RSS</p>
+<p>4. <strong>知识星球</strong>: 部分作者在知识星球有深度内容</p>
+<h4 data-ai-component="heading-text">公众号分层策略</h4>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>层级</th><th>检查频率</th><th>代表公众号</th><th>价值定位</th></tr>
+<tr><td><strong>L1 每日必读</strong></td><td>每日</td><td>机器之心、量子位、宝玉</td><td>新闻速递、信息翻译</td></tr>
+<tr><td><strong>L2 每周精读</strong></td><td>每周2-3次</td><td>甲子光年、晚点、潘乱</td><td>深度分析、行业洞察</td></tr>
+<tr><td><strong>L3 按需阅读</strong></td><td>每周1次</td><td>PaperWeekly、符尧、苏剑林</td><td>技术深度、学术前沿</td></tr>
+</table></div>
+<h3 data-ai-component="heading-text">覆盖均衡性原则</h3>
+<p>⚠️ <strong>v3.0 强制规则</strong>: 每期日报国内新闻 ≥ 3条，海外:国内比例不超过 4:1</p>
+<p><strong>每日 L1 轮换搜索必须覆盖以下至少 8 组</strong>（防止信息窄化）：</p>
+<h4 data-ai-component="heading-text">海外必覆盖 (≥5组)</h4>
+<p>1. 海外头部实验室（OpenAI / Anthropic / Google / Meta）至少 2 组</p>
+<p>2. AI Coding 产品方（Cursor / Replit / Cognition 等）至少 1 家</p>
+<p>3. 独立研究者 / AI Coding 实践者 至少 1 人</p>
+<p>4. 企业AI/Agent创业公司（Glean / Sierra / Harvey 等）至少 1 家</p>
+<p>5. 互联网头部公司AI动态（Google / Microsoft / Meta）至少 1 家</p>
+<p>6. <strong>X/Twitter关键账号</strong>（@karpathy / @sama / @ylecun 等）至少 2 个</p>
+<p>7. <strong>Discord社区</strong>（OpenAI / Anthropic / Hugging Face 等）每周至少浏览 1 个</p>
+<h4 data-ai-component="heading-text">国内必覆盖 (≥4组) ← v3.0强化</h4>
+<p>8. <strong>国内大模型公司</strong>（DeepSeek / 智谱 / Moonshot / 百度 / 阿里 / 字节）至少 <strong>2</strong> 家</p>
+<p>9. <strong>国内AI Coding产品</strong>（Trae / 通义灵码 / CodeBuddy / Comate）至少 <strong>1</strong> 家 ← v1.8刷新</p>
+<p>10. <strong>微信公众号</strong>（机器之心 / 量子位 / 宝玉 等）至少 <strong>3</strong> 个 ← 从2→3</p>
+<p>11. <strong>国内科技媒体网站</strong>（36氪 / IT之家 / 机器之心官网）至少 <strong>1</strong> 个 ← <strong>新增</strong></p>
+<h4 data-ai-component="heading-text">均衡性自检</h4>
+<p>- 每期日报完成后，统计海外:国内新闻条数</p>
+<p>- 如比例超过 4:1（如16:3），需要补充国内内容</p>
+<p>- 如连续2天某板块无国内内容，下一天该板块必须优先搜索国内</p>
+<h3 data-ai-component="heading-text">信息源统计</h3>
+<div style="overflow-x:auto"><table class="tracking-table">
+<tr><th>信息源类型</th><th>数量</th><th>覆盖领域</th></tr>
+<tr><td>官方博客</td><td>20+</td><td>实验室、AI Coding、企业AI、视频生成、机器人</td></tr>
+<tr><td>Newsletter</td><td><strong>20+</strong></td><td>海外顶级、AI工程实践、高订阅量必读、中文圈</td></tr>
+<tr><td><strong>微信公众号</strong></td><td><strong>50+</strong></td><td>综合媒体、深度洞察、学术解读、大模型专项、创投视角、公司官方号</td></tr>
+<tr><td><strong>Discord社区</strong></td><td><strong>10+</strong></td><td>公司官方Discord、研究/学习型社区</td></tr>
+<tr><td><strong>X/Twitter账号</strong></td><td><strong>20+</strong></td><td>实验室领袖、研究者、实践者、政策研究者</td></tr>
+<tr><td>播客</td><td>15+</td><td>海外必听、中文播客、VC视角</td></tr>
+<tr><td>YouTube/B站</td><td><strong>13+</strong></td><td>论文解读、AI新闻、教程、中文技术教程</td></tr>
+<tr><td>学术/研究源</td><td><strong>15+</strong></td><td>预印本、排行榜、年度报告、学术期刊</td></tr>
+<tr><td><strong>AI安全机构</strong></td><td><strong>6+</strong></td><td>MIRI、ARC、CAIS、对齐论坛</td></tr>
+<tr><td>媒体/投融资</td><td><strong>20+</strong></td><td>海外科技媒体、权威期刊、投融资数据、中文媒体</td></tr>
+<tr><td>社区/开源</td><td><strong>10+</strong></td><td>GitHub、HN、Reddit、Product Hunt、小宇宙</td></tr>
+</table></div>
+<p><strong>总计: 200+ 个高质量AI信息源</strong></p>
+<p>*清单由AI洞察维护，每月 Review 一次*</p>
+<p>*最近更新: 2026-03-09 - 信源风险分级+AI Coding产品刷新（v1.8.0）*</p>
+<p>*- 新增信源风险分级：禁用CSDN/知乎，高危掘金/开源中国/博客园*</p>
+<p>*- MarsCode已合并到Trae条目，新增CodeBuddy(腾讯)*</p>
+<p>*- 开发者社区搜索策略移除知乎/开源中国，保留掘金(需验日期)*</p>
+<h3 data-ai-component="heading-text">2026-12-13 核验与执行边界</h3>
+<p>本轮为有界更新，未逐项核验全部公司、产品和信源；旧表条目只作研究线索。</p>
+<p>新闻必须逐条核对原文发布日期与事实，任何信源等级均不免除验证。日报窗口为上海前一日08:00（含）至当日08:00（不含）；历史研究、播客和常青内容只能用于深度分析，不能混入 news。</p>
+<p>可访问性、最近原创内容、相关性、引用表现分别核验；网页读取失败不等于网站关停。企业转型须核产品状态、客户采用、财报、组织流程和ROI；营销公告不等于效果证据。CSDN／知乎禁用及既有独立性、地域、真实性和发布质量门不变。</p>
+</details>
+<p>快照指纹：<code style="overflow-wrap:anywhere">9624087d1ba2ebc4294f7a2559997c969ad3fd22515f12463caae80923e58182</code></p></article>
 
         
         <article id="knowledge" class="tab-panel">
