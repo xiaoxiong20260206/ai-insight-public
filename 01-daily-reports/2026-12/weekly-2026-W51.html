@@ -2007,6 +2007,49 @@ html[data-ai-theme="editorial"] :is(th, td) {
     overflow-wrap: anywhere;
 }
 html[data-ai-theme="editorial"] th { font-weight: 600; color: var(--ai-ink); background: var(--ai-soft); }
+html[data-ai-page="weekly"] .board-table {
+    table-layout: fixed;
+    width: 100%;
+    min-width: 0;
+}
+html[data-ai-page="weekly"] .board-table :is(th, td) {
+    min-width: 0;
+    padding-inline: clamp(6px, 2vw, 16px);
+    text-align: left;
+    vertical-align: top;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+html[data-ai-page="weekly"] .weekly-hotspots th:first-child { width: 24%; }
+html[data-ai-page="weekly"] .news-card-meta { flex-wrap: wrap; }
+html[data-ai-page="weekly"] .weekly-hotspot-details { margin-top: 8px; }
+html[data-ai-page="weekly"] .weekly-hotspot-details summary { cursor: pointer; color: var(--color-primary); }
+html[data-ai-page="weekly"] .weekly-hotspot-event,
+html[data-ai-page="weekly"] .weekly-judgment {
+    margin-block: 14px;
+    padding-block: 12px;
+    border-top: 1px solid var(--ai-line);
+}
+html[data-ai-page="weekly"] .weekly-judgment h3 { margin-top: 0; }
+html[data-ai-page="weekly"] .weekly-judgment-text { margin: 0; }
+html[data-ai-page="weekly"] .weekly-term {
+    cursor: help;
+    text-decoration: underline dotted;
+    text-underline-offset: .2em;
+}
+html[data-ai-page="weekly"] #weekly-term-tooltip {
+    position: fixed;
+    z-index: 1500;
+    inset: auto 16px 20px;
+    margin-inline: auto;
+    max-width: 32rem;
+    padding: 12px 16px;
+    color: var(--ai-surface);
+    background: var(--ai-ink);
+    font-size: var(--ai-small);
+    overflow-wrap: anywhere;
+    pointer-events: none;
+}
 html[data-ai-theme="editorial"] :is(.heat-table th, .heat-table td) { white-space: normal; min-width: 88px; }
 html[data-ai-theme="editorial"] .heat-table {
     table-layout: fixed;
@@ -2416,17 +2459,11 @@ html[data-ai-theme="editorial"] [data-ai-component="heading"] .version-badge {
 <nav class="sidebar-nav" id="sidebar" aria-label="目录导航" data-ai-component="navigation">
 <div class="sidebar-doc-title">AI 周报 2026-W51</div>
 <div class="toc-section"><div class="toc-group-label">目录</div>
-<a href="#overview" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> 本周概览</a>
-<a href="#top5" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.83-1 .83s-1-.28-1-.83v-2.34"/><path d="M14 14.66V17c0 .55.47.83 1 .83s1-.28 1-.83v-2.34"/><line x1="12" y1="3" x2="12" y2="14"/><path d="M6 4v5a6 6 0 0 0 12 0V4"/></svg> Top 5 事件</a>
-<a href="#insight" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> 周度洞察</a>
-<a href="#linkinsight" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 3.4 2.1 6.3 5 7.5V22h6v-4.5c2.9-1.2 5-4.1 5-7.5a8 8 0 0 0-8-8z"/><line x1="12" y2="12" x2="12" y2="18"/></svg> 深度洞察</a>
-<a href="#llm" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 3.4 2.1 6.3 5 7.5V22h6v-4.5c2.9-1.2 5-4.1 5-7.5a8 8 0 0 0-8-8z"/><line x1="12" y2="12" x2="12" y2="18"/></svg> 大模型</a>
-<a href="#app" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> AI 产品</a>
-<a href="#industry" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20V8l-6 4V4l-6 4V2L2 10v10z"/></svg> AI 头部公司</a>
-<a href="#enterprise" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></svg> 企业转型</a>
-<a href="#dailyindex" class="toc-link"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y2="4" x2="16" y2="1"/><line x1="8" y2="4" x2="8" y2="1"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 日报索引</a>
-<a href="#vocab" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> 技术词汇</a>
-<a href="#narrative" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.6 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.6 2 5 2c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.6 2 5 2c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg> 宏观叙事</a>
+<a href="#overview" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> 本周热点</a>
+<a href="#insight" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> 本周洞察</a>
+<a href="#dynamics" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/></svg> 本周动态</a>
+<a href="#narrative" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.6 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.6 2 5 2c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.6 2 5 2c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg> 宏观趋势</a>
+<a href="#more" class="toc-link"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y2="4" x2="16" y2="1"/><line x1="8" y2="4" x2="8" y2="1"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 了解更多</a>
 </div>
 <div class="reading-progress-wrap"><div class="reading-progress-label">阅读进度</div><div class="reading-progress-track"><div class="reading-progress-fill" id="readingProgress"></div></div></div>
 </nav>
@@ -2450,150 +2487,100 @@ html[data-ai-theme="editorial"] [data-ai-component="heading"] .version-badge {
   </div>
 </section>
 <section id="overview">
-<div class="doc-chapter-label animate-on-scroll">概览</div>
-<h2 class="animate-on-scroll" data-ai-component="heading-text"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> 本周概览</h2>
-<div class="table-wrap animate-on-scroll">
-<table class="board-table" style="--board-color:var(--color-success);">
-<thead><tr><th>维度</th><th>周度信号</th></tr></thead>
-<tbody><tr><td style="font-weight:600;white-space:nowrap;">大模型</td><td>Seedance 2.6 发布，大会当时预告 API 近期上线；混元 Hy Image 3.5 支持多图参考与连续编辑；Gemini Helium 已据报道进入 API 与 AI Studio。</td></tr>
-<tr><td style="font-weight:600;white-space:nowrap;">AI 产品</td><td>Qwen Code 支持工作树隔离，WorkBuddy 为订阅用户优先接入 Qwen4-Max；Token Plan 的套餐额度与工具消耗需分开算。</td></tr>
-<tr><td style="font-weight:600;white-space:nowrap;">AI 头部公司</td><td>Google Cloud 和 AWS 分别推进客服智能体与核心银行合作；合作公告不等于部署或业务结果。</td></tr>
-<tr><td style="font-weight:600;white-space:nowrap;">企业转型</td><td>MVB 自报一项贷款运营流程由 6 小时降到 30 分钟；摩根大通推出财富顾问平台，尚无同口径成效可比较。</td></tr>
-</tbody>
-</table></div>
-</section>
-<section id="top5">
-<div class="doc-chapter-label animate-on-scroll">Top 5</div>
-<h2 class="animate-on-scroll" data-ai-component="heading-text"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.83-1 .83s-1-.28-1-.83v-2.34"/><path d="M14 14.66V17c0 .55.47.83 1 .83s1-.28 1-.83v-2.34"/><line x1="12" y1="3" x2="12" y2="14"/><path d="M6 4v5a6 6 0 0 0 12 0V4"/></svg> 本周 Top 5 事件</h2>
-<div class="weekly-news-card animate-on-scroll" style="transition:box-shadow .2s,transform .2s" data-ai-component="story">
+<h2 class="animate-on-scroll" data-ai-component="heading-text"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> 本周热点</h2>
+<div id="top5"><div class="table-wrap animate-on-scroll">
+<table class="board-table weekly-hotspots" style="--board-color:var(--color-success);">
+<thead><tr><th scope="col">方向</th><th scope="col">热点与痛点</th></tr></thead>
+<tbody><tr><th scope="row">大模型</th><td>Seedance 2.6 发布，大会当时预告 API 近期上线；混元 Hy Image 3.5 支持多图参考与连续编辑；Gemini Helium 已据报道进入 API 与 AI Studio。<details class="weekly-hotspot-details"><summary>展开相关事件与来源</summary><div class="weekly-hotspot-event">
   <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-    <span style="background:var(--color-purple);color:#fff;font-size:var(--text-xs,11px);font-weight:700;padding:2px 8px;border-radius:var(--radius-full);letter-spacing:.05em;">TOP 1</span>
-    <span style="font-size:var(--text-sm,12px);color:var(--color-text-muted);font-weight:500;">套餐与成本</span>
-  </div>
-  <div class="news-card-title" data-ai-component="title">百炼 Token Plan：前三档提额不降月费，Pro 降价并提额</div>
-  <div class="news-card-meta" data-ai-component="meta"><span class="meta-item"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y2="4" x2="16" y2="1"/><line x1="8" y2="4" x2="8" y2="1"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 12/14-12/20</span><span class="meta-divider">·</span><a href="https://developer.aliyun.com/article/1801974" target="_blank" class="meta-link"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> 阿里云开发者社区作者</a></div>
-  <div class="news-card-desc" style="font-size:var(--text-base,14px);color:var(--color-text-secondary);line-height:1.7;margin-bottom:12px;">据社区作者列出的价目，Lite、Essential、Standard 月费仍为 39、79、139 元，Pro 从 499 元降至 312 元，额度从 18 万增至 20 万 Credits。工具独立计量；该材料不是正式调价公告，历史价和生效条件未获官源复核。</div>
-  <div style="background:color-mix(in srgb,var(--color-purple) 6%,white);border-radius:var(--radius-sm);padding:10px 14px;border-left:3px solid var(--color-purple);">
-    <div style="font-size:var(--text-xs,11px);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--color-purple);margin-bottom:4px;">关键判断</div>
-    <div class="news-card-why" style="font-size:var(--text-sm-md,13px);line-height:1.7;color:var(--color-text-primary);">采购不能只比较月费或额度：用同一批任务验证工具费、失败重试、人工复核和实际可用额度，才能得出单位交付成本。</div>
-  </div>
-</div>
-<div class="weekly-news-card animate-on-scroll" style="transition:box-shadow .2s,transform .2s" data-ai-component="story">
-  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-    <span style="background:var(--color-info);color:#fff;font-size:var(--text-xs,11px);font-weight:700;padding:2px 8px;border-radius:var(--radius-full);letter-spacing:.05em;">TOP 2</span>
-    <span style="font-size:var(--text-sm,12px);color:var(--color-text-muted);font-weight:500;">发布与开放</span>
+    <span style="font-size:var(--text-sm,12px);color:var(--color-info);font-weight:600;">发布与开放</span>
   </div>
   <div class="news-card-title" data-ai-component="title">Seedance 2.6 发布，大会当时预告 API 近期上线</div>
   <div class="news-card-meta" data-ai-component="meta"><span class="meta-item"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y2="4" x2="16" y2="1"/><line x1="8" y2="4" x2="8" y2="1"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 12/14-12/20</span><span class="meta-divider">·</span><a href="https://www1.xinhuanet.com/tech/20261216/7e9247ce38114fc1bdc0d2569e20eefe/c.html" target="_blank" class="meta-link"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> 新华网</a></div>
   <div class="news-card-desc" style="font-size:var(--text-base,14px);color:var(--color-text-secondary);line-height:1.7;margin-bottom:12px;">火山引擎在 Force 大会上发布 Seedance 2.6，当时称 API 将于近期上线；截稿时的开放状态和会后产品文档须分开看。</div>
-  <div style="background:color-mix(in srgb,var(--color-info) 6%,white);border-radius:var(--radius-sm);padding:10px 14px;border-left:3px solid var(--color-info);">
-    <div style="font-size:var(--text-xs,11px);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--color-info);margin-bottom:4px;">关键判断</div>
-    <div class="news-card-why" style="font-size:var(--text-sm-md,13px);line-height:1.7;color:var(--color-text-primary);">手工试作与生产接入是两个里程碑；先核对账号权限、价格、配额与失败重试，再评估产线节省。</div>
-  </div>
+  <p class="weekly-judgment-text"><strong>关键判断：</strong>手工试作与生产接入是两个里程碑；先核对账号权限、价格、配额与失败重试，再评估产线节省。</p>
 </div>
-<div class="weekly-news-card animate-on-scroll" style="transition:box-shadow .2s,transform .2s" data-ai-component="story">
+</details></td></tr>
+<tr><th scope="row">AI 产品</th><td>Qwen Code 支持<span class="weekly-term" id="weekly-term-1" tabindex="0" aria-label="工作树隔离：在同一 Git 仓库为并行任务建立独立检出目录。它隔开文件改动，但合并时仍需处理冲突和质量验收。（出处：Qwen Code v0.30.0）" data-definition="在同一 Git 仓库为并行任务建立独立检出目录。它隔开文件改动，但合并时仍需处理冲突和质量验收。（出处：Qwen Code v0.30.0）">工作树隔离</span>，WorkBuddy 为订阅用户优先接入 Qwen4-Max；Token Plan 的套餐额度与工具消耗需分开算。<details class="weekly-hotspot-details"><summary>展开相关事件与来源</summary><div class="weekly-hotspot-event">
   <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-    <span style="background:var(--color-success);color:#fff;font-size:var(--text-xs,11px);font-weight:700;padding:2px 8px;border-radius:var(--radius-full);letter-spacing:.05em;">TOP 3</span>
-    <span style="font-size:var(--text-sm,12px);color:var(--color-text-muted);font-weight:500;">工程控制</span>
+    <span style="font-size:var(--text-sm,12px);color:var(--color-purple);font-weight:600;">套餐与成本</span>
+  </div>
+  <div class="news-card-title" data-ai-component="title">百炼 Token Plan：前三档提额不降月费，Pro 降价并提额</div>
+  <div class="news-card-meta" data-ai-component="meta"><span class="meta-item"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y2="4" x2="16" y2="1"/><line x1="8" y2="4" x2="8" y2="1"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 12/14-12/20</span><span class="meta-divider">·</span><a href="https://developer.aliyun.com/article/1801974" target="_blank" class="meta-link"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> 阿里云开发者社区作者</a></div>
+  <div class="news-card-desc" style="font-size:var(--text-base,14px);color:var(--color-text-secondary);line-height:1.7;margin-bottom:12px;">据社区作者列出的价目，Lite、Essential、Standard 月费仍为 39、79、139 元，Pro 从 499 元降至 312 元，额度从 18 万增至 20 万 Credits。工具独立计量；该材料不是正式调价公告，历史价和生效条件未获官源复核。</div>
+  <p class="weekly-judgment-text"><strong>关键判断：</strong>采购不能只比较月费或额度：用同一批任务验证工具费、失败重试、人工复核和实际可用额度，才能得出单位交付成本。</p>
+</div>
+<div class="weekly-hotspot-event">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+    <span style="font-size:var(--text-sm,12px);color:var(--color-success);font-weight:600;">工程控制</span>
   </div>
   <div class="news-card-title" data-ai-component="title">Qwen Code v0.30.0 提高会话上限并支持工作树隔离</div>
   <div class="news-card-meta" data-ai-component="meta"><span class="meta-item"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y2="4" x2="16" y2="1"/><line x1="8" y2="4" x2="8" y2="1"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 12/14-12/20</span><span class="meta-divider">·</span><a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0" target="_blank" class="meta-link"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> QwenLM GitHub Releases</a></div>
   <div class="news-card-desc" style="font-size:var(--text-base,14px);color:var(--color-text-secondary);line-height:1.7;margin-bottom:12px;">维护方发布说明列出会话上限与工作树隔离变化。并行工程任务可分别落在独立工作树，避免直接在同一工作区互相覆盖。</div>
-  <div style="background:color-mix(in srgb,var(--color-success) 6%,white);border-radius:var(--radius-sm);padding:10px 14px;border-left:3px solid var(--color-success);">
-    <div style="font-size:var(--text-xs,11px);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--color-success);margin-bottom:4px;">关键判断</div>
-    <div class="news-card-why" style="font-size:var(--text-sm-md,13px);line-height:1.7;color:var(--color-text-primary);">隔离是控制条件，不是质量保证；应用团队仍需比较合并冲突及验收返工。</div>
-  </div>
+  <p class="weekly-judgment-text"><strong>关键判断：</strong>隔离是控制条件，不是质量保证；应用团队仍需比较合并冲突及验收返工。</p>
 </div>
-<div class="weekly-news-card animate-on-scroll" style="transition:box-shadow .2s,transform .2s" data-ai-component="story">
+<div class="weekly-hotspot-event">
   <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-    <span style="background:var(--color-warning);color:#fff;font-size:var(--text-xs,11px);font-weight:700;padding:2px 8px;border-radius:var(--radius-full);letter-spacing:.05em;">TOP 4</span>
-    <span style="font-size:var(--text-sm,12px);color:var(--color-text-muted);font-weight:500;">产品入口</span>
+    <span style="font-size:var(--text-sm,12px);color:var(--color-warning);font-weight:600;">产品入口</span>
   </div>
   <div class="news-card-title" data-ai-component="title">WorkBuddy 为订阅用户优先接入 Qwen4-Max</div>
   <div class="news-card-meta" data-ai-component="meta"><span class="meta-item"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y2="4" x2="16" y2="1"/><line x1="8" y2="4" x2="8" y2="1"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 12/14-12/20</span><span class="meta-divider">·</span><a href="https://www.ithome.com/1/044/423.htm" target="_blank" class="meta-link"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> IT之家</a></div>
   <div class="news-card-desc" style="font-size:var(--text-base,14px);color:var(--color-text-secondary);line-height:1.7;margin-bottom:12px;">报道所述是已有模型进入 WorkBuddy 的产品入口，订阅用户优先调用，并非模型首发或全量开放。</div>
-  <div style="background:color-mix(in srgb,var(--color-warning) 6%,white);border-radius:var(--radius-sm);padding:10px 14px;border-left:3px solid var(--color-warning);">
-    <div style="font-size:var(--text-xs,11px);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--color-warning);margin-bottom:4px;">关键判断</div>
-    <div class="news-card-why" style="font-size:var(--text-sm-md,13px);line-height:1.7;color:var(--color-text-primary);">采购和试点需按账号验证权限与实际体验，不能用接入公告推定所有用户可用。</div>
-  </div>
+  <p class="weekly-judgment-text"><strong>关键判断：</strong>采购和试点需按账号验证权限与实际体验，不能用接入公告推定所有用户可用。</p>
 </div>
-<div class="weekly-news-card animate-on-scroll" style="transition:box-shadow .2s,transform .2s" data-ai-component="story">
+</details></td></tr>
+<tr><th scope="row">AI 头部公司</th><td>Google Cloud 和 AWS 分别推进客服智能体与核心银行合作；合作公告不等于部署或业务结果。</td></tr>
+<tr><th scope="row">企业转型</th><td>MVB 自报一项贷款运营流程由 6 小时降到 30 分钟；摩根大通推出财富顾问平台，尚无同口径成效可比较。<details class="weekly-hotspot-details"><summary>展开相关事件与来源</summary><div class="weekly-hotspot-event">
   <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-    <span style="background:var(--color-danger);color:#fff;font-size:var(--text-xs,11px);font-weight:700;padding:2px 8px;border-radius:var(--radius-full);letter-spacing:.05em;">TOP 5</span>
-    <span style="font-size:var(--text-sm,12px);color:var(--color-text-muted);font-weight:500;">业务验证</span>
+    <span style="font-size:var(--text-sm,12px);color:var(--color-danger);font-weight:600;">业务验证</span>
   </div>
   <div class="news-card-title" data-ai-component="title">MVB 自报一项贷款运营流程由 6 小时缩至 30 分钟</div>
   <div class="news-card-meta" data-ai-component="meta"><span class="meta-item"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y2="4" x2="16" y2="1"/><line x1="8" y2="4" x2="8" y2="1"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 12/14-12/20</span><span class="meta-divider">·</span><a href="https://www.tradeshownews.com/news/home/20261215844133/en/MVB-Puts-37-Digital-Workers-into-Production-Saving-an-Annualized-87000-Hours" target="_blank" class="meta-link"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> MVB Financial / Business Wire</a></div>
   <div class="news-card-desc" style="font-size:var(--text-base,14px);color:var(--color-text-secondary);line-height:1.7;margin-bottom:12px;">MVB 在新闻稿中公布一项保留人工复核的贷款运营流程前后耗时。数字来自公司自报，不代表全行平均，也未经本周报独立验证。</div>
-  <div style="background:color-mix(in srgb,var(--color-danger) 6%,white);border-radius:var(--radius-sm);padding:10px 14px;border-left:3px solid var(--color-danger);">
-    <div style="font-size:var(--text-xs,11px);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--color-danger);margin-bottom:4px;">关键判断</div>
-    <div class="news-card-why" style="font-size:var(--text-sm-md,13px);line-height:1.7;color:var(--color-text-primary);">有工序基线的案例比泛化的效率宣传更可检验；外推前仍要核查样本量、异常率和人工复核成本。</div>
-  </div>
+  <p class="weekly-judgment-text"><strong>关键判断：</strong>有工序基线的案例比泛化的效率宣传更可检验；外推前仍要核查样本量、异常率和人工复核成本。</p>
 </div>
-
+</details></td></tr>
+</tbody>
+</table></div></div>
 </section>
 <section id="insight">
-<div class="doc-chapter-label animate-on-scroll">洞察</div>
-<h2 class="animate-on-scroll" data-ai-component="heading-text"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> 周度洞察</h2>
-<div class="animate-on-scroll" style="background:var(--color-bg-card);border-radius:var(--radius-md);padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow-card);border-left:4px solid #7C3AED;">
-  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-    <span style="background:#7C3AED;color:#fff;font-size:var(--text-xs,11px);font-weight:700;padding:2px 8px;border-radius:var(--radius-full);">洞察一</span>
-  </div>
-  <div style="font-size:var(--text-md,16px);font-weight:700;color:var(--color-purple);line-height:1.4;margin-bottom:10px;">模型发布和生产开放之间，差一组可验条件</div>
-  <p style="font-size:var(--text-base,14px);color:var(--color-text-secondary);line-height:1.8;margin:0;">Seedance 大会发布时预告接口近期上线，WorkBuddy 则由订阅用户优先使用。排期前应确认实际调用入口、可用账号、配额与失败恢复，不能用新闻标题推导生产可用性。</p>
+<h2 class="animate-on-scroll" data-ai-component="heading-text"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> 本周洞察</h2>
+<article class="weekly-judgment animate-on-scroll">
+  <h3 data-ai-component="heading-text">模型发布和生产开放之间，差一组可验条件</h3>
+  <p>Seedance 大会发布时预告接口近期上线，WorkBuddy 则由订阅用户优先使用。排期前应确认实际调用入口、可用账号、配额与失败恢复，不能用新闻标题推导生产可用性。</p>
   <div class="insight-trend" style="margin-top:10px;font-size:var(--text-sm,12px);color:var(--color-text-muted);"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> <a href="https://www1.xinhuanet.com/tech/20261216/7e9247ce38114fc1bdc0d2569e20eefe/c.html" target="_blank" style="color:var(--color-primary);">Seedance 发布报道</a> · <a href="https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6?lang=zh" target="_blank" style="color:var(--color-primary);">火山方舟系列教程（审阅时的开放说明）</a></div>
-</div>
-<div class="animate-on-scroll" style="background:var(--color-bg-card);border-radius:var(--radius-md);padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow-card);border-left:4px solid #2563EB;">
-  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-    <span style="background:#2563EB;color:#fff;font-size:var(--text-xs,11px);font-weight:700;padding:2px 8px;border-radius:var(--radius-full);">洞察二</span>
-  </div>
-  <div style="font-size:var(--text-md,16px);font-weight:700;color:var(--color-info);line-height:1.4;margin-bottom:10px;">比较套餐，分母要用通过验收的任务</div>
-  <p style="font-size:var(--text-base,14px);color:var(--color-text-secondary);line-height:1.8;margin:0;">套餐 Credits、工具调用与人工复核并非同一成本。建议用相同任务集记录成功数、重试数、总账及人工耗时；最后按验收通过数核算，避免额度变大但单位交付不降的错判。</p>
+</article>
+<article class="weekly-judgment animate-on-scroll">
+  <h3 data-ai-component="heading-text">比较套餐，分母要用通过验收的任务</h3>
+  <p>套餐 Credits、工具调用与人工复核并非同一成本。建议用相同任务集记录成功数、重试数、总账及人工耗时；最后按验收通过数核算<span class="weekly-term" id="weekly-term-2" tabindex="0" aria-label="单位合格任务成本：将可归因模型、工具、重试和人工成本除以通过验收的任务数；按同样任务和质量门槛比较。（出处：本报分析口径）" data-definition="将可归因模型、工具、重试和人工成本除以通过验收的任务数；按同样任务和质量门槛比较。（出处：本报分析口径）">单位合格任务成本</span>，避免额度变大但单位交付不降的错判。</p>
   <div class="insight-trend" style="margin-top:10px;font-size:var(--text-sm,12px);color:var(--color-text-muted);"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> <a href="https://developer.aliyun.com/article/1801974" target="_blank" style="color:var(--color-primary);">Token Plan 社区报道</a></div>
-</div>
-<div class="animate-on-scroll" style="background:var(--color-bg-card);border-radius:var(--radius-md);padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow-card);border-left:4px solid #059669;">
-  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-    <span style="background:#059669;color:#fff;font-size:var(--text-xs,11px);font-weight:700;padding:2px 8px;border-radius:var(--radius-full);">洞察三</span>
-  </div>
-  <div style="font-size:var(--text-md,16px);font-weight:700;color:var(--color-success);line-height:1.4;margin-bottom:10px;">谈采用看流程，谈价值看前后对照</div>
-  <p style="font-size:var(--text-base,14px);color:var(--color-text-secondary);line-height:1.8;margin:0;">合作公告只能证明合作；平台推出只证明有入口。MVB 自报了具体工序的前后时长，可作为试点测量参考，不能替代对内部样本、质量与风险的复验。</p>
+</article>
+<article class="weekly-judgment animate-on-scroll">
+  <h3 data-ai-component="heading-text">谈采用看流程，谈价值看前后对照</h3>
+  <p>合作公告只能证明合作；平台推出只证明有入口。MVB 自报了具体工序的前后时长，可作为试点测量参考，不能替代对内部样本、质量与风险的复验。</p>
   <div class="insight-trend" style="margin-top:10px;font-size:var(--text-sm,12px);color:var(--color-text-muted);"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> <a href="https://www.tradeshownews.com/news/home/20261215844133/en/MVB-Puts-37-Digital-Workers-into-Production-Saving-an-Annualized-87000-Hours" target="_blank" style="color:var(--color-primary);">MVB 原新闻稿</a></div>
-</div>
-<div class="animate-on-scroll" style="background:var(--color-bg-card);border-radius:var(--radius-md);padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow-card);border-left:4px solid #D97706;">
-  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-    <span style="background:#D97706;color:#fff;font-size:var(--text-xs,11px);font-weight:700;padding:2px 8px;border-radius:var(--radius-full);">洞察四</span>
-  </div>
-  <div style="font-size:var(--text-md,16px);font-weight:700;color:var(--color-warning);line-height:1.4;margin-bottom:10px;">并行编码要测返工，不能只测并发数</div>
-  <p style="font-size:var(--text-base,14px);color:var(--color-text-secondary);line-height:1.8;margin:0;">独立工作树减少同时改动同一文件的干扰，但不会解决需求冲突和最后的合并问题。评估时把冲突解决时间和合并后的回归结果一起记下来。</p>
+</article>
+<article class="weekly-judgment animate-on-scroll">
+  <h3 data-ai-component="heading-text">并行编码要测返工，不能只测并发数</h3>
+  <p>独立工作树减少同时改动同一文件的干扰，但不会解决需求冲突和最后的合并问题。评估时把冲突解决时间和合并后的回归结果一起记下来。</p>
   <div class="insight-trend" style="margin-top:10px;font-size:var(--text-sm,12px);color:var(--color-text-muted);"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> <a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0" target="_blank" style="color:var(--color-primary);">Qwen Code 版本说明</a></div>
-</div>
-<div class="animate-on-scroll" style="background:var(--color-bg-card);border-radius:var(--radius-md);padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow-card);border-left:4px solid #E11D48;">
-  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-    <span style="background:#E11D48;color:#fff;font-size:var(--text-xs,11px);font-weight:700;padding:2px 8px;border-radius:var(--radius-full);">洞察五</span>
-  </div>
-  <div style="font-size:var(--text-md,16px);font-weight:700;color:var(--color-danger);line-height:1.4;margin-bottom:10px;">多图参考的收益，应体现在角色连续性</div>
-  <p style="font-size:var(--text-base,14px);color:var(--color-text-secondary);line-height:1.8;margin:0;">用相同分镜和参考图对照，记录身份偏移与修图次数，不用输出分辨率替代人物连续性。</p>
+</article>
+<article class="weekly-judgment animate-on-scroll">
+  <h3 data-ai-component="heading-text">多图参考的收益，应体现在角色连续性</h3>
+  <p>用相同分镜和参考图对照，记录身份偏移与修图次数，不用输出分辨率替代人物连续性。</p>
   <div class="insight-trend" style="margin-top:10px;font-size:var(--text-sm,12px);color:var(--color-text-muted);"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> <a href="https://baijiahao.baidu.com/s?id=1884790387254762340" target="_blank" style="color:var(--color-primary);">混元发布报道</a></div>
-</div>
+</article>
 
-</section>
-<section id="linkinsight">
-<div class="doc-chapter-label animate-on-scroll">深度洞察</div>
-<h2 class="animate-on-scroll" data-ai-component="heading-text"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 3.4 2.1 6.3 5 7.5V22h6v-4.5c2.9-1.2 5-4.1 5-7.5a8 8 0 0 0-8-8z"/><line x1="12" y2="12" x2="12" y2="18"/></svg> 深度洞察</h2>
-<div class="callout callout-purple animate-on-scroll"><strong>本周最值得看的是模型、入口和流程之间的落差：只有成功完成并通过验收的任务，才算生产力。</strong></div>
-<div class="callout callout-info animate-on-scroll" style="margin-top:16px;"><strong>转折点</strong><br>工作树隔离、订阅入口和 API 开放分别解决互扰、准入与调用问题。把三者拆开验收，比按模型名字更新能力清单更可靠。</div>
-<div class="callout callout-info animate-on-scroll" style="margin-top:16px;"><strong>核心张力</strong><br>标价可以降低，交付却未必便宜。额度折算、失败重试和人工复核均可能吃掉表面节省，实际变化须用同任务集测量。</div>
-<div class="callout callout-info animate-on-scroll" style="margin-top:16px;"><strong>关键判断</strong><br>选择一条可回放任务链，在改动前锁定合格线；改动后同时看通过率、单个合格任务全成本和人工兜底次数。</div>
-</section>
-<section id="watchlist">
-<div class="doc-chapter-label animate-on-scroll">下周关注</div>
-<h2 class="animate-on-scroll" data-ai-component="heading-text"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> 下周关注</h2>
-<div class="callout callout-success animate-on-scroll"><ul style="margin:0;padding-left:20px;line-height:2;"><li>核对 Seedance 2.6 主版与 Flash 的开放范围和账号权限，用同一组分镜记录高清重做次数、合格成片耗时和费用。</li><li>回查 Token Plan 官方实时条款；以同一验收标准分别给低工具依赖和工具密集任务对账，记下额度、工具费和人工修复成本。</li><li>补齐国内芯片公司层、腾讯专项交叉源与末日窗后半段，再判断哪些事件应调整排名。</li><li>跟进企业流程的实际样本量、异常率和人工复核条件，核实自报成效能否迁移。</li></ul></div>
-</section>
-<section id="review"><h2 data-ai-component="heading-text">判断与追踪</h2><p><b>跨事件关系</b> · Token Plan 改变购买与计量，WorkBuddy 改变调用入口，Qwen Code 改变执行隔离。三者分别对应任务交付链的不同环节。</p><p><b>竞争格局</b> · 模型供给方争夺采购预算，工作台争夺默认入口，工程工具则通过隔离和可控性争夺长期使用。</p><p><b>判断变化</b> · 原先容易把更大额度或更强模型当成试点顺序；现在先验证账号可用和执行可控，再按任务对比总账。</p><p><b>反证条件</b> · 若同批任务质量不变、失败率和人工耗时不升，额度变化又能完整转化为账单节省，标价下降就可能直接降低单位成本。</p><p><b>下一步验证</b> · 选可复跑的真实编码任务，在相同合格线下记录账号权限、额度消耗、工具费、人工复核时间，以及开关工作树隔离前后的返工。</p><a href="https://developer.aliyun.com/article/1801974">事件 1 原文</a> <a href="https://www.ithome.com/1/044/423.htm">事件 2 原文</a> <a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0">事件 3 原文</a> <p>企业AI同事的权限审计、失败处理和人工复核负担 · 待验证 · 本期企业应用材料有局部工序基线，但未同时披露权限日志、异常回退和人工复核耗时，不能判断控制负担是否下降。 · 核对同一投产流程的授权及审计日志、失败或回退比例与每件人工复核耗时，并与未接入时的基线比较。</p></section>
-<section id="llm" style="--section-color:var(--color-success);margin-top:40px;padding-top:32px;border-top:2px solid color-mix(in srgb,#059669 15%,var(--color-border-light));">
+</section><section id="linkinsight" class="weekly-judgment animate-on-scroll">
+<h3 data-ai-component="heading-text">综合判断</h3>
+<p>本周最值得看的是模型、入口和流程之间的落差：只有成功完成并通过验收的任务，才算生产力。</p>
+<p><strong>转折点：</strong>本周这些变化作用在交付链的不同环节：入口决定谁能开始，隔离决定并行能否继续，复核决定结果能否交付。单环节变好，不能证明整条链已提效。</p>
+<p><strong>核心张力：</strong>最容易漏算的是成本转移：上游生成或执行更快，可能把工作推到选片、合并或异常复核。试点除了记总耗时，还要记录哪一步变成新瓶颈。</p>
+<p><strong>关键判断：</strong>选一条可回放的任务链做前后对照，先锁定验收线和异常接管人。只有瓶颈改善且下游质量不退，才考虑扩大试点。</p>
+</section><section id="review"><h3 data-ai-component="heading-text">判断与追踪</h3><p><b>跨事件关系</b> · Token Plan 改变购买与计量，WorkBuddy 改变调用入口，Qwen Code 改变执行隔离。三者分别对应任务交付链的不同环节。</p><p><b>竞争格局</b> · 模型供给方争夺采购预算，工作台争夺默认入口，工程工具则通过隔离和可控性争夺长期使用。</p><p><b>判断变化</b> · 原先容易把更大额度或更强模型当成试点顺序；现在先验证账号可用和执行可控，再按任务对比总账。</p><p><b>反证条件</b> · 若同批任务质量不变、失败率和人工耗时不升，额度变化又能完整转化为账单节省，标价下降就可能直接降低单位成本。</p><p><b>下一步验证</b> · 选可复跑的真实编码任务，在相同合格线下记录账号权限、额度消耗、工具费、人工复核时间，以及开关工作树隔离前后的返工。</p><a href="https://developer.aliyun.com/article/1801974">事件 1 原文</a> <a href="https://www.ithome.com/1/044/423.htm">事件 2 原文</a> <a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0">事件 3 原文</a> <p>企业AI同事的权限审计、失败处理和人工复核负担 · 待验证 · 本期企业应用材料有局部工序基线，但未同时披露权限日志、异常回退和人工复核耗时，不能判断控制负担是否下降。 · 核对同一投产流程的授权及审计日志、失败或回退比例与每件人工复核耗时，并与未接入时的基线比较。</p></section>
+<section id="dynamics"><h2 data-ai-component="heading-text">本周动态</h2><section id="llm" style="--section-color:var(--color-success);margin-top:40px;padding-top:32px;border-top:2px solid color-mix(in srgb,#059669 15%,var(--color-border-light));">
 <div class="doc-chapter-label animate-on-scroll" style="color:var(--color-success);background:color-mix(in srgb,#059669 8%,white);display:inline-block;padding:2px 10px;border-radius:var(--radius-full);font-size:var(--text-xs,11px);">大模型</div>
-<h2 class="animate-on-scroll" data-ai-component="heading-text"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 3.4 2.1 6.3 5 7.5V22h6v-4.5c2.9-1.2 5-4.1 5-7.5a8 8 0 0 0-8-8z"/><line x1="12" y2="12" x2="12" y2="18"/></svg> 大模型本周动态</h2>
+<h3 class="animate-on-scroll" data-ai-component="heading-text"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 3.4 2.1 6.3 5 7.5V22h6v-4.5c2.9-1.2 5-4.1 5-7.5a8 8 0 0 0-8-8z"/><line x1="12" y2="12" x2="12" y2="18"/></svg> 大模型本周动态</h3>
 <div class="callout callout-info animate-on-scroll" style="border-left-color:var(--color-success);">区分发布、接口开放与实际评测；报道中的能力不等于端到端表现。</div>
 
 <div class="table-wrap animate-on-scroll">
@@ -2604,10 +2591,9 @@ html[data-ai-theme="editorial"] [data-ai-component="heading"] .version-badge {
 <tr><td>据报道，OpenAI 推出面向实时交互的 GPT-Live-1.2</td><td>IT之家</td><td><a href="https://www.ithome.com/1/044/346.htm" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
 </tbody></table></div>
 
-</section>
-<section id="app" style="--section-color:var(--color-purple);margin-top:40px;padding-top:32px;border-top:2px solid color-mix(in srgb,#7C3AED 15%,var(--color-border-light));">
+</section><section id="app" style="--section-color:var(--color-purple);margin-top:40px;padding-top:32px;border-top:2px solid color-mix(in srgb,#7C3AED 15%,var(--color-border-light));">
 <div class="doc-chapter-label animate-on-scroll" style="color:var(--color-purple);background:color-mix(in srgb,#7C3AED 8%,white);display:inline-block;padding:2px 10px;border-radius:var(--radius-full);font-size:var(--text-xs,11px);">AI 产品</div>
-<h2 class="animate-on-scroll" data-ai-component="heading-text"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> AI 产品本周动态</h2>
+<h3 class="animate-on-scroll" data-ai-component="heading-text"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> AI 产品本周动态</h3>
 <div class="callout callout-warning animate-on-scroll" style="border-left-color:var(--color-purple);">功能、订阅权限与计价属不同层，不能互相推导。</div>
 
 <div class="table-wrap animate-on-scroll">
@@ -2617,10 +2603,9 @@ html[data-ai-theme="editorial"] [data-ai-component="heading"] .version-badge {
 <tr><td>社区报道阿里云 Token Plan 调整套餐额度与标价，工具独立计量</td><td>阿里云开发者社区作者</td><td><a href="https://developer.aliyun.com/article/1801974" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
 </tbody></table></div>
 
-</section>
-<section id="industry" style="--section-color:var(--color-warning);margin-top:40px;padding-top:32px;border-top:2px solid color-mix(in srgb,#D97706 15%,var(--color-border-light));">
+</section><section id="industry" style="--section-color:var(--color-warning);margin-top:40px;padding-top:32px;border-top:2px solid color-mix(in srgb,#D97706 15%,var(--color-border-light));">
 <div class="doc-chapter-label animate-on-scroll" style="color:var(--color-warning);background:color-mix(in srgb,#D97706 8%,white);display:inline-block;padding:2px 10px;border-radius:var(--radius-full);font-size:var(--text-xs,11px);">AI 头部公司</div>
-<h2 class="animate-on-scroll" data-ai-component="heading-text"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20V8l-6 4V4l-6 4V2L2 10v10z"/></svg> AI 头部公司本周动态</h2>
+<h3 class="animate-on-scroll" data-ai-component="heading-text"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20V8l-6 4V4l-6 4V2L2 10v10z"/></svg> AI 头部公司本周动态</h3>
 <div class="callout callout-success animate-on-scroll" style="border-left-color:var(--color-warning);">公告验证了合作动作，不代表规模部署或收益。国内芯片跟踪未闭环。</div>
 
 <div class="table-wrap animate-on-scroll">
@@ -2629,10 +2614,9 @@ html[data-ai-theme="editorial"] [data-ai-component="heading"] .version-badge {
 <tr><td>AWS 与金融壹账通宣布核心银行与 AI 合作</td><td>TechWeb</td><td><a href="https://www.techweb.com.cn/it/2026-12-18/2981431.shtml" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
 </tbody></table></div>
 
-</section>
-<section id="enterprise" style="--section-color:var(--color-danger);margin-top:40px;padding-top:32px;border-top:2px solid color-mix(in srgb,#E11D48 15%,var(--color-border-light));">
+</section><section id="enterprise" style="--section-color:var(--color-danger);margin-top:40px;padding-top:32px;border-top:2px solid color-mix(in srgb,#E11D48 15%,var(--color-border-light));">
 <div class="doc-chapter-label animate-on-scroll" style="color:var(--color-danger);background:color-mix(in srgb,#E11D48 8%,white);display:inline-block;padding:2px 10px;border-radius:var(--radius-full);font-size:var(--text-xs,11px);">企业转型</div>
-<h2 class="animate-on-scroll" data-ai-component="heading-text"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></svg> 企业AI转型本周动态</h2>
+<h3 class="animate-on-scroll" data-ai-component="heading-text"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></svg> 企业AI转型本周动态</h3>
 <div class="callout callout-warning animate-on-scroll" style="border-left-color:var(--color-danger);">案例区分公司自报、媒体披露与独立效果验证。不要把推出平台与生产率提升混为一谈。</div>
 
 <div class="table-wrap animate-on-scroll">
@@ -2641,10 +2625,13 @@ html[data-ai-theme="editorial"] [data-ai-component="heading"] .version-badge {
 <tr><td>摩根大通为财富顾问推出多智能体平台，未见同口径业务成效</td><td>天极网</td><td><a href="https://enterprise.yesky.com/20/390520.shtml" target="_blank" style="color:var(--color-primary);">链接</a></td></tr>
 </tbody></table></div>
 
+</section></section>
+<section id="narrative"><h2 data-ai-component="heading-text"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.6 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.6 2 5 2c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.6 2 5 2c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg> 宏观趋势</h2><p><strong>未来 4–8 周</strong>。以下按四个方向分开看：哪些是本周及近期有证据的热度，哪些是尚待验证的走向。</p><article class="weekly-judgment" data-trend-board="llm"><h3 data-ai-component="heading-text">大模型</h3><p><strong>近期热度：</strong>视频模型往可控编辑走：可灵把方向确认提前，Seedance 把编辑和延长放进同一工具。大会当时预告 API；方舟教程在审阅时已列 2.6 主版可调用，Flash 待开放。首开时间未核实，不倒填截稿状态，也不代表本报已实测。</p><p><strong>未来走向：</strong>视频可能先跑通「低成本样片定方向、通过后再做高清」，而不是整条视频全自动。编辑和延长能力更可能先用来收敛返工。</p><p><strong>核验信号：</strong>用同组分镜比较高清重做次数与合格成片耗时；两者都没下降，就下调判断。</p></article><article class="weekly-judgment" data-trend-board="app"><h3 data-ai-component="heading-text">AI 产品</h3><p><strong>近期热度：</strong>工作台在做模型接入与执行隔离，采购侧同时在关注额度变化；百炼价目来自社区材料，正式条款仍须复核，工具调用独立计量。</p><p><strong>未来走向：</strong>提额未必让每类任务都降成本。经常用满额度、工具调用较少的任务更可能先受益；工具密集或返工多的任务，仍要按通过验收的任务对账。</p><p><strong>核验信号：</strong>在相同合格线下对比两类任务的模型、工具和人工成本；若降幅相近，就修正判断。</p></article><article class="weekly-judgment" data-trend-board="industry"><h3 data-ai-component="heading-text">AI 头部公司</h3><p><strong>近期热度：</strong>Google Cloud 与 Cognizant 合作优化客服智能体，AWS 与金融壹账通宣布核心银行与 AI 合作；公告证明合作，不证明正式投产或新增用量。</p><p><strong>未来走向：</strong>头部云厂商可能先借行业伙伴把通用能力做成垂直场景方案。下一批进展更可能体现在可交付的行业流程，而不只是新增模型入口。</p><p><strong>核验信号：</strong>跟进是否出现具名客户投产、可复核的业务用量或质量指标；若仍只有合作公告，不上调采用判断。</p></article><article class="weekly-judgment" data-trend-board="enterprise"><h3 data-ai-component="heading-text">企业转型</h3><p><strong>近期热度：</strong>MVB 自报一个保留人工复核的贷款运营流程有前后耗时基线；财富顾问平台虽已推出，暂缺可比业务数据。</p><p><strong>未来走向：</strong>可核验的企业成效可能先集中在保留人审的单流程。有明确边界和基线的工序，更容易让业务团队验证提效且控制异常。</p><p><strong>核验信号：</strong>若跨流程或无人审部署也能披露同口径的样本、质量、异常率和耗时，再扩大判断范围。</p></article><p>验收时不数上了多少模型，先看合格任务省下了哪一步、是否把成本转移到下一步，以及异常时由谁接管。</p></section><section id="watchlist" class="weekly-judgment animate-on-scroll">
+<h3 data-ai-component="heading-text">下周核验</h3>
+<ul><li>核对 Seedance 2.6 主版与 Flash 的开放范围和账号权限，用同一组分镜记录高清重做次数、合格成片耗时和费用。</li><li>回查 Token Plan 官方实时条款；以同一验收标准分别给低工具依赖和工具密集任务对账，记下额度、工具费和人工修复成本。</li><li>补齐国内芯片公司层、腾讯专项交叉源与末日窗后半段，再判断哪些事件应调整排名。</li><li>跟进企业流程的实际样本量、异常率和人工复核条件，核实自报成效能否迁移。</li></ul>
 </section>
-<section id="dailyindex">
-<div class="doc-chapter-label animate-on-scroll">日报索引</div>
-<h2 class="animate-on-scroll" data-ai-component="heading-text"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y2="4" x2="16" y2="1"/><line x1="8" y2="4" x2="8" y2="1"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 本周日报索引</h2>
+<section id="more"><h2 data-ai-component="heading-text">了解更多</h2><section id="dailyindex">
+<h3 data-ai-component="heading-text"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y2="4" x2="16" y2="1"/><line x1="8" y2="4" x2="8" y2="1"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 日报索引</h3>
 <div class="daily-index animate-on-scroll">
 <div class="daily-item">
   <div class="daily-item-date">2026-12-14<br/><span style="font-weight:400;font-size:var(--text-xs,10px);opacity:.8;">周一</span></div>
@@ -2697,27 +2684,7 @@ html[data-ai-theme="editorial"] [data-ai-component="heading"] .version-badge {
 </div>
 
 </div>
-</section>
-<section id="vocab">
-<div class="doc-chapter-label animate-on-scroll">技术词汇</div>
-<h2 class="animate-on-scroll" data-ai-component="heading-text"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> 技术词汇表</h2>
-<div class="table-wrap animate-on-scroll">
-<table class="board-table" style="--board-color:var(--color-purple);"><thead><tr><th>术语</th><th>定义</th><th>出处</th></tr></thead>
-<tbody><tr><td style="font-weight:700;color:var(--color-text-primary);min-width:120px;">工作树隔离</td><td style="color:var(--color-text-secondary);">在同一 Git 仓库为并行任务建立独立检出目录。它隔开文件改动，但合并时仍需处理冲突和质量验收。</td><td style="color:var(--color-text-muted);font-size:var(--text-sm,12px);">Qwen Code v0.30.0</td></tr>
-<tr><td style="font-weight:700;color:var(--color-text-primary);min-width:120px;">单位合格任务成本</td><td style="color:var(--color-text-secondary);">将可归因模型、工具、重试和人工成本除以通过验收的任务数；按同样任务和质量门槛比较。</td><td style="color:var(--color-text-muted);font-size:var(--text-sm,12px);">本报分析口径</td></tr>
-</tbody></table></div>
-</section>
-<section id="narrative">
-<div class="doc-chapter-label animate-on-scroll">宏观叙事</div>
-<h2 class="animate-on-scroll" data-ai-component="heading-text"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.6 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.6 2 5 2c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.6 2 5 2c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg> 宏观叙事：接下来会怎么走</h2>
-<div class="callout callout-purple animate-on-scroll"><strong>未来 4–8 周，更可能先看到可单独验收的环节跑通：视频先确认创意，套餐先按任务对账，企业智能体先跑通能控制风险的单条流程。以下是基于本周信号的预测，不是已经发生的结果。</strong></div>
-<div class="callout callout-info animate-on-scroll" style="margin-top:16px;border-left-color:var(--color-info);"><div style="font-size:var(--text-sm,12px);font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--color-info);margin-bottom:6px;">01</div><div style="font-size:var(--text-base,14px);font-weight:600;color:var(--color-text-primary);margin-bottom:8px;">视频先出样片、再做高清，比整条视频全自动更可能先跑通</div>可灵把方向确认提前，Seedance 把编辑和延长放进同一工具。方舟教程在审阅时已列 2.6 主版可体验、可调用 API，Flash 尚待开放；教程未给出可核实的首开时点，不能倒填截稿状态，也不代表本报已实测。若同组分镜的高清重做次数和合格成片耗时都没下降，就下调预测。</div>
-<div class="callout callout-success animate-on-scroll" style="margin-top:16px;border-left-color:var(--color-success);"><div style="font-size:var(--text-sm,12px);font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--color-success);margin-bottom:6px;">02</div><div style="font-size:var(--text-base,14px);font-weight:600;color:var(--color-text-primary);margin-bottom:8px;">提额的收益会因任务而异，并非每类任务都一起降价</div>原先经常用满额度、工具调用较少的任务更可能先受益；工具密集或返工多的任务未必省钱。若两类任务在同一验收标准下都出现相近降幅，就修正判断。</div>
-<div class="callout callout-warning animate-on-scroll" style="margin-top:16px;border-left-color:var(--color-warning);"><div style="font-size:var(--text-sm,12px);font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--color-warning);margin-bottom:6px;">03</div><div style="font-size:var(--text-base,14px);font-weight:600;color:var(--color-text-primary);margin-bottom:8px;">可核验的企业成效会先集中在保留人审的单流程</div>MVB 有单流程基线，顾问平台和云合作暂缺可比业务数据。若跨流程或无人审部署也能拿出同口径的质量、异常率和时间数据，就扩大判断的适用范围。</div>
-
-<hr style="border:none;border-top:2px solid var(--color-success);margin:32px 0;">
-<div class="callout callout-success animate-on-scroll">验收时不数上了多少模型，先看合格任务省下了哪一步、是否把成本转移到下一步，以及异常时由谁接管。</div>
-</section>
+</section><section id="vocab"><h3 data-ai-component="heading-text"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> 技术词汇</h3><p>悬停、聚焦或轻点正文中带下划线的术语，即可查看解释。</p><p><a href="#weekly-term-1">工作树隔离</a> · <a href="#weekly-term-2">单位合格任务成本</a></p></section></section>
 <footer class="doc-footer animate-on-scroll" data-ai-component="footer">
                 <div class="footer-brand">AI洞察</div>
                 <p class="footer-desc">系统化追踪AI行业动态，每日/每周输出调研洞察<br>覆盖大模型、AI 产品、AI 头部公司、企业AI转型</p>
@@ -2926,6 +2893,37 @@ html[data-ai-theme="editorial"] [data-ai-component="heading"] .version-badge {
             });
         }
     })();
+</script>
+
+
+<aside id="weekly-term-tooltip" hidden aria-hidden="true"></aside>
+<script>
+(() => {
+    const tooltip = document.getElementById("weekly-term-tooltip");
+    const show = term => {
+        tooltip.textContent = term.dataset.definition;
+        tooltip.hidden = false;
+    };
+    const hide = () => { tooltip.hidden = true; };
+    document.querySelectorAll(".weekly-term").forEach(term => {
+        term.addEventListener("mouseenter", () => show(term));
+        term.addEventListener("mouseleave", () => {
+            if (document.activeElement !== term) hide();
+        });
+        term.addEventListener("focus", () => show(term));
+        term.addEventListener("blur", hide);
+        term.addEventListener("click", () => {
+            term.focus({preventScroll: true});
+            show(term);
+        });
+    });
+    document.addEventListener("click", event => {
+        if (!event.target.closest(".weekly-term")) hide();
+    });
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") hide();
+    });
+})();
 </script>
 
 </body>
