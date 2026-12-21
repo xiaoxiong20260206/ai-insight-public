@@ -2452,6 +2452,95 @@ html[data-ai-theme="editorial"] [data-ai-component="heading"] .version-badge {
     vertical-align: middle;
 }
 </style>
+<style id="weekly-reading-edition">
+html[data-ai-page="weekly"] {
+    --weekly-prose: 680px;
+    --weekly-cell-x: clamp(12px, 2vw, 20px);
+    --weekly-section-gap: clamp(32px, 5vw, 56px);
+}
+html[data-ai-page="weekly"] .weekly-deck {
+    max-width: var(--weekly-prose);
+    margin: 0 0 12px;
+    color: var(--ai-ink);
+    font: 600 clamp(17px, 2vw, 20px)/1.55 var(--ai-font);
+}
+html[data-ai-page="weekly"] :is(.header-summary, #insight p, #narrative :is(p, ul), #dynamics .callout) {
+    max-width: var(--weekly-prose);
+    font-size: var(--ai-body);
+    line-height: 1.8;
+}
+html[data-ai-page="weekly"] .content-inner > section + section { margin-block-start: var(--weekly-section-gap); }
+html[data-ai-page="weekly"] .content-inner > section > h2 {
+    margin-block: 0 16px;
+    font-size: clamp(22px, 2.3vw, 26px);
+    line-height: 1.4;
+}
+html[data-ai-page="weekly"] #dynamics > section {
+    margin-block-start: 28px !important;
+    padding-block-start: 20px !important;
+    border-top: 1px solid var(--ai-line) !important;
+}
+html[data-ai-page="weekly"] #dynamics .doc-chapter-label { display: none !important; }
+html[data-ai-page="weekly"] #dynamics h3 { margin-block: 0 12px; }
+html[data-ai-page="weekly"] :is(#top5, #dynamics) .table-wrap {
+    margin-block: 12px 0;
+    border-inline: 0;
+    border-block-end: 0;
+    background: var(--ai-surface);
+}
+html[data-ai-page="weekly"] :is(#top5, #dynamics) .board-table :is(th, td) {
+    padding: 14px var(--weekly-cell-x);
+    border-inline: 0;
+    border-bottom: 1px solid var(--ai-line);
+    vertical-align: top;
+    line-height: 1.65;
+    overflow-wrap: break-word;
+}
+html[data-ai-page="weekly"] .board-table thead th { background: var(--ai-soft); }
+html[data-ai-page="weekly"] .weekly-hotspots th:first-child {
+    width: clamp(108px, 15vw, 138px);
+}
+html[data-ai-page="weekly"] .weekly-hotspots tbody th { background: transparent; }
+html[data-ai-page="weekly"] .weekly-hotspot-details summary {
+    display: list-item;
+    width: fit-content;
+    max-width: 100%;
+    border-radius: 3px;
+    padding-block: 3px;
+    font-size: var(--ai-small);
+}
+html[data-ai-page="weekly"] .weekly-hotspot-details summary:focus-visible {
+    outline: 2px solid var(--ai-accent);
+    outline-offset: 2px;
+}
+html[data-ai-page="weekly"] .weekly-hotspot-details summary:hover { text-decoration: underline; }
+html[data-ai-page="weekly"] #dynamics .board-table col:nth-child(1) { width: auto !important; }
+html[data-ai-page="weekly"] #dynamics .board-table col:nth-child(2) { width: clamp(120px, 18vw, 188px) !important; }
+html[data-ai-page="weekly"] #dynamics .board-table col:nth-child(3) { width: 76px; }
+html[data-ai-page="weekly"] #dynamics .board-table tbody td:nth-child(2) { color: var(--color-text-muted); }
+html[data-ai-page="weekly"] #dynamics .board-table td:last-child a { white-space: nowrap; }
+html[data-ai-page="weekly"] #dailyindex .daily-item-date { font-variant-numeric: tabular-nums; white-space: nowrap; }
+html[data-ai-page="weekly"] #dailyindex .daily-item-kw:empty { display: none; }
+html[data-ai-page="weekly"] #weekly-term-tooltip {
+    inset: 0 auto auto 0;
+    margin: 0;
+    width: max-content;
+    max-width: min(340px, calc(100vw - 24px));
+    padding: 10px 14px;
+    border-radius: 6px;
+    line-height: 1.55;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
+}
+@media (max-width: 600px) {
+    html[data-ai-page="weekly"] .weekly-hotspots th:first-child { width: 88px; }
+    html[data-ai-page="weekly"] #dynamics .board-table col:nth-child(2) { width: 24% !important; }
+    html[data-ai-page="weekly"] #dynamics .board-table col:nth-child(3) { width: 49px; }
+    html[data-ai-page="weekly"] #dynamics .board-table :is(th, td) { padding-inline: 9px; }
+}
+@media print {
+    html[data-ai-page="weekly"] #weekly-term-tooltip { display: none; }
+}
+</style>
 </head>
 <body><!-- ai-editorial-chrome:start --><header class="ai-masthead" data-ai-chrome="true"><div class="ai-masthead-inner"><a class="ai-brand" href="../../index.html"><span class="ai-brand-mark" aria-hidden="true"></span>AI 洞察</a><span class="ai-brand-description">持续追踪 AI 行业动态</span><nav class="ai-breadcrumb" aria-label="站点导航"><a href="../../index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">每周洞察</span></nav></div></header><!-- ai-editorial-chrome:end -->
 <a class="skip-to-content" href="#main-content">跳到主内容</a>
@@ -2473,19 +2562,10 @@ html[data-ai-theme="editorial"] [data-ai-component="heading"] .version-badge {
 <header class="doc-header" data-ai-component="heading">
   <div class="header-badge" data-ai-component="meta">AI INSIGHT · WEEKLY REPORT · 51</div>
   <h1 class="header-title" data-ai-component="heading-text">AI 洞察周报｜2026 年第 51 周</h1>
-  <div style="clear:both;display:block;width:100%;font-size:var(--text-sm-md,13px);color:var(--color-text-muted);margin-top:14px;margin-bottom:16px;line-height:1.8;max-width:100%;letter-spacing:0.01em;">AI 更容易试了，真正省下的是哪一步？</div>
+  <p class="weekly-deck">AI 更容易试了，真正省下的是哪一步？</p>
   <p class="header-summary" data-ai-component="summary">本周三件大事：火山引擎发布 Seedance 2.6；据阿里云开发者社区作者披露，百炼个人套餐提额，仅 Pro 降月费；MVB 自报一项保留人审的贷款运营流程从 6 小时缩至 30 分钟。三件事分别改变了能不能接、怎么算账、怎么验收，但不能据此说整条流程普遍变便宜。12 月 14 日至 20 日共纳入 7 份日报、201 条检索结果及 109 个去重回读链接记录；10 个公司分层单元有 9 个留下核查记录，不等于全部核验。国内芯片层、腾讯专项交叉信源和 12 月 14 日合规原文仍有缺口，5 份日采证日志记录了检索失败。</p>
   <p class="header-meta" data-ai-component="meta"><span><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="4"/><line x1="8" y1="2" x2="8" y2="4"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 新闻窗口：12/13 08:00 – 12/20 08:00（北京时间）</span><span><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/></svg> 覆盖7天日报 · 4板块</span><span><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> 海外+国内</span></p>
 </header>
-<section class="evidence-strip animate-on-scroll" aria-label="研究证据状态" data-ai-component="panel">
-  <div class="evidence-strip-head"><span class="evidence-kicker">RESEARCH LEDGER</span><span class="evidence-status partial">部分证据待补</span></div>
-  <div class="evidence-strip-grid">
-    <div><strong>201</strong><span>条检索证据</span></div>
-    <div><strong>113</strong><span>个来源域名</span></div>
-    <div><strong>18</strong><span>个建设者信号</span></div>
-    <div class="evidence-boundary"><strong>边界</strong><span>cross_check</span></div>
-  </div>
-</section>
 <section id="overview">
 <h2 class="animate-on-scroll" data-ai-component="heading-text"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> 本周热点</h2>
 <div id="top5"><div class="table-wrap animate-on-scroll">
@@ -2684,7 +2764,7 @@ html[data-ai-theme="editorial"] [data-ai-component="heading"] .version-badge {
 </div>
 
 </div>
-</section><section id="vocab"><h3 data-ai-component="heading-text"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> 技术词汇</h3><p>悬停、聚焦或轻点正文中带下划线的术语，即可查看解释。</p><p><a href="#weekly-term-1">工作树隔离</a> · <a href="#weekly-term-2">单位合格任务成本</a></p></section></section>
+</section></section>
 <footer class="doc-footer animate-on-scroll" data-ai-component="footer">
                 <div class="footer-brand">AI洞察</div>
                 <p class="footer-desc">系统化追踪AI行业动态，每日/每周输出调研洞察<br>覆盖大模型、AI 产品、AI 头部公司、企业AI转型</p>
@@ -2900,11 +2980,31 @@ html[data-ai-theme="editorial"] [data-ai-component="heading"] .version-badge {
 <script>
 (() => {
     const tooltip = document.getElementById("weekly-term-tooltip");
-    const show = term => {
-        tooltip.textContent = term.dataset.definition;
+    let activeTerm = null;
+    const position = () => {
+        if (!activeTerm) return;
+        const anchor = activeTerm.getBoundingClientRect();
+        if (anchor.bottom <= 0 || anchor.top >= window.innerHeight) {
+            tooltip.hidden = true;
+            return;
+        }
         tooltip.hidden = false;
+        const width = tooltip.offsetWidth;
+        const height = tooltip.offsetHeight;
+        const left = Math.min(Math.max(12, anchor.left), window.innerWidth - width - 12);
+        const below = anchor.bottom + 8;
+        const top = below + height <= window.innerHeight - 12 ? below : anchor.top - height - 8;
+        tooltip.style.transform = `translate(${left}px, ${Math.max(12, top)}px)`;
     };
-    const hide = () => { tooltip.hidden = true; };
+    const show = term => {
+        activeTerm = term;
+        tooltip.textContent = term.dataset.definition;
+        position();
+    };
+    const hide = () => {
+        activeTerm = null;
+        tooltip.hidden = true;
+    };
     document.querySelectorAll(".weekly-term").forEach(term => {
         term.addEventListener("mouseenter", () => show(term));
         term.addEventListener("mouseleave", () => {
@@ -2923,6 +3023,8 @@ html[data-ai-theme="editorial"] [data-ai-component="heading"] .version-badge {
     document.addEventListener("keydown", event => {
         if (event.key === "Escape") hide();
     });
+    window.addEventListener("resize", position);
+    window.addEventListener("scroll", position, { passive: true, capture: true });
 })();
 </script>
 
