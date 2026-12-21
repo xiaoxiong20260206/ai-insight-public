@@ -2469,8 +2469,8 @@ html[data-ai-page="weekly"] :is(.header-summary, #top5 > article > p, #insight p
     font-size: var(--ai-body);
     line-height: 1.8;
 }
-html[data-ai-page="weekly"] .content-inner > section + section { margin-block-start: var(--weekly-section-gap); }
-html[data-ai-page="weekly"] .content-inner > section > h2 {
+html[data-ai-page="weekly"] .content-inner > :is(section, .weekly-outlook) + :is(section, .weekly-outlook) { margin-block-start: var(--weekly-section-gap); }
+html[data-ai-page="weekly"] .content-inner :is(#overview, #insight, #dynamics, #narrative, #more) > h2 {
     margin-block: 0 16px;
     font-size: clamp(22px, 2.3vw, 26px);
     line-height: 1.4;
@@ -2556,22 +2556,132 @@ html[data-ai-page="weekly"] #weekly-term-tooltip {
     line-height: 1.55;
     box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
 }
-@media (max-width: 600px) {
-    html[data-ai-page="weekly"] #dynamics .board-table col:nth-child(2) { width: 24% !important; }
-    html[data-ai-page="weekly"] #dynamics .board-table col:nth-child(3) { width: 49px; }
-    html[data-ai-page="weekly"] #dynamics .board-table :is(th, td) { padding-inline: 9px; }
+html[data-ai-page="weekly"] .layout-wrapper { padding-block-start: 24px; }
+html[data-ai-page="weekly"] #sidebar { display: block !important; top: 20px !important; overflow: visible; }
+html[data-ai-page="weekly"] #weekly-contents > summary {
+    min-height: 44px;
+    align-content: center;
+    cursor: pointer;
+    color: var(--ai-ink);
+    font-weight: 650;
+}
+html[data-ai-page="weekly"] #weekly-contents > summary:hover { color: var(--ai-accent); }
+html[data-ai-page="weekly"] #weekly-contents .toc-link { padding-inline: 12px; }
+html[data-ai-page="weekly"] #weekly-contents [aria-current="location"] {
+    color: var(--ai-accent);
+    background: var(--ai-soft);
+    font-weight: 650;
+}
+html[data-ai-page="weekly"] :is(.toc-link, main h2, #dailyindex h3) .meta-icon { display: none; }
+html[data-ai-page="weekly"] :is(main [id], #report-top) { scroll-margin-block-start: 20px; }
+html[data-ai-page="weekly"] .doc-header { padding-block-end: 24px; margin-block-end: 28px; }
+html[data-ai-page="weekly"] .header-meta { margin-block: 8px 14px; }
+html[data-ai-page="weekly"] .weekly-deck { margin-block-start: 16px; }
+html[data-ai-page="weekly"] .weekly-brief {
+    margin: 0;
+    padding-inline-start: 1.25em;
+    max-width: var(--weekly-prose);
+    font: 400 var(--ai-body)/1.7 var(--ai-font);
+}
+html[data-ai-page="weekly"] .weekly-brief li + li { margin-block-start: 5px; }
+html[data-ai-page="weekly"] main a[href] { color: var(--ai-accent); }
+html[data-ai-page="weekly"] .weekly-hotspot-details summary {
+    min-height: 44px;
+    min-width: 44px;
+    align-content: center;
+    color: var(--ai-accent);
+}
+html[data-ai-page="weekly"] summary:focus-visible { outline: 2px solid var(--ai-accent); outline-offset: 2px; }
+html[data-ai-page="weekly"] #dynamics .callout {
+    border-left-color: var(--ai-line) !important;
+    background: var(--ai-soft);
+    color: var(--ai-ink);
+}
+html[data-ai-page="weekly"] #dynamics .board-table td:last-child a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    color: var(--ai-accent) !important;
+    text-decoration: underline;
+    white-space: normal;
+}
+html[data-ai-page="weekly"] .weekly-source-name { display: none; }
+html[data-ai-page="weekly"] :is(#linkinsight, #review, #watchlist) {
+    margin-block-start: 20px;
+    padding: 16px 0 0;
+    background: transparent;
+    border: 0;
+    border-block-start: 1px solid var(--ai-line);
+    border-radius: 0;
+    box-shadow: none;
+}
+html[data-ai-page="weekly"] #narrative [data-trend-board] p > strong { display: inline-block; }
+html[data-ai-page="weekly"] #narrative [data-trend-board] p:last-child {
+    padding-inline-start: 12px;
+    border-inline-start: 2px solid var(--ai-accent);
+}
+html[data-ai-page="weekly"] #dailyindex .daily-index {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    max-width: var(--weekly-prose);
+    border-block-start: 1px solid var(--ai-line);
+}
+html[data-ai-page="weekly"] #dailyindex .daily-item-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 8px 4px;
+    border-block-end: 1px solid var(--ai-line);
+}
+html[data-ai-page="weekly"] #dailyindex .daily-item-link:hover { background: var(--ai-soft); }
+html[data-ai-page="weekly"] #dailyindex .daily-item-link time { font-variant-numeric: tabular-nums; }
+html[data-ai-page="weekly"] .weekly-return { margin-block: 24px; }
+html[data-ai-page="weekly"] .weekly-return a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+}
+@media (max-width: 1079px) {
+    html[data-ai-page="weekly"] .layout-wrapper { gap: 16px; }
+    html[data-ai-page="weekly"] #sidebar { max-height: none; padding: 0; }
+    html[data-ai-page="weekly"] #weekly-contents .toc-section { padding-block-end: 8px; }
+    html[data-ai-page="weekly"] .reading-progress-wrap { display: none; }
+}
+@media (max-width: 767px) {
+    html[data-ai-page="weekly"] .layout-wrapper { padding: 8px clamp(16px, 5vw, 20px) 40px; }
+    html[data-ai-page="weekly"] #dynamics .table-wrap { background: transparent; overflow: visible; }
+    html[data-ai-page="weekly"] #dynamics .board-table:not(.weekly-adaptive-table) col:nth-child(2) { width: 24% !important; }
+    html[data-ai-page="weekly"] #dynamics .board-table:not(.weekly-adaptive-table) col:nth-child(3) { width: 62px; }
+    html[data-ai-page="weekly"] #dynamics .weekly-adaptive-table :is(colgroup, thead, td:nth-child(2), .weekly-source-action) { display: none; }
+    html[data-ai-page="weekly"] #dynamics .weekly-adaptive-table :is(tbody, tr, td) { display: block; }
+    html[data-ai-page="weekly"] #dynamics .weekly-adaptive-table td:first-child {
+        padding: 12px 0 0;
+        border: 0;
+    }
+    html[data-ai-page="weekly"] #dynamics .weekly-adaptive-table td:last-child { padding: 0; }
+    html[data-ai-page="weekly"] #dynamics .weekly-source-name { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html[data-ai-page="weekly"], html[data-ai-page="weekly"] * { scroll-behavior: auto !important; }
+    html[data-ai-page="weekly"] .animate-on-scroll { opacity: 1; transform: none; transition: none; }
 }
 @media print {
-    html[data-ai-page="weekly"] #weekly-term-tooltip { display: none; }
+    html[data-ai-page="weekly"] :is(#weekly-term-tooltip, #sidebar, .weekly-return) { display: none !important; }
 }
 </style>
 </head>
 <body><!-- ai-editorial-chrome:start --><header class="ai-masthead" data-ai-chrome="true"><div class="ai-masthead-inner"><a class="ai-brand" href="../../index.html"><span class="ai-brand-mark" aria-hidden="true"></span>AI 洞察</a><span class="ai-brand-description">持续追踪 AI 行业动态</span><nav class="ai-breadcrumb" aria-label="站点导航"><a href="../../index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">每周洞察</span></nav></div></header><!-- ai-editorial-chrome:end -->
 <a class="skip-to-content" href="#main-content">跳到主内容</a>
-<div class="layout-wrapper">
-<nav class="sidebar-nav" id="sidebar" aria-label="目录导航" data-ai-component="navigation">
-<div class="sidebar-doc-title">AI 周报 2026-W51</div>
-<div class="toc-section"><div class="toc-group-label">目录</div>
+<div class="layout-wrapper" id="report-top" tabindex="-1">
+<nav id="sidebar" aria-label="目录导航" data-ai-component="navigation">
+<details id="weekly-contents" open>
+<summary>本期目录</summary>
+<div class="toc-section">
 <a href="#overview" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> 本周热点</a>
 <a href="#insight" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> 本周洞察</a>
 <a href="#dynamics" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/></svg> 本周动态</a>
@@ -2579,16 +2689,19 @@ html[data-ai-page="weekly"] #weekly-term-tooltip {
 <a href="#more" class="toc-link"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y2="4" x2="16" y2="1"/><line x1="8" y2="4" x2="8" y2="1"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 了解更多</a>
 </div>
 <div class="reading-progress-wrap"><div class="reading-progress-label">阅读进度</div><div class="reading-progress-track"><div class="reading-progress-fill" id="readingProgress"></div></div></div>
+</details>
 </nav>
-<button class="sidebar-collapse-btn" id="collapseBtn" title="折叠导航" aria-label="折叠导航">«</button>
-<main class="content-area" id="main-content">
+<main class="content-area" id="main-content" tabindex="-1">
 <div class="content-inner">
 <header class="doc-header" data-ai-component="heading">
-  <div class="header-badge" data-ai-component="meta">AI INSIGHT · WEEKLY REPORT · 51</div>
   <h1 class="header-title" data-ai-component="heading-text">AI 洞察周报｜2026 年第 51 周</h1>
-  <p class="weekly-deck">AI 更容易试了，真正省下的是哪一步？</p>
-  <p class="header-summary" data-ai-component="summary">本周三件大事：火山引擎发布 Seedance 2.6；据阿里云开发者社区作者披露，百炼个人套餐提额，仅 Pro 降月费；MVB 自报一项保留人审的贷款运营流程从 6 小时缩至 30 分钟。三件事分别改变了能不能接、怎么算账、怎么验收，但不能据此说整条流程普遍变便宜。</p>
-  <p class="header-meta" data-ai-component="meta"><span><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="4"/><line x1="8" y1="2" x2="8" y2="4"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 新闻窗口：12/13 08:00 – 12/20 08:00（北京时间）</span><span><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/></svg> 4 个观察板块</span><span><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> 海外+国内</span></p>
+  <p class="header-meta" data-ai-component="meta">新闻窗口：12/13 08:00 – 12/20 08:00（北京时间）</p>
+  <p class="weekly-deck">AI 更容易试，不等于更省钱。按通过验收的任务算成本。</p>
+  <ul class="weekly-brief" data-ai-component="summary">
+    <li>火山引擎发布 Seedance 2.6。</li>
+    <li>据阿里云开发者社区作者披露，百炼个人套餐提额，仅 Pro 降月费。</li>
+    <li>MVB 自报一项保留人审的贷款运营流程从 6 小时缩至 30 分钟。</li>
+  </ul>
 </header>
 <section id="overview">
 <h2 class="animate-on-scroll" data-ai-component="heading-text"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> 本周热点</h2>
@@ -2711,13 +2824,14 @@ html[data-ai-page="weekly"] #weekly-term-tooltip {
 </div>
 </article>
 
-</section><section id="linkinsight" class="weekly-judgment animate-on-scroll">
+<section id="linkinsight" class="weekly-judgment animate-on-scroll">
 <h3 data-ai-component="heading-text">综合判断</h3>
 <p>本周最值得看的是模型、入口和流程之间的落差：只有成功完成并通过验收的任务，才算生产力。</p>
 <p><strong>转折点：</strong>本周这些变化作用在交付链的不同环节：入口决定谁能开始，隔离决定并行能否继续，复核决定结果能否交付。单环节变好，不能证明整条链已提效。</p>
 <p><strong>核心张力：</strong>最容易漏算的是成本转移：上游生成或执行更快，可能把工作推到选片、合并或异常复核。试点除了记总耗时，还要记录哪一步变成新瓶颈。</p>
 <p><strong>关键判断：</strong>选一条可回放的任务链做前后对照，先锁定验收线和异常接管人。只有瓶颈改善且下游质量不退，才考虑扩大试点。</p>
 </section><section id="review"><h3 data-ai-component="heading-text">判断与追踪</h3><p><b>跨事件关系</b> · Token Plan 改变购买与计量，WorkBuddy 改变调用入口，Qwen Code 改变执行隔离。三者分别对应任务交付链的不同环节。</p><p><b>竞争格局</b> · 模型供给方争夺采购预算，工作台争夺默认入口，工程工具则通过隔离和可控性争夺长期使用。</p><p><b>判断变化</b> · 原先容易把更大额度或更强模型当成试点顺序；现在先验证账号可用和执行可控，再按任务对比总账。</p><p><b>反证条件</b> · 若同批任务质量不变、失败率和人工耗时不升，额度变化又能完整转化为账单节省，标价下降就可能直接降低单位成本。</p><p><b>下一步验证</b> · 选可复跑的真实编码任务，在相同合格线下记录账号权限、额度消耗、工具费、人工复核时间，以及开关工作树隔离前后的返工。</p><a href="https://developer.aliyun.com/article/1801974">事件 1 原文</a> <a href="https://www.ithome.com/1/044/423.htm">事件 2 原文</a> <a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0">事件 3 原文</a> <p>企业AI同事的权限审计、失败处理和人工复核负担 · 待验证 · 本期企业应用材料有局部工序基线，但未同时披露权限日志、异常回退和人工复核耗时，不能判断控制负担是否下降。 · 核对同一投产流程的授权及审计日志、失败或回退比例与每件人工复核耗时，并与未接入时的基线比较。</p></section>
+</section>
 <section id="dynamics"><h2 data-ai-component="heading-text">本周动态</h2><section id="llm" class="weekly-board" data-board="model">
 <h3 data-ai-component="heading-text">大模型</h3>
 <div class="callout callout-info animate-on-scroll" style="border-left-color:var(--color-success);">区分发布、接口开放与实际评测；报道中的能力不等于端到端表现。</div>
@@ -2762,65 +2876,25 @@ html[data-ai-page="weekly"] #weekly-term-tooltip {
 </tbody></table></div>
 
 </section></section>
+<div class="weekly-outlook">
 <section id="narrative"><h2 data-ai-component="heading-text"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.6 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.6 2 5 2c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.6 2 5 2c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg> 宏观趋势</h2><p><strong>未来 4–8 周</strong>。以下按四个方向分开看：哪些是本周及近期有证据的热度，哪些是尚待验证的走向。</p><article class="weekly-judgment" data-trend-board="llm"><h3 data-ai-component="heading-text">大模型</h3><p><strong>近期热度：</strong>视频模型往可控编辑走：可灵把方向确认提前，Seedance 把编辑和延长放进同一工具。大会当时预告 API；方舟教程在审阅时已列 2.6 主版可调用，Flash 待开放。首开时间未核实，不倒填截稿状态，也不代表本报已实测。</p><p><strong>未来走向：</strong>视频可能先跑通「低成本样片定方向、通过后再做高清」，而不是整条视频全自动。编辑和延长能力更可能先用来收敛返工。</p><p><strong>核验信号：</strong>用同组分镜比较高清重做次数与合格成片耗时；两者都没下降，就下调判断。</p></article><article class="weekly-judgment" data-trend-board="app"><h3 data-ai-component="heading-text">AI 产品</h3><p><strong>近期热度：</strong>工作台在做模型接入与执行隔离，采购侧同时在关注额度变化；百炼价目来自社区材料，正式条款仍须复核，工具调用独立计量。</p><p><strong>未来走向：</strong>提额未必让每类任务都降成本。经常用满额度、工具调用较少的任务更可能先受益；工具密集或返工多的任务，仍要按通过验收的任务对账。</p><p><strong>核验信号：</strong>在相同合格线下对比两类任务的模型、工具和人工成本；若降幅相近，就修正判断。</p></article><article class="weekly-judgment" data-trend-board="industry"><h3 data-ai-component="heading-text">AI 头部公司</h3><p><strong>近期热度：</strong>Google Cloud 与 Cognizant 合作优化客服智能体，AWS 与金融壹账通宣布核心银行与 AI 合作；公告证明合作，不证明正式投产或新增用量。</p><p><strong>未来走向：</strong>头部云厂商可能先借行业伙伴把通用能力做成垂直场景方案。下一批进展更可能体现在可交付的行业流程，而不只是新增模型入口。</p><p><strong>核验信号：</strong>跟进是否出现具名客户投产、可复核的业务用量或质量指标；若仍只有合作公告，不上调采用判断。</p></article><article class="weekly-judgment" data-trend-board="enterprise"><h3 data-ai-component="heading-text">企业转型</h3><p><strong>近期热度：</strong>MVB 自报一个保留人工复核的贷款运营流程有前后耗时基线；财富顾问平台虽已推出，暂缺可比业务数据。</p><p><strong>未来走向：</strong>可核验的企业成效可能先集中在保留人审的单流程。有明确边界和基线的工序，更容易让业务团队验证提效且控制异常。</p><p><strong>核验信号：</strong>若跨流程或无人审部署也能披露同口径的样本、质量、异常率和耗时，再扩大判断范围。</p></article><p>验收时不数上了多少模型，先看合格任务省下了哪一步、是否把成本转移到下一步，以及异常时由谁接管。</p></section><section id="watchlist" class="weekly-judgment animate-on-scroll">
 <h3 data-ai-component="heading-text">下周核验</h3>
 <ul><li>核对 Seedance 2.6 主版与 Flash 的开放范围和账号权限，用同一组分镜记录高清重做次数、合格成片耗时和费用。</li><li>回查 Token Plan 官方实时条款；以同一验收标准分别给低工具依赖和工具密集任务对账，记下额度、工具费和人工修复成本。</li><li>跟进企业流程的实际样本量、异常率和人工复核条件，核实自报成效能否迁移。</li></ul>
 </section>
+</div>
 <section id="more"><h2 data-ai-component="heading-text">了解更多</h2><section id="dailyindex">
 <h3 data-ai-component="heading-text"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y2="4" x2="16" y2="1"/><line x1="8" y2="4" x2="8" y2="1"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 日报索引</h3>
-<div class="daily-index animate-on-scroll">
-<div class="daily-item">
-  <div class="daily-item-date">2026-12-14<br/><span style="font-weight:400;font-size:var(--text-xs,10px);opacity:.8;">周一</span></div>
-  <div style="flex:1;min-width:0;">
-    <a href="../../01-daily-reports/2026-12/2026-12-14.html" target="_blank" class="daily-item-link">AI洞察日报</a>
-    <div class="daily-item-kw"></div>
-  </div>
-</div>
-<div class="daily-item">
-  <div class="daily-item-date">2026-12-15<br/><span style="font-weight:400;font-size:var(--text-xs,10px);opacity:.8;">周二</span></div>
-  <div style="flex:1;min-width:0;">
-    <a href="../../01-daily-reports/2026-12/2026-12-15.html" target="_blank" class="daily-item-link">AI洞察日报</a>
-    <div class="daily-item-kw"></div>
-  </div>
-</div>
-<div class="daily-item">
-  <div class="daily-item-date">2026-12-16<br/><span style="font-weight:400;font-size:var(--text-xs,10px);opacity:.8;">周三</span></div>
-  <div style="flex:1;min-width:0;">
-    <a href="../../01-daily-reports/2026-12/2026-12-16.html" target="_blank" class="daily-item-link">AI洞察日报</a>
-    <div class="daily-item-kw"></div>
-  </div>
-</div>
-<div class="daily-item">
-  <div class="daily-item-date">2026-12-17<br/><span style="font-weight:400;font-size:var(--text-xs,10px);opacity:.8;">周四</span></div>
-  <div style="flex:1;min-width:0;">
-    <a href="../../01-daily-reports/2026-12/2026-12-17.html" target="_blank" class="daily-item-link">AI洞察日报</a>
-    <div class="daily-item-kw"></div>
-  </div>
-</div>
-<div class="daily-item">
-  <div class="daily-item-date">2026-12-18<br/><span style="font-weight:400;font-size:var(--text-xs,10px);opacity:.8;">周五</span></div>
-  <div style="flex:1;min-width:0;">
-    <a href="../../01-daily-reports/2026-12/2026-12-18.html" target="_blank" class="daily-item-link">AI洞察日报</a>
-    <div class="daily-item-kw"></div>
-  </div>
-</div>
-<div class="daily-item">
-  <div class="daily-item-date">2026-12-19<br/><span style="font-weight:400;font-size:var(--text-xs,10px);opacity:.8;">周六</span></div>
-  <div style="flex:1;min-width:0;">
-    <a href="../../01-daily-reports/2026-12/2026-12-19.html" target="_blank" class="daily-item-link">AI洞察日报</a>
-    <div class="daily-item-kw"></div>
-  </div>
-</div>
-<div class="daily-item">
-  <div class="daily-item-date">2026-12-20<br/><span style="font-weight:400;font-size:var(--text-xs,10px);opacity:.8;">周日</span></div>
-  <div style="flex:1;min-width:0;">
-    <a href="../../01-daily-reports/2026-12/2026-12-20.html" target="_blank" class="daily-item-link">AI洞察日报</a>
-    <div class="daily-item-kw"></div>
-  </div>
-</div>
-
+<div class="daily-index">
+  <a href="../../01-daily-reports/2026-12/2026-12-14.html" target="_blank" class="daily-item-link"><span><time datetime="2026-12-14">2026-12-14</time> 周一</span><span>阅读日报 <span aria-hidden="true">↗</span></span></a>
+  <a href="../../01-daily-reports/2026-12/2026-12-15.html" target="_blank" class="daily-item-link"><span><time datetime="2026-12-15">2026-12-15</time> 周二</span><span>阅读日报 <span aria-hidden="true">↗</span></span></a>
+  <a href="../../01-daily-reports/2026-12/2026-12-16.html" target="_blank" class="daily-item-link"><span><time datetime="2026-12-16">2026-12-16</time> 周三</span><span>阅读日报 <span aria-hidden="true">↗</span></span></a>
+  <a href="../../01-daily-reports/2026-12/2026-12-17.html" target="_blank" class="daily-item-link"><span><time datetime="2026-12-17">2026-12-17</time> 周四</span><span>阅读日报 <span aria-hidden="true">↗</span></span></a>
+  <a href="../../01-daily-reports/2026-12/2026-12-18.html" target="_blank" class="daily-item-link"><span><time datetime="2026-12-18">2026-12-18</time> 周五</span><span>阅读日报 <span aria-hidden="true">↗</span></span></a>
+  <a href="../../01-daily-reports/2026-12/2026-12-19.html" target="_blank" class="daily-item-link"><span><time datetime="2026-12-19">2026-12-19</time> 周六</span><span>阅读日报 <span aria-hidden="true">↗</span></span></a>
+  <a href="../../01-daily-reports/2026-12/2026-12-20.html" target="_blank" class="daily-item-link"><span><time datetime="2026-12-20">2026-12-20</time> 周日</span><span>阅读日报 <span aria-hidden="true">↗</span></span></a>
 </div>
 </section></section>
+<p class="weekly-return"><a href="#report-top">返回本期目录 ↑</a></p>
 <footer class="doc-footer animate-on-scroll" data-ai-component="footer">
                 <div class="footer-brand">AI洞察</div>
                 <p class="footer-desc">系统化追踪AI行业动态，每日/每周输出调研洞察<br>覆盖大模型、AI 产品、AI 头部公司、企业AI转型</p>
@@ -2831,7 +2905,6 @@ html[data-ai-page="weekly"] #weekly-term-tooltip {
 </div>
 </main>
 </div>
-<div class="scroll-to-top" id="scrollToTop">↑</div>
 <script>
     (function() {
         // ===== TAB NAVIGATION (v4.0) =====
@@ -2950,7 +3023,8 @@ html[data-ai-page="weekly"] #weekly-term-tooltip {
                 const targetId = target?.id;
                 // Don't change active for tab-managed sections (that's Tab's job) — only when tab UI exists
                 if (boardIds.length > 0 && boardIds.includes(targetId)) return;
-                l.classList.toggle('toc-active', target === active);
+                if (target === active) l.setAttribute('aria-current', 'location');
+                else l.removeAttribute('aria-current');
             });
         }
 
@@ -2968,30 +3042,73 @@ html[data-ai-page="weekly"] #weekly-term-tooltip {
         window.addEventListener('scroll', () => {
             updateToc();
             updateProgress();
-            // scroll-to-top visibility
-            const btn = document.getElementById('scrollToTop');
-            if (btn) btn.classList.toggle('visible', window.scrollY > 400);
         }, { passive: true });
 
         updateToc();
         updateProgress();
 
-        // ===== SCROLL TO TOP =====
-        const scrollBtn = document.getElementById('scrollToTop');
-        if (scrollBtn) {
-            scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-        }
-
-        // ===== SIDEBAR COLLAPSE =====
-        const collapseBtn = document.getElementById('collapseBtn');
-        const sidebar = document.getElementById('sidebar');
-        if (collapseBtn && sidebar) {
-            collapseBtn.addEventListener('click', () => {
-                const isCollapsed = sidebar.classList.toggle('sidebar-collapsed');
-                collapseBtn.textContent = isCollapsed ? '»' : '«';
-                collapseBtn.classList.toggle('collapsed-pos', isCollapsed);
+        const contents = document.getElementById('weekly-contents');
+        const wideLayout = window.matchMedia('(min-width: 1080px)');
+        const updateContents = () => { contents.open = wideLayout.matches; };
+        updateContents();
+        wideLayout.addEventListener('change', updateContents);
+        const jumpTo = (event, target) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return false;
+            event.preventDefault();
+            const fragment = `#${target.id}`;
+            if (location.hash !== fragment) history.pushState(null, '', fragment);
+            return true;
+        };
+        tocLinks.forEach(link => {
+            const chapter = document.getElementById(link.hash.slice(1));
+            chapter.tabIndex = -1;
+            link.addEventListener('click', event => {
+                if (!jumpTo(event, chapter)) return;
+                if (!wideLayout.matches) contents.open = false;
+                chapter.focus({preventScroll: true});
+                chapter.scrollIntoView({block: 'start', behavior: 'instant'});
             });
-        }
+        });
+        document.querySelector('.weekly-return a').addEventListener('click', event => {
+            const top = document.getElementById('report-top');
+            if (!jumpTo(event, top)) return;
+            contents.open = true;
+            contents.querySelector('summary').focus({preventScroll: true});
+            top.scrollIntoView({block: 'start', behavior: 'instant'});
+        });
+
+        document.querySelectorAll('.weekly-hotspot-details').forEach(details => {
+            const label = details.querySelector('summary');
+            const count = details.querySelectorAll('.weekly-hotspot-event').length;
+            const updateLabel = () => { label.textContent = details.open ? '收起事件与来源' : `查看 ${count} 条事件与来源`; };
+            details.addEventListener('toggle', updateLabel);
+            updateLabel();
+        });
+
+        document.querySelectorAll('#dynamics .board-table').forEach(table => {
+            const heading = table.closest('[data-board]').querySelector('h3');
+            table.setAttribute('role', 'table');
+            table.setAttribute('aria-label', heading.textContent.trim());
+            table.tHead.rows[0].cells[2].textContent = '原文';
+            table.querySelectorAll('thead, tbody, tr, th, td').forEach(element => {
+                const roles = {THEAD: 'rowgroup', TBODY: 'rowgroup', TR: 'row', TH: 'columnheader', TD: 'cell'};
+                element.setAttribute('role', roles[element.tagName]);
+            });
+            for (const row of table.tBodies[0].rows) {
+                const [eventCell, sourceCell, linkCell] = row.cells;
+                const source = sourceCell.textContent.trim();
+                const link = linkCell.querySelector('a');
+                const actionLabel = document.createElement('span');
+                const sourceLabel = document.createElement('span');
+                actionLabel.className = 'weekly-source-action';
+                actionLabel.textContent = '读原文';
+                sourceLabel.className = 'weekly-source-name';
+                sourceLabel.textContent = `${source} ↗`;
+                link.replaceChildren(actionLabel, sourceLabel);
+                link.setAttribute('aria-label', `读原文：${source}｜${eventCell.textContent.trim()}`);
+            }
+            table.classList.add('weekly-adaptive-table');
+        });
 
         // ===== SIDEBAR TOC LINKS → TAB SWITCH =====
         // When clicking a board TOC link, switch to that tab
