@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-ai-theme="editorial" data-ai-page="weekly">
+<html lang="zh-CN" data-ai-reading="true" data-ai-theme="editorial" data-ai-page="weekly">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -2450,6 +2450,108 @@ html[data-ai-theme="editorial"] [data-ai-component="heading"] .version-badge {
     font: 500 var(--ai-small)/1.8 var(--ai-font);
     vertical-align: middle;
 }
+
+html[data-ai-reading] .doc-header {
+    padding-block: clamp(2rem, 5vw, 4rem) 1.5rem;
+    border-block-end: 1px solid var(--ai-line);
+}
+html[data-ai-reading] .doc-header .header-title {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.2;
+}
+html[data-ai-reading] .edition-route { margin-top: 1.25rem; }
+html[data-ai-reading] .edition-route ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: 1px;
+    margin: 0;
+    padding: 1px;
+    list-style: none;
+    background: var(--ai-line);
+    counter-reset: edition-route;
+}
+html[data-ai-reading] .edition-route li {
+    counter-increment: edition-route;
+    min-width: 0;
+    background: var(--ai-paper);
+}
+html[data-ai-reading] .edition-route a {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 44px;
+    padding: .45rem .75rem;
+    color: var(--ai-ink);
+    font-weight: 600;
+}
+html[data-ai-reading] .edition-route a::before {
+    content: counter(edition-route, decimal-leading-zero);
+    color: var(--ai-accent);
+    font: 600 .875rem/1 var(--ai-heading);
+}
+html[data-ai-reading] .edition-route a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: .22em;
+}
+html[data-ai-reading] .edition-route a:focus-visible {
+    outline: 2px solid var(--ai-accent);
+    outline-offset: -3px;
+}
+html[data-ai-reading] :is(#overview, #insight, #dynamics, #narrative, #watch, #more) {
+    scroll-margin-top: 6rem;
+}
+html[data-ai-reading][data-ai-page="daily"] #overview .overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    counter-reset: daily-board;
+}
+html[data-ai-reading][data-ai-page="daily"] #overview .overview-item {
+    counter-increment: daily-board;
+    padding: 1rem;
+    border: 1px solid var(--ai-line);
+    border-radius: 6px;
+    background: var(--ai-paper);
+}
+html[data-ai-reading][data-ai-page="daily"] #overview .overview-item-header::before {
+    content: counter(daily-board, decimal-leading-zero);
+    margin-inline-end: .55rem;
+    color: var(--ai-accent);
+    font: 600 1rem/1 var(--ai-heading);
+}
+html[data-ai-reading][data-ai-page="daily"] #overview .overview-item-icon { display: none; }
+html[data-ai-reading][data-ai-page="daily"] #narrative .narrative-card {
+    padding: 1rem 1.25rem;
+    border-inline-start: 3px solid var(--ai-accent);
+    background: var(--ai-paper);
+}
+html[data-ai-reading][data-ai-page="weekly"] .doc-header .header-summary:not(:empty) {
+    max-width: 680px;
+    padding-inline-start: 1rem;
+    border-inline-start: 3px solid var(--ai-accent);
+    color: var(--ai-ink);
+}
+html[data-ai-reading][data-ai-page="weekly"] :is(#overview, #insight, #dynamics, #narrative, #more) > h2 {
+    border-block-end: 1px solid var(--ai-line);
+    padding-block-end: .75rem;
+}
+html[data-ai-reading][data-ai-page="weekly"] .weekly-hotspot-details { margin-block: .65rem; }
+html[data-ai-reading][data-ai-page="weekly"] .weekly-hotspot-details > summary {
+    min-height: 44px;
+    align-content: center;
+    text-underline-offset: .2em;
+}
+html[data-ai-reading][data-ai-page="weekly"] .weekly-hotspot-event {
+    padding-inline-start: 1rem;
+    border-inline-start: 2px solid var(--ai-line);
+}
+@media (max-width: 479px) {
+    html[data-ai-reading][data-ai-page="daily"] #overview .overview-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media print {
+    html[data-ai-reading] .edition-route { display: none; }
+}
 </style>
 </head>
 <body><!-- ai-editorial-chrome:start --><header class="ai-masthead" data-ai-chrome="true"><div class="ai-masthead-inner"><a class="ai-brand" href="../../index.html"><span class="ai-brand-mark" aria-hidden="true"></span>AI 洞察</a><span class="ai-brand-description">持续追踪 AI 行业动态</span><nav class="ai-breadcrumb" aria-label="站点导航"><a href="../../index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">每周洞察</span></nav></div></header><!-- ai-editorial-chrome:end -->
@@ -2475,7 +2577,7 @@ html[data-ai-theme="editorial"] [data-ai-component="heading"] .version-badge {
   <div style="clear:both;display:block;width:100%;font-size:var(--text-sm-md,13px);color:var(--color-text-muted);margin-top:14px;margin-bottom:16px;line-height:1.8;max-width:100%;letter-spacing:0.01em;">AI 更容易试了，真正省下的是哪一步？</div>
   <p class="header-summary" data-ai-component="summary">AI 更容易试，不等于更省钱：Seedance 2.6 在大会发布时仍预告 API 开放；Qwen Code 支持工作树隔离，但合并仍需验收；MVB 自报一项保留人审的贷款运营流程从 6 小时缩至 30 分钟。试点应按通过验收的任务算成本。</p>
   <p class="header-meta" data-ai-component="meta"><span><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="4"/><line x1="8" y1="2" x2="8" y2="4"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 新闻窗口：12/13 08:00 – 12/20 08:00（北京时间）</span><span><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/></svg> 覆盖7天日报 · 4板块</span><span><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> 海外+国内</span></p>
-</header>
+<!-- ai-editorial-chrome:start --><nav class="edition-route" aria-label="周报阅读路径"><ol><li><a href="#overview">本周热点</a></li><li><a href="#insight">判断与证据</a></li><li><a href="#dynamics">本周动态</a></li><li><a href="#narrative">趋势与验证</a></li><li><a href="#more">逐日回看</a></li></ol></nav><!-- ai-editorial-chrome:end --></header>
 <section id="overview">
 <h2 class="animate-on-scroll" data-ai-component="heading-text"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> 本周热点</h2>
 <div id="top5"><div class="table-wrap animate-on-scroll">
