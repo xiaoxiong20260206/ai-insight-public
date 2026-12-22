@@ -1,6 +1,31 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-ai-theme="editorial" data-ai-page="home">
-<head>
+<head><script>
+    if (new URLSearchParams(location.search).get('view') === 'coverage') {
+        document.documentElement.dataset.compactView = 'coverage';
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelector('a[href="#report-archive"]').addEventListener('click', () => {
+            document.querySelector('.tab-nav [data-tab="daily"]')?.click();
+        });
+        for (const [selector, prefix, getLabel] of [
+            ['#daily .list-item[href*="01-daily-reports/"]', '最新日报', url => {
+                const match = url.match(/\/(\d{4})-(\d{2})-(\d{2})\.html$/);
+                return match && `${Number(match[2])} 月 ${Number(match[3])} 日`;
+            }],
+            ['#daily .weekly-report-card', '最新周报', url => url.match(/-(W\d+)\.html$/)?.[1]],
+        ]) {
+            const href = document.querySelector(selector)?.getAttribute('href');
+            const label = href && getLabel(href);
+            const shortcut = [...document.querySelectorAll('.compact-home-links a')]
+                .find(link => link.textContent.startsWith(prefix));
+            if (label && shortcut) {
+                shortcut.href = href;
+                shortcut.textContent = `${prefix} · ${label}`;
+            }
+        }
+    });
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI洞察 | 持续追踪AI行业动态</title>
@@ -3269,48 +3294,54 @@ html[data-ai-reading][data-ai-page="weekly"] .weekly-hotspot-event {
     html[data-ai-reading] .edition-route { display: none; }
 }
 </style>
-</head>
+<style id="compact-reader-20261223">
+.compact-takeaway{line-height:1.7;margin:.75rem 0;max-width:44rem;font-weight:650}
+.compact-route,.compact-home-links{display:flex;flex-wrap:wrap;gap:.3rem 1rem}
+.compact-route a,.compact-home-links a,.compact-index a,.compact-disclosure>summary{
+ display:flex;align-items:center;min-height:44px;color:var(--ai-accent,#164caa);overflow-wrap:anywhere}
+.compact-disclosure{padding:.25rem 0;border-top:1px solid var(--ai-line,#ddd);margin:.75rem 0}
+.compact-disclosure>summary{display:list-item;cursor:pointer;padding:.65rem 0}
+.compact-section{margin:1.5rem 0;min-width:0}
+.compact-section h2{margin:0 0 .45rem}
+.compact-section li{margin:.45rem 0}
+.compact-index{padding:0;list-style:none}
+.compact-index li{margin:0;border-bottom:1px solid var(--ai-line,#ddd)}
+.compact-home-links a{font-weight:650}
+.compact-home-links{margin:1rem 0 0}
+.compact-archive:target{scroll-margin-top:5rem}
+[data-ai-page=home] .compact-home-hero{padding-block:clamp(1rem,3vw,2rem);text-align:left}
+[data-ai-page=home] .compact-home-hero .header-title{margin-inline:0}
+html[data-compact-view=coverage] :is(.compact-home-hero,.tab-nav,.about-section){display:none!important}
+html[data-compact-view=coverage] .tab-panel:not(#tracking){display:none!important}
+html[data-compact-view=coverage] #tracking{display:block!important}
+.compact-back{display:none}
+html[data-compact-view=coverage] .compact-back{display:inline-flex;align-items:center;min-height:44px}
+html[data-compact-view=coverage] #tracking{margin-top:1rem}
+html[data-ai-reading] .compact-route{margin:.35rem 0 0}
+html[data-ai-reading] :is(.sidebar-collapse-btn,#collapseBtn){top:calc(54px + .5rem)!important}
+html[data-ai-page=daily] .tab-nav{display:flex;flex-wrap:wrap;justify-content:flex-start;overflow:visible}
+html[data-ai-page=daily] .tab-nav .tab-btn{flex:0 0 auto;max-width:100%;min-width:0;white-space:normal}
+html[data-ai-page=daily] .tab-nav .tab-btn .tab-label{white-space:normal;overflow:visible;text-overflow:clip;max-width:none}
+html[data-ai-page=weekly] #dynamics :is(th,td)[colspan]{text-align:left}
+html[data-ai-page=weekly] #dynamics tbody td:last-child{white-space:normal;text-align:left}
+@media(min-width:1024px){html[data-ai-reading] .compact-route{display:none}}
+@media(max-width:1023px){html[data-ai-reading] :is(.sidebar-nav,#collapseBtn){display:none!important}}
+@media(max-width:767px){
+ html[data-ai-page=weekly] #dynamics :is(table,tbody,tr,td){display:block;width:auto;min-width:0}
+ html[data-ai-page=weekly] #dynamics thead{display:none}
+ html[data-ai-page=weekly] #dynamics .table-wrap{overflow:visible;min-width:0}
+ html[data-ai-page=weekly] #dynamics tbody tr{padding:.5rem 0;border-bottom:1px solid var(--ai-line,#ddd)}
+ html[data-ai-page=weekly] #dynamics tbody td{padding:.15rem 0;border:0;overflow-wrap:anywhere}
+ html[data-ai-page=weekly] #dynamics tbody td a{display:inline-flex;align-items:center;min-height:44px}
+}
+</style></head>
 <body><!-- ai-editorial-chrome:start --><header class="ai-masthead" data-ai-chrome="true"><div class="ai-masthead-inner"><a class="ai-brand" href="index.html"><span class="ai-brand-mark" aria-hidden="true"></span>AI 洞察</a><span class="ai-brand-description">持续追踪 AI 行业动态</span><nav class="ai-breadcrumb" aria-label="站点导航"><a href="index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">内容索引</span></nav></div></header><!-- ai-editorial-chrome:end -->
     <div class="container">
         <!-- Header -->
-        <header class="header" data-ai-component="heading">
-            <div style="text-align:center; margin-bottom:16px;">
-                <img style="display:none">
-            </div>
-            <div class="header-badge" data-ai-component="meta">
-                <span>🔬</span>
-                <span>AI行业洞察</span>
-            </div>
-            <h1 class="header-title" data-ai-component="heading-text">AI洞察 · 持续追踪AI行业动态</h1>
-            <p class="header-subtitle" data-ai-component="summary">
-                系统化追踪AI行业动态，每日/每周输出调研洞察，帮助你保持对AI行业的全局视野
-            </p>
-            
-        </header>
+        <header class="header compact-home-hero" data-ai-component="heading"><h1 class="header-title" data-ai-component="heading-text">AI 洞察</h1><nav class="compact-home-links" aria-label="报告入口"><a href="01-daily-reports/2026-12/2026-12-22.html">最新日报 · 12 月 22 日</a><a href="01-daily-reports/2026-12/weekly-2026-W51.html">最新周报 · W51</a><a href="#report-archive">历史归档</a></nav></header>
         
         <!-- Stats -->
-        <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-value green">分层</div>
-                <div class="stat-label">追踪人物</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-value blue">分区</div>
-                <div class="stat-label">追踪公司</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-value purple">分级</div>
-                <div class="stat-label">信息源</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-value orange">31</div>
-                <div class="stat-label">深度调研</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-value green">277</div>
-                <div class="stat-label">已归档日报</div>
-            </div>
-        </div>
+        <nav class="compact-home-links" aria-label="其他入口"><a href="?view=coverage#tracking">覆盖与方法</a></nav>
         
         <!-- 关于AI洞察：为什么做 & 有什么特别 -->
         <div class="about-section">
@@ -3425,12 +3456,12 @@ html[data-ai-reading][data-ai-page="weekly"] .weekly-hotspot-event {
                 <div class="section-header" data-ai-component="section-heading">
                     <div class="section-icon" data-ai-component="decoration">📰</div>
                     <div>
-                        <h2 class="section-title" data-ai-component="title">AI 日报 & 周报</h2>
-                        <p class="section-desc" data-ai-component="meta">每日AI行业动态 + 每周深度汇总，覆盖大模型、AI 产品、AI 头部公司、企业转型四大领域</p>
+                        <h2 id="report-archive" class="section-title compact-archive" data-ai-component="title">历史归档</h2>
+                        
                     </div>
                 </div>
                 
-                <!--digest--><nav aria-label="洞察速览" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px;margin:16px 0;line-height:1.6"><a style="color:inherit;overflow-wrap:anywhere" href="01-daily-reports/2026-12/2026-12-22.html"><b>本周核心变化</b> · 2026-12-22<br>12-22 2026-12-22｜从生成到办事，按任务验；12-21 北京时间 12 月 20 日 08:00—2</a><a style="color:inherit;overflow-wrap:anywhere" href="01-daily-reports/2026-12/2026-12-22.html"><b>持续追踪</b> · 2026-12-22<br>分别用订阅与非订阅账号核对模型菜单、首轮通过率和高峰等待。</a><a style="color:inherit;overflow-wrap:anywhere" href="01-daily-reports/2026-12/weekly-2026-W51.html"><b>重要判断</b> · 2026-W51<br>相比只验证入口可用，本期证据把试点顺序推进到验证执行隔离、人工接管和输出验收。</a></nav><!--/digest--><!-- 周报入口（最新一期） -->
+                <!--digest--><!--/digest--><!-- 周报入口（最新一期） -->
                 <a href="01-daily-reports/2026-12/weekly-2026-W51.html" target="_blank" class="weekly-report-card" data-week-start="2026-12-14" data-ai-component="story">
                     <div class="wrc-icon" data-ai-component="decoration">📊</div>
                     <div class="wrc-content">
@@ -4382,7 +4413,7 @@ html[data-ai-reading][data-ai-page="weekly"] .weekly-hotspot-event {
         
         
         <article id="tracking" class="tab-panel" data-tracking-sha256="9624087d1ba2ebc4294f7a2559997c969ad3fd22515f12463caae80923e58182">
-<h2 class="section-title" data-ai-component="title">追踪体系 · 知识与检索联动</h2>
+<a class="compact-back" href="index.html">← 返回 AI 洞察首页</a><h2 class="section-title" data-ai-component="title">覆盖与方法</h2>
 <section id="tracking-scope">
 <h3 data-ai-component="heading-text">现行调研范围：5 类对象，每类 3 层</h3>
 <p>自 2026-12-17 起执行。以下是调研分层，不是榜单或更新频率；国内／海外分别覆盖，示例不是全量名单。一条事件只归一个主栏；人物提供证据，信源区分用途，均不另占新闻栏。</p>
