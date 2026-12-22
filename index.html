@@ -3166,6 +3166,108 @@ html[data-ai-theme="editorial"] [data-ai-component="heading"] .version-badge {
     font: 500 var(--ai-small)/1.8 var(--ai-font);
     vertical-align: middle;
 }
+
+html[data-ai-reading] .doc-header {
+    padding-block: clamp(2rem, 5vw, 4rem) 1.5rem;
+    border-block-end: 1px solid var(--ai-line);
+}
+html[data-ai-reading] .doc-header .header-title {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.2;
+}
+html[data-ai-reading] .edition-route { margin-top: 1.25rem; }
+html[data-ai-reading] .edition-route ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: 1px;
+    margin: 0;
+    padding: 1px;
+    list-style: none;
+    background: var(--ai-line);
+    counter-reset: edition-route;
+}
+html[data-ai-reading] .edition-route li {
+    counter-increment: edition-route;
+    min-width: 0;
+    background: var(--ai-paper);
+}
+html[data-ai-reading] .edition-route a {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 44px;
+    padding: .45rem .75rem;
+    color: var(--ai-ink);
+    font-weight: 600;
+}
+html[data-ai-reading] .edition-route a::before {
+    content: counter(edition-route, decimal-leading-zero);
+    color: var(--ai-accent);
+    font: 600 .875rem/1 var(--ai-heading);
+}
+html[data-ai-reading] .edition-route a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: .22em;
+}
+html[data-ai-reading] .edition-route a:focus-visible {
+    outline: 2px solid var(--ai-accent);
+    outline-offset: -3px;
+}
+html[data-ai-reading] :is(#overview, #insight, #dynamics, #narrative, #watch, #more) {
+    scroll-margin-top: 6rem;
+}
+html[data-ai-reading][data-ai-page="daily"] #overview .overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    counter-reset: daily-board;
+}
+html[data-ai-reading][data-ai-page="daily"] #overview .overview-item {
+    counter-increment: daily-board;
+    padding: 1rem;
+    border: 1px solid var(--ai-line);
+    border-radius: 6px;
+    background: var(--ai-paper);
+}
+html[data-ai-reading][data-ai-page="daily"] #overview .overview-item-header::before {
+    content: counter(daily-board, decimal-leading-zero);
+    margin-inline-end: .55rem;
+    color: var(--ai-accent);
+    font: 600 1rem/1 var(--ai-heading);
+}
+html[data-ai-reading][data-ai-page="daily"] #overview .overview-item-icon { display: none; }
+html[data-ai-reading][data-ai-page="daily"] #narrative .narrative-card {
+    padding: 1rem 1.25rem;
+    border-inline-start: 3px solid var(--ai-accent);
+    background: var(--ai-paper);
+}
+html[data-ai-reading][data-ai-page="weekly"] .doc-header .header-summary:not(:empty) {
+    max-width: 680px;
+    padding-inline-start: 1rem;
+    border-inline-start: 3px solid var(--ai-accent);
+    color: var(--ai-ink);
+}
+html[data-ai-reading][data-ai-page="weekly"] :is(#overview, #insight, #dynamics, #narrative, #more) > h2 {
+    border-block-end: 1px solid var(--ai-line);
+    padding-block-end: .75rem;
+}
+html[data-ai-reading][data-ai-page="weekly"] .weekly-hotspot-details { margin-block: .65rem; }
+html[data-ai-reading][data-ai-page="weekly"] .weekly-hotspot-details > summary {
+    min-height: 44px;
+    align-content: center;
+    text-underline-offset: .2em;
+}
+html[data-ai-reading][data-ai-page="weekly"] .weekly-hotspot-event {
+    padding-inline-start: 1rem;
+    border-inline-start: 2px solid var(--ai-line);
+}
+@media (max-width: 479px) {
+    html[data-ai-reading][data-ai-page="daily"] #overview .overview-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media print {
+    html[data-ai-reading] .edition-route { display: none; }
+}
 </style>
 </head>
 <body><!-- ai-editorial-chrome:start --><header class="ai-masthead" data-ai-chrome="true"><div class="ai-masthead-inner"><a class="ai-brand" href="index.html"><span class="ai-brand-mark" aria-hidden="true"></span>AI 洞察</a><span class="ai-brand-description">持续追踪 AI 行业动态</span><nav class="ai-breadcrumb" aria-label="站点导航"><a href="index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">内容索引</span></nav></div></header><!-- ai-editorial-chrome:end -->
@@ -3428,6 +3530,7 @@ html[data-ai-theme="editorial"] [data-ai-component="heading"] .version-badge {
                         </div>
                         <span class="list-item-arrow">→</span>
                     </a>
+
 
 
 
