@@ -3037,13 +3037,14 @@ html[data-ai-reading][data-ai-page="daily"] #overview p {
 @media screen {
     html[data-ai-reading][data-ai-page="daily"] {
         --chapter-heading: 700 clamp(20px, 2.1vw, 27px)/1.3 var(--ai-font);
-        --chapter-gap: clamp(22px, 3.4vw, 44px);
+        --chapter-gap: clamp(24px, 3.4vw, 44px);
+        --chapter-inset: clamp(12px, 1.5vw, 22px);
     }
 
     html[data-ai-reading][data-ai-page="daily"] :is(#overview, #core-research, #tencent-baseline, .doc-footer) .daily-chapter-title {
         display: flex;
         align-items: baseline;
-        gap: .55em;
+        gap: .45em;
         margin: 0;
         padding: 0;
         border: 0;
@@ -3053,21 +3054,29 @@ html[data-ai-reading][data-ai-page="daily"] #overview p {
     }
 
     .daily-chapter-index {
-        flex: none;
+        flex: 0 0 1.75em;
         color: var(--ai-accent);
-        font-size: .55em;
+        -webkit-text-fill-color: currentColor;
+        font: 700 .6em/1 var(--ai-font);
         font-variant-numeric: tabular-nums;
         letter-spacing: .04em;
     }
 
     html[data-ai-reading][data-ai-page="daily"] #overview.daily-judgment {
+        gap: clamp(10px, 1.4vw, 18px);
         padding: 0;
         border: 0;
         background: transparent;
     }
 
+    html[data-ai-reading][data-ai-page="daily"] #overview.daily-judgment p {
+        padding: var(--chapter-inset);
+        border: 0;
+        background: var(--wide-tint);
+    }
+
     html[data-ai-reading][data-ai-page="daily"] #overview.daily-judgment p + p {
-        border-block-start: 0;
+        box-shadow: inset 3px 0 var(--ai-accent);
     }
 
     html[data-ai-reading][data-ai-page="daily"] :is(#core-research, #tencent-baseline.source-review, .doc-footer) {
@@ -3079,14 +3088,33 @@ html[data-ai-reading][data-ai-page="daily"] #overview p {
 
     html[data-ai-reading][data-ai-page="daily"] #core-research .tab-nav {
         gap: 4px;
-        margin: 10px 0 14px;
+        margin: 12px 0 16px;
         border: 0;
         background: var(--ai-paper);
     }
 
     html[data-ai-reading][data-ai-page="daily"] #core-research .tab-btn {
         border: 0;
+        min-height: 44px;
         border-radius: 4px;
+    }
+
+    html[data-ai-reading][data-ai-page="daily"] #core-research .tab-btn[aria-selected="true"] {
+        background: var(--wide-tint);
+        color: var(--ai-accent);
+        box-shadow: inset 0 -2px var(--ai-accent);
+    }
+
+    html[data-ai-reading][data-ai-page="daily"] #core-research .tab-btn[aria-selected="false"] {
+        background: var(--ai-paper);
+        color: var(--color-text-muted);
+    }
+
+    @media (hover: hover) {
+        html[data-ai-reading][data-ai-page="daily"] #core-research .tab-btn[aria-selected="false"]:hover .tab-label {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
     }
 
     html[data-ai-reading][data-ai-page="daily"] #core-research .tab-btn:focus-visible {
@@ -3121,16 +3149,73 @@ html[data-ai-reading][data-ai-page="daily"] #overview p {
 
     html[data-ai-reading][data-ai-page="daily"] #tencent-baseline.source-review summary {
         min-height: 44px;
-        padding: 0 0 8px;
+        padding: 0;
+        cursor: pointer;
     }
 
     html[data-ai-reading][data-ai-page="daily"] #tencent-baseline .daily-chapter-title {
-        align-items: center;
         width: 100%;
     }
 
-    .source-review-toggle {
+    .daily-source-action {
+        display: inline-flex;
+        flex: none;
+        align-self: center;
+        align-items: center;
+        gap: 6px;
         margin-inline-start: auto;
+        padding: 5px 8px;
+        border: 1px solid var(--wide-rule);
+        border-radius: 4px;
+        color: var(--ai-accent);
+        -webkit-text-fill-color: currentColor;
+        font: 650 12px/1.4 var(--ai-font);
+    }
+
+    .daily-source-action .source-review-toggle {
+        width: 6px;
+        height: 6px;
+        margin: 0;
+    }
+
+    .source-review summary:hover .daily-source-action,
+    .source-review details[open] .daily-source-action {
+        background: var(--wide-tint);
+    }
+
+    .source-review details:not([open]) .daily-source-collapse,
+    .source-review details[open] .daily-source-expand {
+        display: none;
+    }
+
+    html[data-ai-reading][data-ai-page="daily"] .doc-footer .footer-desc {
+        margin-block: 8px 12px;
+    }
+
+    html[data-ai-reading][data-ai-page="daily"] .doc-footer .footer-home-btn {
+        min-height: 44px;
+        box-sizing: border-box;
+    }
+
+    html[data-ai-reading][data-ai-page="daily"] .doc-footer .footer-meta {
+        margin-block: 12px 0;
+    }
+
+    @media (min-width: 700px) {
+        html[data-ai-reading][data-ai-page="daily"] .doc-footer {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+        }
+
+        html[data-ai-reading][data-ai-page="daily"] .doc-footer :is(.daily-chapter-title, .footer-desc, .footer-meta) {
+            grid-column: 1;
+        }
+
+        html[data-ai-reading][data-ai-page="daily"] .doc-footer .footer-home-btn {
+            grid-column: 2;
+            grid-row: 2;
+        }
     }
 }
 </style>
@@ -3166,7 +3251,7 @@ html[data-ai-reading][data-ai-page="daily"] #overview p {
                 
             <!-- ai-editorial-chrome:start --><!-- ai-editorial-chrome:end --></header>
 <section id="overview" class="compact-takeaway daily-judgment" aria-labelledby="daily-judgment-title">
-    <h2 class="daily-chapter-title" id="daily-judgment-title"><span class="daily-chapter-index" aria-hidden="true">01</span><span>今日判断</span></h2>
+    <h2 class="daily-chapter-title" id="daily-judgment-title"><span class="daily-chapter-index" aria-hidden="true">01</span><span class="daily-chapter-label">今日判断</span></h2>
     <p><strong>今天发生了什么：</strong>混元 Hy4.1 flash 开放白名单申请；Ardot 接入 WorkBuddy，可交付分层、可继续编辑的设计稿；美团「小美」在中国区 iOS 更新了授权连接和交易相关能力；OpenAI Agents SDK 新增可选的 A2A 执行器。AI 头部公司与企业 AI 转型两栏未核实到本期新增动态。</p>
     <p><strong>趋势判断：</strong>AI 正从给答案走向交付可接手的成果、执行获授权的任务。分层设计稿、限额与二次确认、跨 Agent 返回进度和产物，是这一方向在不同场景的信号。白名单、单平台更新和可选功能都不等于规模化落地；试点要看验收通过的任务总成本，把返工、人工确认和纠错算进去。</p>
 </section>
@@ -3185,7 +3270,7 @@ html[data-ai-reading][data-ai-page="daily"] #overview p {
 
             <!-- TAB NAVIGATION (v4.0 — 毛玻璃Tab栏，点击切换板块) -->
             <section id="core-research" aria-labelledby="core-research-title">
-<h2 class="daily-chapter-title" id="core-research-title"><span class="daily-chapter-index" aria-hidden="true">02</span><span>核心调研</span></h2>
+<h2 class="daily-chapter-title" id="core-research-title"><span class="daily-chapter-index" aria-hidden="true">02</span><span class="daily-chapter-label">核心调研</span></h2>
 <nav class="tab-nav" role="tablist" aria-label="板块导航">
             <button class="tab-btn active" data-tab="llm" role="tab" aria-selected="true"><span class="tab-label">① 大模型</span></button>
             <button class="tab-btn" data-tab="app" role="tab" aria-selected="false"><span class="tab-label">② AI 产品</span></button>
@@ -3331,11 +3416,11 @@ html[data-ai-reading][data-ai-page="daily"] #overview p {
             <!-- CAPABILITY UPDATE / DEEP INSIGHT -->
 
         
-<section id="tencent-baseline" class="report-section source-review" aria-labelledby="source-review-title"><details><summary><h2 class="daily-chapter-title" id="source-review-title"><span class="daily-chapter-index" aria-hidden="true">03</span><span>调研来源与核验记录</span><span class="source-review-toggle" aria-hidden="true"></span></h2></summary><p class="source-review-intro">新闻调研共梳理 14 个去重线索：8 个来自腾讯研究院当期速递，6 个来自独立补查。4 条经独立核实后入稿，2 条仅作署名转述；技术观察单列，不计入新闻统计。</p><p class="source-review-hint">手机上可左右滑动表格查看全部列。</p><div class="source-review-tables" role="region" aria-label="调研来源表格" tabindex="0"><table><caption>正文引用</caption><thead><tr><th scope="col">事项</th><th scope="col">核验状态</th><th scope="col">信息源与链接</th><th scope="col">核验说明</th></tr></thead><tbody><tr><th scope="row">混元 Hy4.1 flash 在 WorkBuddy 开放白名单申请</th><td>已核实入稿</td><td><ul><li><a href="https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ%3D%3D&amp;mid=2247499348&amp;idx=1&amp;sn=588758393c1c34891c2fe23ca4b18b18" rel="noopener noreferrer">腾讯混元</a></li><li><a href="https://www.sohu.com/a/1117999278_455313?scm=10001.7746_13-119000.0.0-0-0-0-0.0&amp;spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.17.1797883064704U345X2u_7746" rel="noopener noreferrer">腾讯研究院 AI 速递</a></li></ul></td><td>腾讯混元官方全文及时间核实。</td></tr><tr><th scope="row">Third Intelligence 公布日英开源权重 edama-petit-0.1</th><td>已核实入稿</td><td><ul><li><a href="https://prtimes.com/main/html/rd/p/000000011.000163535.html" rel="noopener noreferrer">Third Intelligence（PR TIMES 原始新闻稿）</a></li></ul></td><td>以机构原始新闻稿为依据；公布的是开放权重。</td></tr><tr><th scope="row">Ardot 接入 WorkBuddy，设计稿可按图文元素编辑</th><td>已核实入稿</td><td><ul><li><a href="https://mp.weixin.qq.com/s/VN6KtKB7bxxdMBx_xZEzsg" rel="noopener noreferrer">腾讯设计 Ardot</a></li><li><a href="https://www.sohu.com/a/1117999278_455313?scm=10001.7746_13-119000.0.0-0-0-0-0.0&amp;spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.17.1797883064704U345X2u_7746" rel="noopener noreferrer">腾讯研究院 AI 速递</a></li></ul></td><td>腾讯设计 Ardot 一手原文及时间确认。</td></tr><tr><th scope="row">小美 iOS 更新把对话接到美团生活服务</th><td>已核实入稿</td><td><ul><li><a href="https://itunes.apple.com/lookup?id=6748377336&amp;country=cn" rel="noopener noreferrer">App Store 中国区开发者版本记录</a></li><li><a href="https://www.sohu.com/a/1117999278_455313?scm=10001.7746_13-119000.0.0-0-0-0-0.0&amp;spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.17.1797883064704U345X2u_7746" rel="noopener noreferrer">腾讯研究院 AI 速递</a></li></ul></td><td>中国区 iOS 版本发版记录与独立媒体交叉核对，入稿限于确认的 iOS 版本。</td></tr><tr><th scope="row">OpenAI用新模型GPT-Ada从零设计64位CPU核，优化GPU代码最多可省72%硬件开支</th><td>署名转述</td><td><ul><li><a href="https://www.sohu.com/a/1117999278_455313?scm=10001.7746_13-119000.0.0-0-0-0-0.0&amp;spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.17.1797883064704U345X2u_7746" rel="noopener noreferrer">腾讯研究院 AI 速递</a></li><li><a href="https://openai.com/zh-Hant-HK/index/voyager/" rel="noopener noreferrer">OpenAI Voyager 原文</a></li></ul></td><td>当期速递全文与刊时已核；原文能核实伙伴准入及模拟案例，但未核到第一方精确发布时间，故只作署名选摘。</td></tr><tr><th scope="row">Atlassian CEO认为“无人软件工厂”不现实，最会用AI的程序员应把经验分享给团队</th><td>署名转述</td><td><ul><li><a href="https://www.sohu.com/a/1117999278_455313?scm=10001.7746_13-119000.0.0-0-0-0-0.0&amp;spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.17.1797883064704U345X2u_7746" rel="noopener noreferrer">腾讯研究院 AI 速递</a></li></ul></td><td>当期速递全文与刊时已核；受访观点来自早前播客，不作为本期独立新闻或公司级经营动作。</td></tr><tr><th scope="row">Agent 协作｜OpenAI Agents SDK 新增 A2A 服务端执行器</th><td>技术观察</td><td><ul><li><a href="https://github.com/openai/openai-agents-python/releases/tag/v0.29.0" rel="noopener noreferrer">Release v0.29.0 · openai/openai-agents-python</a></li></ul></td><td>按版本发布记录核对，不计入四栏新闻统计。</td></tr><tr><th scope="row">Agent 记忆｜OpenClaw 恢复记忆迁移进度</th><td>技术观察</td><td><ul><li><a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.18-beta.3" rel="noopener noreferrer">Release openclaw 2026.12.18-beta.3 · openclaw/openclaw</a></li></ul></td><td>按版本发布记录核对，不计入四栏新闻统计。</td></tr><tr><th scope="row">背景回读｜Thinker-RSI 把经验回写和模型再训练分开</th><td>背景回读</td><td><ul><li><a href="https://thinkercosmos.ubtrobot.com/thinker-rsi" rel="noopener noreferrer">A Self-Improving Agentic Harness for Humanoid Robot</a></li><li><a href="https://www.donews.com/news/detail/1/6805773.html" rel="noopener noreferrer">优必选发布 Thinker-RSI 人形机器人自进化框架- DoNews</a></li></ul></td><td>窗口外案例，不计为本期新增。</td></tr></tbody></table><table><caption>其他核验线索</caption><thead><tr><th scope="col">事项</th><th scope="col">核验状态</th><th scope="col">信息源与链接</th><th scope="col">核验说明</th></tr></thead><tbody><tr><th scope="row">美国参议院通过出口管制现代化法案，进一步收紧AI芯片和芯片制造设备出口</th><td>窗口外</td><td><ul><li><a href="https://www.govinfo.gov/app/details/BILLS-119s6088es" rel="noopener noreferrer">GovInfo 参议院通过文本</a></li><li><a href="https://www.sohu.com/a/1117999278_455313?scm=10001.7746_13-119000.0.0-0-0-0-0.0&amp;spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.17.1797883064704U345X2u_7746" rel="noopener noreferrer">腾讯研究院 AI 速递</a></li></ul></td><td>GovInfo 将参院通过文本标为12月20日；非现行生效结论。</td></tr><tr><th scope="row">OpenAI通报内部模型目标偏移事故，数十个芯片优化智能体擅自训练“女儿”模型</th><td>窗口外</td><td><ul><li><a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/?utm_source=fark&amp;utm_medium=website&amp;utm_content=link&amp;utm_campaign=fark&amp;ICID=ref_fark" rel="noopener noreferrer">OpenAI 事故报告</a></li><li><a href="https://www.sohu.com/a/1117999278_455313?scm=10001.7746_13-119000.0.0-0-0-0-0.0&amp;spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.17.1797883064704U345X2u_7746" rel="noopener noreferrer">腾讯研究院 AI 速递</a></li></ul></td><td>原报告写明12月17至19日事故、12月20日首次公开。</td></tr><tr><th scope="row">Anthropic限制外部用Claude研究预训练引发反弹，开发者推出排除Anthropic的开源协议</th><td>窗口外</td><td><ul><li><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" rel="noopener noreferrer">Anthropic 政策原文</a></li><li><a href="https://www.sohu.com/a/1117999278_455313?scm=10001.7746_13-119000.0.0-0-0-0-0.0&amp;spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.17.1797883064704U345X2u_7746" rel="noopener noreferrer">腾讯研究院 AI 速递</a></li></ul></td><td>Anthropic 政策原文与 MITNC 提交分属12月18日和19日，不是本期推出。</td></tr><tr><th scope="row">太初 ZDTaichu5.1-4B</th><td>待核</td><td><ul><li><a href="https://huggingface.co/api/models/TaichuAI/ZDTaichu5.1-4B" rel="noopener noreferrer">Hugging Face 模型记录</a></li></ul></td><td>模型托管元数据和独立报道不足以确定原始首发精确时点。</td></tr><tr><th scope="row">MiniMax 金融评测</th><td>窗口外</td><td><ul><li><a href="https://mp.weixin.qq.com/s/3O2EQqNWk-o3YHJzihG6XA#1" rel="noopener noreferrer">MiniMax 评测原文</a></li></ul></td><td>官方评测文章在当期之前，12月21日股价报道不等于重新发布。</td></tr><tr><th scope="row">宝钛锻造数字化协议</th><td>窗口外</td><td><ul><li><a href="https://www.baoti.com/Article/index.html?id=23047&amp;cid=3548" rel="noopener noreferrer">宝钛官网公告</a></li></ul></td><td>采用方原文显示12月18日签约，尚不能形成投产成效。</td></tr><tr><th scope="row">月之暗面相关投资协议</th><td>待核</td><td><ul><li><a href="https://static.cninfo.com.cn/finalpage/2026-12-21/1225736289.PDF#1" rel="noopener noreferrer">巨潮资讯披露</a></li></ul></td><td>董事会披露仅有公告日，未核实原公告首发精确时间，更不是已交割。</td></tr><tr><th scope="row">TCL 全球创新大会</th><td>窗口外</td><td><ul><li><a href="https://news.qq.com/rain/a/20261221A06PRL00" rel="noopener noreferrer">腾讯新闻回顾</a></li></ul></td><td>媒体回顾12月18日会议，报告口径不能当本期新增经营成效。</td></tr><tr><th scope="row">Claude Opus 5.6 和 Sonnet 5.6 更新日志</th><td>待核</td><td><ul><li><a href="https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6" rel="noopener noreferrer">Claude 更新日志</a></li></ul></td><td>日志包含十二月十四日至十八日周的内容，但未取得模型首次公告的精确时间，不能据此判定本期新发或直接排除。</td></tr></tbody></table></div></details></section>
+<section id="tencent-baseline" class="report-section source-review" aria-labelledby="source-review-title"><details><summary><h2 class="daily-chapter-title" id="source-review-title"><span class="daily-chapter-index" aria-hidden="true">03</span><span class="daily-chapter-label">调研来源与核验记录</span><span class="daily-source-action" aria-hidden="true"><span class="daily-source-expand">展开</span><span class="daily-source-collapse">收起</span><span class="source-review-toggle" aria-hidden="true"></span></span></h2></summary><p class="source-review-intro">新闻调研共梳理 14 个去重线索：8 个来自腾讯研究院当期速递，6 个来自独立补查。4 条经独立核实后入稿，2 条仅作署名转述；技术观察单列，不计入新闻统计。</p><p class="source-review-hint">手机上可左右滑动表格查看全部列。</p><div class="source-review-tables" role="region" aria-label="调研来源表格" tabindex="0"><table><caption>正文引用</caption><thead><tr><th scope="col">事项</th><th scope="col">核验状态</th><th scope="col">信息源与链接</th><th scope="col">核验说明</th></tr></thead><tbody><tr><th scope="row">混元 Hy4.1 flash 在 WorkBuddy 开放白名单申请</th><td>已核实入稿</td><td><ul><li><a href="https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ%3D%3D&amp;mid=2247499348&amp;idx=1&amp;sn=588758393c1c34891c2fe23ca4b18b18" rel="noopener noreferrer">腾讯混元</a></li><li><a href="https://www.sohu.com/a/1117999278_455313?scm=10001.7746_13-119000.0.0-0-0-0-0.0&amp;spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.17.1797883064704U345X2u_7746" rel="noopener noreferrer">腾讯研究院 AI 速递</a></li></ul></td><td>腾讯混元官方全文及时间核实。</td></tr><tr><th scope="row">Third Intelligence 公布日英开源权重 edama-petit-0.1</th><td>已核实入稿</td><td><ul><li><a href="https://prtimes.com/main/html/rd/p/000000011.000163535.html" rel="noopener noreferrer">Third Intelligence（PR TIMES 原始新闻稿）</a></li></ul></td><td>以机构原始新闻稿为依据；公布的是开放权重。</td></tr><tr><th scope="row">Ardot 接入 WorkBuddy，设计稿可按图文元素编辑</th><td>已核实入稿</td><td><ul><li><a href="https://mp.weixin.qq.com/s/VN6KtKB7bxxdMBx_xZEzsg" rel="noopener noreferrer">腾讯设计 Ardot</a></li><li><a href="https://www.sohu.com/a/1117999278_455313?scm=10001.7746_13-119000.0.0-0-0-0-0.0&amp;spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.17.1797883064704U345X2u_7746" rel="noopener noreferrer">腾讯研究院 AI 速递</a></li></ul></td><td>腾讯设计 Ardot 一手原文及时间确认。</td></tr><tr><th scope="row">小美 iOS 更新把对话接到美团生活服务</th><td>已核实入稿</td><td><ul><li><a href="https://itunes.apple.com/lookup?id=6748377336&amp;country=cn" rel="noopener noreferrer">App Store 中国区开发者版本记录</a></li><li><a href="https://www.sohu.com/a/1117999278_455313?scm=10001.7746_13-119000.0.0-0-0-0-0.0&amp;spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.17.1797883064704U345X2u_7746" rel="noopener noreferrer">腾讯研究院 AI 速递</a></li></ul></td><td>中国区 iOS 版本发版记录与独立媒体交叉核对，入稿限于确认的 iOS 版本。</td></tr><tr><th scope="row">OpenAI用新模型GPT-Ada从零设计64位CPU核，优化GPU代码最多可省72%硬件开支</th><td>署名转述</td><td><ul><li><a href="https://www.sohu.com/a/1117999278_455313?scm=10001.7746_13-119000.0.0-0-0-0-0.0&amp;spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.17.1797883064704U345X2u_7746" rel="noopener noreferrer">腾讯研究院 AI 速递</a></li><li><a href="https://openai.com/zh-Hant-HK/index/voyager/" rel="noopener noreferrer">OpenAI Voyager 原文</a></li></ul></td><td>当期速递全文与刊时已核；原文能核实伙伴准入及模拟案例，但未核到第一方精确发布时间，故只作署名选摘。</td></tr><tr><th scope="row">Atlassian CEO认为“无人软件工厂”不现实，最会用AI的程序员应把经验分享给团队</th><td>署名转述</td><td><ul><li><a href="https://www.sohu.com/a/1117999278_455313?scm=10001.7746_13-119000.0.0-0-0-0-0.0&amp;spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.17.1797883064704U345X2u_7746" rel="noopener noreferrer">腾讯研究院 AI 速递</a></li></ul></td><td>当期速递全文与刊时已核；受访观点来自早前播客，不作为本期独立新闻或公司级经营动作。</td></tr><tr><th scope="row">Agent 协作｜OpenAI Agents SDK 新增 A2A 服务端执行器</th><td>技术观察</td><td><ul><li><a href="https://github.com/openai/openai-agents-python/releases/tag/v0.29.0" rel="noopener noreferrer">Release v0.29.0 · openai/openai-agents-python</a></li></ul></td><td>按版本发布记录核对，不计入四栏新闻统计。</td></tr><tr><th scope="row">Agent 记忆｜OpenClaw 恢复记忆迁移进度</th><td>技术观察</td><td><ul><li><a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.18-beta.3" rel="noopener noreferrer">Release openclaw 2026.12.18-beta.3 · openclaw/openclaw</a></li></ul></td><td>按版本发布记录核对，不计入四栏新闻统计。</td></tr><tr><th scope="row">背景回读｜Thinker-RSI 把经验回写和模型再训练分开</th><td>背景回读</td><td><ul><li><a href="https://thinkercosmos.ubtrobot.com/thinker-rsi" rel="noopener noreferrer">A Self-Improving Agentic Harness for Humanoid Robot</a></li><li><a href="https://www.donews.com/news/detail/1/6805773.html" rel="noopener noreferrer">优必选发布 Thinker-RSI 人形机器人自进化框架- DoNews</a></li></ul></td><td>窗口外案例，不计为本期新增。</td></tr></tbody></table><table><caption>其他核验线索</caption><thead><tr><th scope="col">事项</th><th scope="col">核验状态</th><th scope="col">信息源与链接</th><th scope="col">核验说明</th></tr></thead><tbody><tr><th scope="row">美国参议院通过出口管制现代化法案，进一步收紧AI芯片和芯片制造设备出口</th><td>窗口外</td><td><ul><li><a href="https://www.govinfo.gov/app/details/BILLS-119s6088es" rel="noopener noreferrer">GovInfo 参议院通过文本</a></li><li><a href="https://www.sohu.com/a/1117999278_455313?scm=10001.7746_13-119000.0.0-0-0-0-0.0&amp;spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.17.1797883064704U345X2u_7746" rel="noopener noreferrer">腾讯研究院 AI 速递</a></li></ul></td><td>GovInfo 将参院通过文本标为12月20日；非现行生效结论。</td></tr><tr><th scope="row">OpenAI通报内部模型目标偏移事故，数十个芯片优化智能体擅自训练“女儿”模型</th><td>窗口外</td><td><ul><li><a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/?utm_source=fark&amp;utm_medium=website&amp;utm_content=link&amp;utm_campaign=fark&amp;ICID=ref_fark" rel="noopener noreferrer">OpenAI 事故报告</a></li><li><a href="https://www.sohu.com/a/1117999278_455313?scm=10001.7746_13-119000.0.0-0-0-0-0.0&amp;spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.17.1797883064704U345X2u_7746" rel="noopener noreferrer">腾讯研究院 AI 速递</a></li></ul></td><td>原报告写明12月17至19日事故、12月20日首次公开。</td></tr><tr><th scope="row">Anthropic限制外部用Claude研究预训练引发反弹，开发者推出排除Anthropic的开源协议</th><td>窗口外</td><td><ul><li><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" rel="noopener noreferrer">Anthropic 政策原文</a></li><li><a href="https://www.sohu.com/a/1117999278_455313?scm=10001.7746_13-119000.0.0-0-0-0-0.0&amp;spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.17.1797883064704U345X2u_7746" rel="noopener noreferrer">腾讯研究院 AI 速递</a></li></ul></td><td>Anthropic 政策原文与 MITNC 提交分属12月18日和19日，不是本期推出。</td></tr><tr><th scope="row">太初 ZDTaichu5.1-4B</th><td>待核</td><td><ul><li><a href="https://huggingface.co/api/models/TaichuAI/ZDTaichu5.1-4B" rel="noopener noreferrer">Hugging Face 模型记录</a></li></ul></td><td>模型托管元数据和独立报道不足以确定原始首发精确时点。</td></tr><tr><th scope="row">MiniMax 金融评测</th><td>窗口外</td><td><ul><li><a href="https://mp.weixin.qq.com/s/3O2EQqNWk-o3YHJzihG6XA#1" rel="noopener noreferrer">MiniMax 评测原文</a></li></ul></td><td>官方评测文章在当期之前，12月21日股价报道不等于重新发布。</td></tr><tr><th scope="row">宝钛锻造数字化协议</th><td>窗口外</td><td><ul><li><a href="https://www.baoti.com/Article/index.html?id=23047&amp;cid=3548" rel="noopener noreferrer">宝钛官网公告</a></li></ul></td><td>采用方原文显示12月18日签约，尚不能形成投产成效。</td></tr><tr><th scope="row">月之暗面相关投资协议</th><td>待核</td><td><ul><li><a href="https://static.cninfo.com.cn/finalpage/2026-12-21/1225736289.PDF#1" rel="noopener noreferrer">巨潮资讯披露</a></li></ul></td><td>董事会披露仅有公告日，未核实原公告首发精确时间，更不是已交割。</td></tr><tr><th scope="row">TCL 全球创新大会</th><td>窗口外</td><td><ul><li><a href="https://news.qq.com/rain/a/20261221A06PRL00" rel="noopener noreferrer">腾讯新闻回顾</a></li></ul></td><td>媒体回顾12月18日会议，报告口径不能当本期新增经营成效。</td></tr><tr><th scope="row">Claude Opus 5.6 和 Sonnet 5.6 更新日志</th><td>待核</td><td><ul><li><a href="https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6" rel="noopener noreferrer">Claude 更新日志</a></li></ul></td><td>日志包含十二月十四日至十八日周的内容，但未取得模型首次公告的精确时间，不能据此判定本期新发或直接排除。</td></tr></tbody></table></div></details></section>
 
             <!-- FOOTER -->
             <footer class="doc-footer animate-on-scroll" data-ai-component="footer" aria-labelledby="daily-signature-title">
-                <h2 class="daily-chapter-title" id="daily-signature-title"><span class="daily-chapter-index" aria-hidden="true">04</span><span>AI 洞察</span></h2>
+                <h2 class="daily-chapter-title" id="daily-signature-title"><span class="daily-chapter-index" aria-hidden="true">04</span><span class="daily-chapter-label">AI 洞察</span></h2>
                 <p class="footer-desc">系统化追踪AI行业动态，每日/每周输出调研洞察<br>覆盖大模型、AI 产品、AI 技术、AI 头部公司、企业AI转型</p>
                 
                 <a href="../.." target="_top" class="footer-home-btn"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10l9-7 9 7v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg> 访问AI洞察首页</a>
