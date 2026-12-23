@@ -3124,7 +3124,93 @@ html[data-ai-reading][data-ai-page="weekly"][data-editorial-site] :is(.header-su
     html[data-editorial-site="weekly"] .weekly-filters { display: none !important; }
     html[data-editorial-site="weekly"] [data-week-board][hidden] { display: block !important; }
 }
-</style></head>
+</style>
+<style data-paired-judgment>
+html[data-ai-reading] :is(#overview, #essence-insight) .judgment-layout {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1px;
+    width: 100%;
+    background: var(--ai-line, #ddd);
+}
+html[data-ai-reading] #essence-insight .judgment-headline {
+    margin: 0;
+    padding: 0 0 12px;
+}
+html[data-ai-reading] :is(#overview, #essence-insight) .judgment-panel {
+    min-width: 0;
+    padding: clamp(12px, 1.5vw, 22px);
+    background: var(--ai-paper, #fff);
+    color: var(--ai-ink, #222);
+    font-weight: 400;
+    line-height: 1.55;
+}
+html[data-ai-reading] :is(#overview, #essence-insight) .judgment-panel + .judgment-panel {
+    background: var(--edition-tint, var(--wide-tint, #f4f1eb));
+}
+html[data-ai-reading] :is(#overview, #essence-insight) .judgment-panel :is(h3, h4) {
+    margin: 0 0 .55rem;
+    color: inherit;
+    font-size: 1.05rem;
+}
+html[data-ai-reading][data-ai-page] :is(#overview, #essence-insight) .judgment-panel p {
+    max-width: none;
+    margin: .55em 0 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    font-weight: 400;
+    line-height: inherit;
+}
+html[data-ai-reading] :is(#overview, #essence-insight) .judgment-panel ul {
+    max-width: none;
+    margin: 0;
+    padding-inline-start: 1.2em;
+}
+html[data-ai-reading] :is(#overview, #essence-insight) .judgment-panel li {
+    margin-block: .24em;
+    overflow-wrap: anywhere;
+}
+html[data-ai-reading][data-ai-page="daily"] #overview .judgment-panel strong {
+    display: inline;
+    margin: 0;
+}
+html[data-ai-reading][data-ai-page="daily"] #overview.daily-judgment .judgment-panel p + p {
+    box-shadow: none;
+}
+@media (max-width: 599px) {
+    html[data-ai-reading][data-ai-page="daily"] #overview .judgment-panel {
+        padding: 10px 12px;
+        font-size: .9375rem;
+        line-height: 1.45;
+    }
+    html[data-ai-reading][data-ai-page="daily"] #overview .judgment-panel :is(p, li) {
+        font-size: inherit;
+    }
+    html[data-ai-reading][data-ai-page="daily"] #overview .judgment-panel h3 {
+        margin-block-end: .25rem;
+    }
+}
+@media (min-width: 900px) {
+    html[data-ai-reading] :is(#overview, #essence-insight) .judgment-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
+@media (min-width: 1100px) {
+    html[data-ai-reading][data-ai-page="weekly"][data-editorial-site] #insight:has(> #essence-insight) {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    html[data-ai-reading][data-ai-page="weekly"] #insight:has(> #essence-insight) > .weekly-judgment {
+        grid-column: span 2;
+    }
+    html[data-ai-reading][data-ai-page="weekly"] #insight:has(> #essence-insight) > .weekly-judgment:nth-last-child(-n + 2) {
+        grid-column: span 3;
+    }
+}
+</style>
+</head>
 <body><!-- ai-editorial-chrome:start --><header class="ai-masthead" data-ai-chrome="true"><div class="ai-masthead-inner"><a class="ai-brand" href="../../index.html"><span class="ai-brand-mark" aria-hidden="true"></span>AI 洞察</a><span class="ai-brand-description">持续追踪 AI 行业动态</span><nav class="ai-breadcrumb" aria-label="站点导航"><a href="../../index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">每周洞察</span></nav></div></header><!-- ai-editorial-chrome:end -->
 <a class="skip-to-content" href="#main-content">跳到主内容</a>
 <div class="layout-wrapper">
@@ -3142,7 +3228,7 @@ html[data-ai-reading][data-ai-page="weekly"][data-editorial-site] :is(.header-su
 <span id="overview"></span><span id="top5"></span>
 <section id="insight">
 <h2 class="editorial-chapter" id="chapter-insight"><span aria-hidden="true">01</span>本周判断</h2>
-<section id="essence-insight" class="compact-takeaway" style="font-weight:400"><h3>本质洞察｜提前纠错有效，前提是下游认账</h3><p><strong>本周证据：</strong></p><ul style="padding-inline-start:1.25em"><li><a href="https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access">可灵官方博客</a>：把视频方向确认提前到低清样片，先看构图和运镜，再决定是否投入成片。</li><li><a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0">QwenLM GitHub Releases</a>：把并行改动隔离到独立工作树，先看各路改动，再合并和跑回归。</li><li><a href="https://markets.ft.markitdigital.com/data/announce/detail?dockey=600-202612151630BIZWIRE_USPRX____20261215_BW844133-1">MVB Financial / Business Wire</a>：报告了一项保留人工复核的贷款运营流程；耗时改善是采用方自报，不是独立对照。</li></ul><p style="margin-block-start:.75em"><strong>原理：</strong>上游产出变快、下游的验收能力不变时，更多候选只会更快流向复核。早点拦住错误，原本要整段重做的工作才可能变成局部修改。但如果成片不保留样片构图、合并时才看见接口冲突，早期检查就只是多花了一道工序。关键变量不是有没有检查点，而是检查点发现的问题和确认的决定，能否约束下游。</p><p style="margin-block-start:.75em"><strong>迁移：</strong>视频的最小验收单位可以是镜头，编码可以是带测试的改动。两者都能先局部试错、再扩大投入；贷款运营则不同，敏感动作不能依赖事后撤销，要在授权和生效前验收。可迁移的是把纠错放在代价跃升前，不是给所有流程加同一张审核表。</p><p style="margin-block-start:.75em"><strong>何时失效：</strong>这一机制首先适用于可拆分、可回放、早期产物能代表最终交付的任务。如果生成仍是主要耗时，错误少且易恢复，单纯加速生成也可能胜过多加一道检查。这些案例提供了试点假设，不能证明行业瓶颈普遍转移；目前对机制有初步信心，对改善幅度不作估计。</p><p style="margin-block-start:.75em"><strong>怎么验证：</strong>下一轮，用同一组高频任务、相同质量线和复核人，对比「只加速生成」与「加速并前置验收」。分别记录发现问题的阶段、复核排队、返工时间和每件合格交付的总耗时。预期先看到错误更早被拦下、后段返工下降，再看到总耗时下降。若只看到早期检查变多，但后段返工、排队或每件合格交付耗时没降，就下调判断，不扩大试点。</p></section><article class="weekly-judgment animate-on-scroll">
+<section id="essence-insight" class="compact-takeaway" style="font-weight:400"><h3 class="judgment-headline">本质洞察｜提前纠错有效，前提是结果能约束下游</h3><div class="judgment-layout"><div class="judgment-panel"><h4>本周证据</h4><ul style="padding-inline-start:1.25em"><li><a href="https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access">可灵官方博客</a>：把视频方向确认提前到低清样片，先看构图和运镜，再决定是否投入成片。</li><li><a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0">QwenLM GitHub Releases</a>：把并行改动隔离到独立工作树，先看各路改动，再合并和跑回归。</li><li><a href="https://markets.ft.markitdigital.com/data/announce/detail?dockey=600-202612151630BIZWIRE_USPRX____20261215_BW844133-1">MVB Financial / Business Wire</a>：报告了一项保留人工复核的贷款运营流程；耗时改善是采用方自报，不是独立对照。</li></ul><p><strong>迁移：</strong>视频按镜头试错，编码按可测改动试错；贷款等敏感动作则需要在授权和生效前验收，不能依赖事后撤销。</p></div><div class="judgment-panel"><h4>提前纠错什么时候有用</h4><p><strong>原理：</strong>上游产出更快，复核能力不变，候选只会更快堆到下游。提前检查只有在样片选定的构图能带进成片、局部改动能在合并前暴露问题时，才可能减少整段返工。</p><p><strong>何时失效：</strong>如果早期产物不能代表最终交付，或错误少、容易恢复而生成才最耗时，多一道检查未必划算。三个案例只支持试点，不证明普遍提效。</p><p><strong>怎么验证：</strong>用同一批任务、质量线和复核人，对比「只加速生成」和「加速并前置验收」。记录发现问题的阶段、复核排队、返工和每件合格交付总耗时；总耗时不降，就不扩大试点。</p></div></div></section><article class="weekly-judgment animate-on-scroll">
   <h3 data-ai-component="heading-text">模型发布不等于生产可用</h3>
   <p>Seedance 大会时仍预告 API，审阅时方舟教程已列出主版可调用，首开时间未核实。入口开放只跨过第一关，生产还需要在配额内稳定完成并从失败中恢复。用目标账号压测一组可回放分镜；若排队、重试吃掉创作节省，就保留手工试作，不把它排进正式产线。</p>
   <div class="insight-trend" style="margin-top:10px;font-size:var(--text-sm,12px);color:var(--color-text-muted);"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> <a href="https://www1.xinhuanet.com/tech/20261216/7e9247ce38114fc1bdc0d2569e20eefe/c.html" target="_blank" style="color:var(--color-primary);">Seedance 发布报道</a> · <a href="https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6?lang=zh" target="_blank" style="color:var(--color-primary);">火山方舟系列教程（审阅时的开放说明）</a></div>
