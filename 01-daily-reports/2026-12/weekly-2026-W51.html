@@ -2632,7 +2632,229 @@ html[data-ai-reading] .tab-nav .tab-btn { min-height:44px; }
 html[data-ai-reading] .tab-nav .tab-btn:is(:focus-visible,.active) {
     color:var(--ai-accent); background:var(--ai-surface,#fff);
 }
-</style></head>
+</style><style id="home-weekly-chapter-layout">
+html[data-ai-page]:has(#home-weekly-chapter-layout) {
+    --edition-gap: clamp(28px, 4vw, 56px);
+    --edition-inset: clamp(12px, 2vw, 24px);
+    --edition-rule: color-mix(in srgb, var(--ai-ink) 18%, var(--ai-paper));
+    --edition-tint: color-mix(in srgb, var(--ai-accent) 7%, var(--ai-paper));
+}
+
+html[data-ai-theme="editorial"] [data-edition-chapter] {
+    display: flex;
+    align-items: baseline;
+    gap: .55em;
+    margin: 0 0 14px;
+    padding: 0;
+    border: 0;
+    color: var(--ai-ink);
+    font: 750 clamp(22px, 2.25vw, 30px)/1.3 var(--ai-font);
+    text-align: start;
+    letter-spacing: 0;
+}
+
+html[data-ai-theme="editorial"] [data-edition-chapter]::before {
+    content: attr(data-edition-chapter) / "";
+    flex: 0 0 1.7em;
+    color: var(--ai-accent);
+    -webkit-text-fill-color: currentColor;
+    font-size: .59em;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .04em;
+}
+
+html[data-ai-page="home"] .compact-home-hero:has(#latest-editions) {
+    margin-block-end: 0;
+    padding: clamp(18px, 3vw, 36px) 0 0;
+    border: 0;
+    background: transparent;
+}
+
+html[data-ai-page="home"] .compact-home-hero #latest-editions {
+    margin-block-start: clamp(20px, 3vw, 32px);
+    padding-block-start: 14px;
+    border-block-start: 1px solid var(--edition-rule);
+}
+
+html[data-ai-page="home"] nav[aria-labelledby="latest-editions"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 6px clamp(8px, 1.5vw, 16px);
+    margin: 0;
+}
+
+html[data-ai-page="home"] nav[aria-labelledby="latest-editions"] > a {
+    margin: 0;
+    line-height: 1.45;
+}
+
+html[data-ai-page="home"] .header nav[aria-labelledby="latest-editions"] > a:nth-child(-n+2) {
+    min-height: 58px;
+    padding: 10px clamp(8px, 1.5vw, 20px) !important;
+    border: 1px solid var(--edition-rule) !important;
+    border-radius: 6px !important;
+    background: var(--ai-paper) !important;
+    color: var(--ai-ink) !important;
+    font-weight: 650 !important;
+    text-wrap: balance;
+    align-self: stretch;
+}
+
+html[data-ai-page="home"] .header nav[aria-labelledby="latest-editions"] > a:first-child {
+    background: var(--edition-tint) !important;
+    border-inline-start: 3px solid var(--ai-accent) !important;
+}
+
+html[data-ai-page="home"] .header nav[aria-labelledby="latest-editions"] > a:last-child {
+    justify-self: start;
+    padding-inline: 0 !important;
+    border: 0 !important;
+    color: var(--ai-accent) !important;
+}
+
+html[data-ai-page="home"] .compact-home-hero:has(#latest-editions) ~ nav[aria-label="其他入口"] {
+    align-items: center;
+    margin-block: 0 var(--edition-gap);
+}
+
+html[data-ai-page="home"]:has(#latest-editions) nav[aria-label="其他入口"] a {
+    min-height: 44px;
+}
+
+html[data-ai-page="home"]:has(#latest-editions) nav[aria-label="其他入口"] a[style] {
+    flex-wrap: wrap;
+    gap: 0 8px !important;
+    padding: 6px 10px !important;
+    border: 1px solid var(--edition-rule) !important;
+    border-radius: 4px !important;
+    color: var(--ai-ink) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+html[data-ai-page="home"]:has(#latest-editions) nav[aria-label="其他入口"] a[style] > span:first-child {
+    display: none;
+}
+
+html[data-ai-page="home"]:has(#latest-editions) :is(.compact-home-hero, nav[aria-label="其他入口"]) a:hover {
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+}
+
+html[data-ai-page="home"] #daily > .section:has(#report-archive[data-edition-chapter]) {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+html[data-ai-page="home"] #daily .section-header:has(#report-archive[data-edition-chapter]) {
+    margin: 0 0 12px;
+    padding: 14px 0 0;
+    border: 0;
+    border-block-start: 1px solid var(--edition-rule);
+    background: transparent;
+}
+
+html[data-ai-page="home"] #daily .section-header:has([data-edition-chapter]) .section-icon {
+    display: none;
+}
+
+html[data-ai-page="weekly"] .doc-header:has(~ #insight [data-edition-chapter]) .header-summary:not(:empty) {
+    max-width: min(100%, 48rem);
+    margin-inline: 0;
+    padding: var(--edition-inset);
+    border: 0;
+    border-inline-start: 3px solid var(--ai-accent);
+    border-radius: 0;
+    background: var(--edition-tint);
+    color: var(--ai-ink);
+    text-align: start;
+}
+
+html[data-ai-page="weekly"] .doc-header:has(~ #insight [data-edition-chapter]),
+html[data-ai-page="weekly"] .content-inner > section > h2[data-edition-chapter] {
+    border-block-end: 0;
+}
+
+html[data-ai-page="weekly"] .content-inner > section:has(> [data-edition-chapter]),
+html[data-ai-page="weekly"] .doc-footer[data-edition-signature] {
+    margin: var(--edition-gap) 0 0;
+    padding: clamp(12px, 1.6vw, 20px) 0 0;
+    border: 0;
+    border-block-start: 1px solid var(--edition-rule);
+    background: transparent;
+    scroll-margin-block-start: 72px;
+}
+
+html[data-ai-page="weekly"] #insight:has([data-edition-chapter]) :is(.weekly-judgment, .compact-takeaway) {
+    margin-inline: 0;
+    max-width: 48rem;
+}
+
+html[data-ai-page="weekly"] #insight:has([data-edition-chapter]) .weekly-judgment {
+    margin-block: 0;
+    padding: 14px 0;
+    border: 0;
+    background: transparent;
+}
+
+html[data-ai-page="weekly"] #insight:has([data-edition-chapter]) .weekly-judgment + .weekly-judgment {
+    border-block-start: 1px solid var(--edition-rule);
+}
+
+html[data-ai-page="weekly"] #insight:has([data-edition-chapter]) .compact-takeaway {
+    padding: var(--edition-inset);
+    background: var(--edition-tint);
+}
+
+html[data-ai-page="weekly"] #dynamics:has([data-edition-chapter]) .report-category:first-of-type {
+    margin-block-start: 0 !important;
+    padding-block-start: 0 !important;
+    border-block-start: 0 !important;
+}
+
+html[data-ai-page="weekly"] #narrative:has([data-edition-chapter]) ul {
+    max-width: 48rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+html[data-ai-page="weekly"] #narrative:has([data-edition-chapter]) li {
+    margin: 0 0 8px;
+    padding: 10px var(--edition-inset);
+    border: 1px solid var(--edition-rule);
+    border-radius: 4px;
+}
+
+html[data-ai-page="weekly"] #more:has([data-edition-chapter]) #dailyindex {
+    margin-inline: 0;
+    padding-inline: 0;
+}
+
+html[data-ai-page="weekly"] #more:has([data-edition-chapter]) .compact-index {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    column-gap: var(--edition-inset);
+    padding: 0;
+}
+
+html[data-ai-page="weekly"] .doc-footer[data-edition-signature] {
+    text-align: start;
+}
+
+html[data-ai-page="weekly"] :is(#dynamics:has([data-edition-chapter]) summary, .doc-footer[data-edition-signature] a) {
+    min-height: 44px;
+}
+
+html[data-ai-page]:has(#home-weekly-chapter-layout) :is(a, button, summary):focus-visible {
+    outline: 2px solid var(--ai-accent);
+    outline-offset: 2px;
+}
+</style>
+</head>
 <body><!-- ai-editorial-chrome:start --><header class="ai-masthead" data-ai-chrome="true"><div class="ai-masthead-inner"><a class="ai-brand" href="../../index.html"><span class="ai-brand-mark" aria-hidden="true"></span>AI 洞察</a><span class="ai-brand-description">持续追踪 AI 行业动态</span><nav class="ai-breadcrumb" aria-label="站点导航"><a href="../../index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">每周洞察</span></nav></div></header><!-- ai-editorial-chrome:end -->
 <a class="skip-to-content" href="#main-content">跳到主内容</a>
 <div class="layout-wrapper">
@@ -2653,7 +2875,7 @@ html[data-ai-reading] .tab-nav .tab-btn:is(:focus-visible,.active) {
 <!-- ai-editorial-chrome:start --><nav class="compact-route" aria-label="报告目录"><a class="compact-link" href="#insight">本周判断</a><a class="compact-link" href="#dynamics">事件索引</a><a class="compact-link" href="#ai-tech">③ AI 技术</a><a class="compact-link" href="#narrative">接下来验证什么</a><a class="compact-link" href="#more">逐日回看</a></nav><!-- ai-editorial-chrome:end --></header>
 <span id="overview"></span><span id="top5"></span>
 <section id="insight">
-<h2 class="animate-on-scroll" data-ai-component="heading-text">本周判断</h2>
+<h2 class="animate-on-scroll" data-ai-component="heading-text" data-edition-chapter="01">本周判断</h2>
 <article class="weekly-judgment animate-on-scroll">
   <h3 data-ai-component="heading-text">模型发布不等于生产可用</h3>
   <p>Seedance 大会发布时预告接口近期上线。排期前应确认实际调用入口、可用账号、配额与失败恢复，不能用新闻标题推导生产可用性。</p>
@@ -2681,7 +2903,7 @@ html[data-ai-reading] .tab-nav .tab-btn:is(:focus-visible,.active) {
 </article>
 
 <p class="compact-takeaway">用同一条任务链做前后对照：生成更快不算赢，要看选片、合并和异常复核有没有吃掉节省的时间。</p></section><span id="linkinsight"></span><span id="review"></span>
-<section id="dynamics"><h2 data-ai-component="heading-text">事件索引</h2><section id="llm" style="--section-color:var(--color-success);margin-top:40px;padding-top:32px;border-top:2px solid color-mix(in srgb,#059669 15%,var(--color-border-light));" class="report-category">
+<section id="dynamics"><h2 data-ai-component="heading-text" data-edition-chapter="02">事件索引</h2><section id="llm" style="--section-color:var(--color-success);margin-top:40px;padding-top:32px;border-top:2px solid color-mix(in srgb,#059669 15%,var(--color-border-light));" class="report-category">
 <h3 class="report-category-title">① 大模型</h3>
 
 <p class="report-category-note">区分发布、接口开放与实际评测；报道中的能力不等于端到端表现。</p>
@@ -2710,12 +2932,12 @@ html[data-ai-reading] .tab-nav .tab-btn:is(:focus-visible,.active) {
 <article class="report-entry"><h4 class="report-entry-title">MVB 自报一项贷款运营流程耗时从 6 小时降到 30 分钟</h4><p class="report-entry-note">原文：<a href="https://markets.ft.markitdigital.com/data/announce/detail?dockey=600-202612151630BIZWIRE_USPRX____20261215_BW844133-1" target="_blank" style="color:var(--color-primary);">MVB Financial / Business Wire</a></p></article><article class="report-entry"><h4 class="report-entry-title">摩根大通为财富顾问推出多智能体平台，未见同口径业务成效</h4><p class="report-entry-note">原文：<a href="https://enterprise.yesky.com/20/390520.shtml" target="_blank" style="color:var(--color-primary);">天极网</a></p></article><article class="report-entry"><h4 class="report-entry-title">中信证券披露已上线超 60 个高价值岗位数字员工，未披露单岗位成效</h4><p class="report-entry-note">原文：<a href="https://mp.weixin.qq.com/s?__biz=MzI2NzAxNDM4Mg%3D%3D&mid=2247535930&idx=1&sn=af4c836204121c678da8c49807d89799" target="_blank" style="color:var(--color-primary);">中信证券</a></p></article><article class="report-entry"><h4 class="report-entry-title">邮储银行披露邮智 V2.0 及手机银行等场景应用</h4><p class="report-entry-note">原文：<a href="https://mp.weixin.qq.com/s?__biz=MzI1NDIzMDY3OA%3D%3D&mid=2247598584&idx=1&sn=d1f4391d634d94abff450f39497a74a7" target="_blank" style="color:var(--color-primary);">邮储银行</a></p></article>
 
 </section></section>
-<section id="narrative" class="compact-section"><h2>接下来验证什么</h2><ul><li><strong>视频：</strong>方舟教程在审阅时已列 2.6 主版可调用，Flash 待开放；首开时间未核实。同组分镜的合格成片耗时和高清重做次数若都不降，就下调提效判断。</li><li><strong>Agent：</strong>用同批可回放任务比较成功率、人工接管、回滚和合并返工；只有生成环节变快，不扩大放权。</li><li><strong>企业采用：</strong>具名投产和同口径的样本、质量、异常率及人审耗时，才足以改变采用和可复制性判断。</li></ul></section><span id="watchlist"></span>
-<section id="more"><h2 data-ai-component="heading-text">了解更多</h2><section id="dailyindex">
+<section id="narrative" class="compact-section"><h2 data-edition-chapter="03">接下来验证什么</h2><ul><li><strong>视频：</strong>方舟教程在审阅时已列 2.6 主版可调用，Flash 待开放；首开时间未核实。同组分镜的合格成片耗时和高清重做次数若都不降，就下调提效判断。</li><li><strong>Agent：</strong>用同批可回放任务比较成功率、人工接管、回滚和合并返工；只有生成环节变快，不扩大放权。</li><li><strong>企业采用：</strong>具名投产和同口径的样本、质量、异常率及人审耗时，才足以改变采用和可复制性判断。</li></ul></section><span id="watchlist"></span>
+<section id="more"><h2 data-ai-component="heading-text" data-edition-chapter="04">了解更多</h2><section id="dailyindex">
 <h3 data-ai-component="heading-text"><svg class="meta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y2="4" x2="16" y2="1"/><line x1="8" y2="4" x2="8" y2="1"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 日报索引</h3>
 <ul class="compact-index"><li><a href="../../01-daily-reports/2026-12/2026-12-14.html">2026-12-14 · <span style="font-weight:400;font-size:var(--text-xs,10px);opacity:.8;">周一</span></a></li><li><a href="../../01-daily-reports/2026-12/2026-12-15.html">2026-12-15 · <span style="font-weight:400;font-size:var(--text-xs,10px);opacity:.8;">周二</span></a></li><li><a href="../../01-daily-reports/2026-12/2026-12-16.html">2026-12-16 · <span style="font-weight:400;font-size:var(--text-xs,10px);opacity:.8;">周三</span></a></li><li><a href="../../01-daily-reports/2026-12/2026-12-17.html">2026-12-17 · <span style="font-weight:400;font-size:var(--text-xs,10px);opacity:.8;">周四</span></a></li><li><a href="../../01-daily-reports/2026-12/2026-12-18.html">2026-12-18 · <span style="font-weight:400;font-size:var(--text-xs,10px);opacity:.8;">周五</span></a></li><li><a href="../../01-daily-reports/2026-12/2026-12-19.html">2026-12-19 · <span style="font-weight:400;font-size:var(--text-xs,10px);opacity:.8;">周六</span></a></li><li><a href="../../01-daily-reports/2026-12/2026-12-20.html">2026-12-20 · <span style="font-weight:400;font-size:var(--text-xs,10px);opacity:.8;">周日</span></a></li></ul>
 </section><p>腾讯研究院基准未取得：2026-12-19、2026-12-20、本周关键词 Top50 完整原刊。未取得不等于未发布。</p></section>
-<footer class="doc-footer animate-on-scroll" data-ai-component="footer">
+<footer class="doc-footer animate-on-scroll" data-ai-component="footer" data-edition-signature="">
                 <div class="footer-brand">AI洞察</div>
                 <p class="footer-desc">系统化追踪AI行业动态，每日/每周输出调研洞察<br>覆盖大模型、AI 产品、AI 技术、AI 头部公司、企业AI转型</p>
                 <div class="footer-divider"></div>

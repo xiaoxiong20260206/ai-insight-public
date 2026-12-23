@@ -3334,11 +3334,234 @@ html[data-ai-page=weekly] #dynamics tbody td:last-child{white-space:normal;text-
  html[data-ai-page=weekly] #dynamics tbody td{padding:.15rem 0;border:0;overflow-wrap:anywhere}
  html[data-ai-page=weekly] #dynamics tbody td a{display:inline-flex;align-items:center;min-height:44px}
 }
-</style></head>
+</style><style id="home-weekly-chapter-layout">
+html[data-ai-page]:has(#home-weekly-chapter-layout) {
+    --edition-gap: clamp(28px, 4vw, 56px);
+    --edition-inset: clamp(12px, 2vw, 24px);
+    --edition-rule: color-mix(in srgb, var(--ai-ink) 18%, var(--ai-paper));
+    --edition-tint: color-mix(in srgb, var(--ai-accent) 7%, var(--ai-paper));
+}
+
+html[data-ai-theme="editorial"] [data-edition-chapter] {
+    display: flex;
+    align-items: baseline;
+    gap: .55em;
+    margin: 0 0 14px;
+    padding: 0;
+    border: 0;
+    color: var(--ai-ink);
+    font: 750 clamp(22px, 2.25vw, 30px)/1.3 var(--ai-font);
+    text-align: start;
+    letter-spacing: 0;
+}
+
+html[data-ai-theme="editorial"] [data-edition-chapter]::before {
+    content: attr(data-edition-chapter) / "";
+    flex: 0 0 1.7em;
+    color: var(--ai-accent);
+    -webkit-text-fill-color: currentColor;
+    font-size: .59em;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .04em;
+}
+
+html[data-ai-page="home"] .compact-home-hero:has(#latest-editions) {
+    margin-block-end: 0;
+    padding: clamp(18px, 3vw, 36px) 0 0;
+    border: 0;
+    background: transparent;
+}
+
+html[data-ai-page="home"] .compact-home-hero #latest-editions {
+    margin-block-start: clamp(20px, 3vw, 32px);
+    padding-block-start: 14px;
+    border-block-start: 1px solid var(--edition-rule);
+}
+
+html[data-ai-page="home"] nav[aria-labelledby="latest-editions"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 6px clamp(8px, 1.5vw, 16px);
+    margin: 0;
+}
+
+html[data-ai-page="home"] nav[aria-labelledby="latest-editions"] > a {
+    margin: 0;
+    line-height: 1.45;
+}
+
+html[data-ai-page="home"] .header nav[aria-labelledby="latest-editions"] > a:nth-child(-n+2) {
+    min-height: 58px;
+    padding: 10px clamp(8px, 1.5vw, 20px) !important;
+    border: 1px solid var(--edition-rule) !important;
+    border-radius: 6px !important;
+    background: var(--ai-paper) !important;
+    color: var(--ai-ink) !important;
+    font-weight: 650 !important;
+    text-wrap: balance;
+    align-self: stretch;
+}
+
+html[data-ai-page="home"] .header nav[aria-labelledby="latest-editions"] > a:first-child {
+    background: var(--edition-tint) !important;
+    border-inline-start: 3px solid var(--ai-accent) !important;
+}
+
+html[data-ai-page="home"] .header nav[aria-labelledby="latest-editions"] > a:last-child {
+    justify-self: start;
+    padding-inline: 0 !important;
+    border: 0 !important;
+    color: var(--ai-accent) !important;
+}
+
+html[data-ai-page="home"] .compact-home-hero:has(#latest-editions) ~ nav[aria-label="其他入口"] {
+    align-items: center;
+    margin-block: 0 var(--edition-gap);
+}
+
+html[data-ai-page="home"]:has(#latest-editions) nav[aria-label="其他入口"] a {
+    min-height: 44px;
+}
+
+html[data-ai-page="home"]:has(#latest-editions) nav[aria-label="其他入口"] a[style] {
+    flex-wrap: wrap;
+    gap: 0 8px !important;
+    padding: 6px 10px !important;
+    border: 1px solid var(--edition-rule) !important;
+    border-radius: 4px !important;
+    color: var(--ai-ink) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+html[data-ai-page="home"]:has(#latest-editions) nav[aria-label="其他入口"] a[style] > span:first-child {
+    display: none;
+}
+
+html[data-ai-page="home"]:has(#latest-editions) :is(.compact-home-hero, nav[aria-label="其他入口"]) a:hover {
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+}
+
+html[data-ai-page="home"] #daily > .section:has(#report-archive[data-edition-chapter]) {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+html[data-ai-page="home"] #daily .section-header:has(#report-archive[data-edition-chapter]) {
+    margin: 0 0 12px;
+    padding: 14px 0 0;
+    border: 0;
+    border-block-start: 1px solid var(--edition-rule);
+    background: transparent;
+}
+
+html[data-ai-page="home"] #daily .section-header:has([data-edition-chapter]) .section-icon {
+    display: none;
+}
+
+html[data-ai-page="weekly"] .doc-header:has(~ #insight [data-edition-chapter]) .header-summary:not(:empty) {
+    max-width: min(100%, 48rem);
+    margin-inline: 0;
+    padding: var(--edition-inset);
+    border: 0;
+    border-inline-start: 3px solid var(--ai-accent);
+    border-radius: 0;
+    background: var(--edition-tint);
+    color: var(--ai-ink);
+    text-align: start;
+}
+
+html[data-ai-page="weekly"] .doc-header:has(~ #insight [data-edition-chapter]),
+html[data-ai-page="weekly"] .content-inner > section > h2[data-edition-chapter] {
+    border-block-end: 0;
+}
+
+html[data-ai-page="weekly"] .content-inner > section:has(> [data-edition-chapter]),
+html[data-ai-page="weekly"] .doc-footer[data-edition-signature] {
+    margin: var(--edition-gap) 0 0;
+    padding: clamp(12px, 1.6vw, 20px) 0 0;
+    border: 0;
+    border-block-start: 1px solid var(--edition-rule);
+    background: transparent;
+    scroll-margin-block-start: 72px;
+}
+
+html[data-ai-page="weekly"] #insight:has([data-edition-chapter]) :is(.weekly-judgment, .compact-takeaway) {
+    margin-inline: 0;
+    max-width: 48rem;
+}
+
+html[data-ai-page="weekly"] #insight:has([data-edition-chapter]) .weekly-judgment {
+    margin-block: 0;
+    padding: 14px 0;
+    border: 0;
+    background: transparent;
+}
+
+html[data-ai-page="weekly"] #insight:has([data-edition-chapter]) .weekly-judgment + .weekly-judgment {
+    border-block-start: 1px solid var(--edition-rule);
+}
+
+html[data-ai-page="weekly"] #insight:has([data-edition-chapter]) .compact-takeaway {
+    padding: var(--edition-inset);
+    background: var(--edition-tint);
+}
+
+html[data-ai-page="weekly"] #dynamics:has([data-edition-chapter]) .report-category:first-of-type {
+    margin-block-start: 0 !important;
+    padding-block-start: 0 !important;
+    border-block-start: 0 !important;
+}
+
+html[data-ai-page="weekly"] #narrative:has([data-edition-chapter]) ul {
+    max-width: 48rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+html[data-ai-page="weekly"] #narrative:has([data-edition-chapter]) li {
+    margin: 0 0 8px;
+    padding: 10px var(--edition-inset);
+    border: 1px solid var(--edition-rule);
+    border-radius: 4px;
+}
+
+html[data-ai-page="weekly"] #more:has([data-edition-chapter]) #dailyindex {
+    margin-inline: 0;
+    padding-inline: 0;
+}
+
+html[data-ai-page="weekly"] #more:has([data-edition-chapter]) .compact-index {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    column-gap: var(--edition-inset);
+    padding: 0;
+}
+
+html[data-ai-page="weekly"] .doc-footer[data-edition-signature] {
+    text-align: start;
+}
+
+html[data-ai-page="weekly"] :is(#dynamics:has([data-edition-chapter]) summary, .doc-footer[data-edition-signature] a) {
+    min-height: 44px;
+}
+
+html[data-ai-page]:has(#home-weekly-chapter-layout) :is(a, button, summary):focus-visible {
+    outline: 2px solid var(--ai-accent);
+    outline-offset: 2px;
+}
+</style>
+</head>
 <body><!-- ai-editorial-chrome:start --><header class="ai-masthead" data-ai-chrome="true"><div class="ai-masthead-inner"><a class="ai-brand" href="index.html"><span class="ai-brand-mark" aria-hidden="true"></span>AI 洞察</a><span class="ai-brand-description">持续追踪 AI 行业动态</span><nav class="ai-breadcrumb" aria-label="站点导航"><a href="index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">内容索引</span></nav></div></header><!-- ai-editorial-chrome:end -->
     <div class="container">
         <!-- Header -->
-        <header class="header compact-home-hero" data-ai-component="heading"><h1 class="header-title" data-ai-component="heading-text">AI 洞察</h1><nav class="compact-home-links" aria-label="报告入口"><a href="01-daily-reports/2026-12/2026-12-22.html">最新日报 · 12 月 22 日</a><a href="01-daily-reports/2026-12/weekly-2026-W51.html">最新周报 · W51</a><a href="#report-archive">历史归档</a></nav></header>
+        <header class="header compact-home-hero" data-ai-component="heading"><h1 class="header-title" data-ai-component="heading-text">AI 洞察</h1><h2 id="latest-editions" data-edition-chapter="01">最新刊期</h2>
+<nav class="compact-home-links" aria-label="报告入口" aria-labelledby="latest-editions"><a href="01-daily-reports/2026-12/2026-12-22.html">最新日报 · 12 月 22 日</a><a href="01-daily-reports/2026-12/weekly-2026-W51.html">最新周报 · W51</a><a href="#report-archive">历史归档</a></nav></header>
         
         <!-- Stats -->
         <nav class="compact-home-links" aria-label="其他入口"><a href="?view=coverage#tracking">覆盖与方法</a></nav>
@@ -3456,7 +3679,7 @@ html[data-ai-page=weekly] #dynamics tbody td:last-child{white-space:normal;text-
                 <div class="section-header" data-ai-component="section-heading">
                     <div class="section-icon" data-ai-component="decoration">📰</div>
                     <div>
-                        <h2 id="report-archive" class="section-title compact-archive" data-ai-component="title">历史归档</h2>
+                        <h2 id="report-archive" class="section-title compact-archive" data-ai-component="title" data-edition-chapter="02">历史归档</h2>
                         
                     </div>
                 </div>
