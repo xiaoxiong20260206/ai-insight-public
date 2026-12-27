@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-ai-reading="true" data-ai-theme="editorial" data-ai-page="daily">
+<html lang="zh-CN" data-ai-reading="true" data-daily-chapters="true" data-ai-theme="editorial" data-ai-page="daily">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI 日报 · 2026-12-24 | AI洞察</title>
-    <meta name="description" content="AI洞察日报 2026-12-24：大模型、AI 产品、AI 头部公司、企业AI转型">
+    <meta name="description" content="AI洞察日报 2026-12-24：大模型、AI 产品、AI 技术、AI 头部公司、企业转型">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23059669'/><text x='6' y='23' font-size='18' fill='white'>📡</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -954,7 +954,7 @@ section#industry > .doc-chapter-label { background: rgba(217,119,6,.10); color: 
 section#enterprise > .doc-chapter-label { background: rgba(225,29,72,.10); color: #E11D48; }
 
 /* ── 6. 板块区分：分隔线 + 间距 ── */
-section#llm, section#coding, section#app, section#industry, section#enterprise {
+html:not([data-daily-chapters]) :is(section#llm, section#coding, section#app, section#industry, section#enterprise) {
     margin-top: 48px ;
     padding-top: 36px ;
     border-top: 2px solid var(--color-border-light);
@@ -2588,6 +2588,51 @@ html[data-ai-theme="editorial"][data-ai-page="weekly"]:has(#reader-brief) .layou
 @media (max-width: 767px) {
     .reader-brief-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+html[data-daily-chapters] :is(.sidebar-nav, .sidebar-collapse-btn) { display: none; }
+html[data-ai-theme="editorial"][data-daily-chapters] .layout-wrapper {
+    grid-template-columns: minmax(0, 1fr);
+}
+html[data-daily-chapters] .daily-chapter {
+    min-width: 0;
+    margin-block: 1.5rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--ai-line);
+}
+html[data-daily-chapters] .daily-chapter-title {
+    margin: 0 0 .5rem;
+    color: var(--ai-ink);
+    font-size: clamp(1.125rem, 2vw, 1.375rem);
+    line-height: 1.4;
+}
+html[data-daily-chapters] .daily-chapter-title span {
+    color: var(--ai-accent);
+    font-size: .8em;
+    font-variant-numeric: tabular-nums;
+}
+html[data-daily-chapters] #reader-brief {
+    background: color-mix(in srgb, var(--ai-accent) 5%, var(--ai-paper));
+    padding: .65rem .85rem .25rem;
+}
+html[data-daily-chapters] #reader-brief > .daily-chapter-title {
+    margin-inline: -.85rem;
+}
+html[data-daily-chapters] .daily-source-tables {
+    min-width: 0;
+    overflow-x: auto;
+    overflow-wrap: anywhere;
+}
+html[data-daily-chapters] :is(.tab-btn, #data summary, #watch summary, .footer-home-btn) {
+    min-height: 44px;
+}
+html[data-daily-chapters] :is(#data, #watch) summary {
+    padding: .65rem 0;
+    cursor: pointer;
+}
+html[data-daily-chapters] :is(.tab-btn, summary, a):focus-visible {
+    outline: 2px solid var(--ai-accent);
+    outline-offset: -2px;
+}
 </style>
 </head>
 <body><!-- ai-editorial-chrome:start --><header class="ai-masthead" data-ai-chrome="true"><div class="ai-masthead-inner"><a class="ai-brand" href="../../index.html"><span class="ai-brand-mark" aria-hidden="true"></span>AI 洞察</a><span class="ai-brand-description">持续追踪 AI 行业动态</span><nav class="ai-breadcrumb" aria-label="站点导航"><a href="../../index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">AI 日报</span></nav></div></header><!-- ai-editorial-chrome:end -->
@@ -2600,11 +2645,12 @@ html[data-ai-theme="editorial"][data-ai-page="weekly"]:has(#reader-brief) .layou
         <div class="toc-section">
             <div class="toc-group-label">目录</div>
             <a href="#overview"   class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> 全文概览</a>
-            <a href="#heat"       class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 3.4 2.1 6.3 5 7.5V22h6v-4.5c2.9-1.2 5-4.1 5-7.5a8 8 0 0 0-8-8z"/><line x1="12" y1="12" x2="12" y2="18"/></svg> 热度趋势</a>
+            
             <a href="#llm" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 3.4 2.1 6.3 5 7.5V22h6v-4.5c2.9-1.2 5-4.1 5-7.5a8 8 0 0 0-8-8z"/><line x1="12" y1="12" x2="12" y2="18"/></svg> 大模型</a>
 <a href="#app" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> AI 产品</a>
+<a href="#ai-tech" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg> AI 技术</a>
 <a href="#industry" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20V8l-6 4V4l-6 4V2L2 10v10z"/></svg> AI 头部公司</a>
-<a href="#enterprise" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></svg> 企业AI转型</a>
+<a href="#enterprise" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></svg> 企业转型</a>
             <a href="#data"       class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg> 数据速览</a>
             <a href="#watch"      class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 明日关注</a>
         </div>
@@ -2625,111 +2671,22 @@ html[data-ai-theme="editorial"][data-ai-page="weekly"]:has(#reader-brief) .layou
             <header class="doc-header" data-ai-component="heading">
                 <div class="header-badge" data-ai-component="meta"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/></svg> AI INSIGHT · DAILY REPORT</div>
                 <h1 class="header-title" data-ai-component="heading-text">AI 日报 · 12 月 24 日 · 周四</h1>
+                <p class="header-meta" data-ai-component="meta">补录日报 · 原期次 2026-12-24 · 真实生成时间 2026-12-27T05:31:44+00:00</p>
                 
-                
-                <section id="reader-brief" aria-label="本期判断"><p class="reader-judgment"><strong>今天可着手测试两件事：用专用模型做结构化初筛，用代理插件在本地测试工具和钩子。</strong></p><div class="reader-brief-grid"><ul><li><span>已核实：</span>商汤模型仓提交 4B 模型权重和推理文件，支持图像定位和视频时间段定位。 <a href="https://huggingface.co/sensenova/SenseNova-Decision-4B/commit/efc962e6e61de92b199e4af9b329c1dc1ac12ccd">原文</a></li><li><span>已核实：</span>Hermes Agent v1.1.0 发布插件 SDK 测试版，可在本地测试工具和钩子。 <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0">原文</a></li></ul><p><strong>失效边界：</strong>文件提交不等于能替代人工质检，插件测试版也不证明生产可靠。扩大试点前，先对照漏检、复检成本、故障恢复和权限边界。</p></div><nav aria-label="本期阅读入口"><a href="#overview">核心调研</a><a href="#data">调研来源</a></nav></section>
+                <section id="reader-brief" aria-label="本期判断"><h2 class="daily-chapter-title" id="daily-judgment-title" data-ai-component="heading-text"><span aria-hidden="true">01</span> 今日判断</h2><p class="reader-judgment"><strong>今天可着手测试两件事：用专用模型做结构化初筛，用代理插件在本地测试工具和钩子。</strong></p><div class="reader-brief-grid"><ul><li><span>已核实：</span>商汤模型仓提交 4B 模型权重和推理文件，支持图像定位和视频时间段定位。 <a href="https://huggingface.co/sensenova/SenseNova-Decision-4B/commit/efc962e6e61de92b199e4af9b329c1dc1ac12ccd">原文</a></li><li><span>已核实：</span>Hermes Agent v1.1.0 发布插件 SDK 测试版，可在本地测试工具和钩子。 <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0">原文</a></li><li><span>已核实：</span>ProgramBench Pro 开源，以真实使用场景和独立检查点验收编程 Agent。 <a href="https://www.prnewswire.com/news-releases/einsia-ai-open-sources-programbench-pro-to-evaluate-coding-agents-ability-to-build-real-world-software-from-scratch-302974304.html">原文</a></li></ul><p><strong>失效边界：</strong>文件提交不等于能替代人工质检，插件测试版也不证明生产可靠。扩大试点前，先对照漏检、复检成本、故障恢复和权限边界。</p></div><nav aria-label="本期阅读入口"><a href="#overview">核心调研</a><a href="#data">调研来源</a></nav></section>
             </header>
 
-            <!-- COVERAGE BAR -->
-            <div class="coverage-bar animate-on-scroll">
-                <span class="label"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg> 正文条目分布</span>
-                <div class="bar">
-                    <div class="bar-overseas" style="width:67%"></div>
-                    <div class="bar-china" style="width:33%"></div>
-                </div>
-                <div class="stats">
-                    <span class="stat-overseas"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> 海外 2条</span>
-                    <span class="stat-china">🇨🇳 国内 1条</span>
-                </div>
-            </div>
-            <p id="research-limitations"><strong>研究局限：</strong>部分覆盖：国内外芯片与云、海外模型、两区应用与采用方证据有空格。八个平台做了公开索引定向检索；未取得的站内原帖、具名企业成效及厂商原始小时级时间不按已核算。无新增动态是本期入稿结论，不代表市场无动静。</p>
-
-            <!-- OVERVIEW -->
-            <section id="overview" class="report-section">
-                <div class="overview animate-on-scroll" data-ai-component="panel">
-                    <div class="overview-title" data-ai-component="title"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> 全文概览</div>
-                    <div class="overview-grid five-cols">
-                <div class="overview-item animate-on-scroll">
-                    <div class="overview-item-header"><span class="overview-item-icon">🧠</span><span class="overview-item-label">大模型</span></div>
-                    <div class="overview-item-text">先用固定标注集验证可复核的判断，不以参数量或单次时延替代全流程成本。</div>
-                </div>
-                <div class="overview-item animate-on-scroll">
-                    <div class="overview-item-header"><span class="overview-item-icon">📱</span><span class="overview-item-label">AI 产品</span></div>
-                    <div class="overview-item-text">可扩展不等于更稳定；优先验证失败能恢复，权限边界不扩大。</div>
-                </div>
-                <div class="overview-item animate-on-scroll">
-                    <div class="overview-item-header"><span class="overview-item-icon">🏭</span><span class="overview-item-label">AI 头部公司</span></div>
-                    <div class="overview-item-text">本期无新增动态。</div>
-                </div>
-                <div class="overview-item animate-on-scroll">
-                    <div class="overview-item-header"><span class="overview-item-icon">🔄</span><span class="overview-item-label">企业转型</span></div>
-                    <div class="overview-item-text">本期无新增动态。</div>
-                </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- HEAT TREND -->
-            <section id="heat" class="report-section animate-on-scroll">
-
-        <div class="heat-card">
-            <div class="heat-header">
-                <div class="heat-header-label"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 3.4 2.1 6.3 5 7.5V22h6v-4.5c2.9-1.2 5-4.1 5-7.5a8 8 0 0 0-8-8z"/><line x1="12" y1="12" x2="12" y2="18"/></svg> 热度趋势</div>
-                <div class="heat-header-title">持续观察（非行业热度统计）</div>
-            </div>
-            <div class="heat-body">
-                <table class="heat-table">
-                    <thead><tr><th>排名</th><th>话题</th><th>热度</th><th>天数</th><th>趋势</th><th>核心信号</th></tr></thead>
-                    <tbody>
-                        <tr>
-                            <td>🥇</td>
-                            <td><strong>低成本任务验收</strong></td>
-                            <td><div class="heat-bar"><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-empty"></span><span class="heat-bar-empty"></span><span class="heat-bar-empty"></span></div></td>
-                            <td>3天</td>
-                            <td><span class="heat-trend-tag stable">持续观察</span></td>
-                            <td>从混元办公白名单看到商汤可标注任务，继续比较每件总成本。</td>
-                        </tr>
-                        <tr>
-                            <td>🥈</td>
-                            <td><strong>桌面代理分发</strong></td>
-                            <td><div class="heat-bar"><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-empty"></span><span class="heat-bar-empty"></span><span class="heat-bar-empty"></span></div></td>
-                            <td>4天</td>
-                            <td><span class="heat-trend-tag rising">新增信号</span></td>
-                            <td>Hermes 从稳定性补丁扩展到插件测试接口，分渠道验收仍未闭合。</td>
-                        </tr>
-                        <tr>
-                            <td>🥉</td>
-                            <td><strong>流程故障与回退</strong></td>
-                            <td><div class="heat-bar"><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-empty"></span><span class="heat-bar-empty"></span><span class="heat-bar-empty"></span></div></td>
-                            <td>4天</td>
-                            <td><span class="heat-trend-tag stable">持续观察</span></td>
-                            <td>此前关注审核和撤权，本期两款产品仍需比较异常恢复与重复执行。</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <p></p>
-            </div>
-        </div>
-            </section>
-
-
-            <section id="narrative" class="report-section animate-on-scroll">
-                <div class="narrative-card callout callout-info">
-                    <div class="narrative-heading"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> 今日宏观叙事</div>
-                    <p class="narrative-text">当天确认的变化不是厂商接连抢发大模型，而是两类可交付变化：专用模型向用户交付结构化结果，代理平台向开发者交付可测试的扩展接口。先用一线任务比较正确率、复检和恢复，再判断这些变化是否减少了总工作量。媒体所述大额采购与机器人试点没有过独立新闻门，不能当成商业兑现。</p>
-                </div>
-            </section>
-
-            <!-- TAB NAVIGATION (v4.0 — 毛玻璃Tab栏，点击切换板块) -->
-            <nav class="tab-nav" role="tablist" aria-label="板块导航">
+            
+            <section id="overview" class="daily-chapter" aria-labelledby="core-research-title">
+                <h2 class="daily-chapter-title" id="core-research-title" data-ai-component="heading-text"><span aria-hidden="true">02</span> 核心调研</h2>
+                <p id="research-limitations"><strong>研究局限：</strong>部分覆盖：国内外芯片与云、海外模型、两区应用与采用方证据有空格。八个平台做了公开索引定向检索；未取得的站内原帖、具名企业成效及厂商原始小时级时间不按已核算。无新增动态是本期入稿结论，不代表市场无动静。</p>
+                <nav class="tab-nav" role="tablist" aria-label="板块导航">
             <button class="tab-btn active" data-tab="llm" role="tab" aria-selected="true"><span class="tab-icon" data-ai-component="decoration"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 3.4 2.1 6.3 5 7.5V22h6v-4.5c2.9-1.2 5-4.1 5-7.5a8 8 0 0 0-8-8z"/><line x1="12" y1="12" x2="12" y2="18"/></svg></span><span class="tab-label">大模型</span></button>
             <button class="tab-btn" data-tab="app" role="tab" aria-selected="false"><span class="tab-icon" data-ai-component="decoration"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span><span class="tab-label">AI 产品</span></button>
+            <button class="tab-btn" data-tab="ai-tech" role="tab" aria-selected="false"><span class="tab-icon" data-ai-component="decoration"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></span><span class="tab-label">AI 技术</span></button>
             <button class="tab-btn" data-tab="industry" role="tab" aria-selected="false"><span class="tab-icon" data-ai-component="decoration"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20V8l-6 4V4l-6 4V2L2 10v10z"/></svg></span><span class="tab-label">AI 头部公司</span></button>
-            <button class="tab-btn" data-tab="enterprise" role="tab" aria-selected="false"><span class="tab-icon" data-ai-component="decoration"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></svg></span><span class="tab-label">企业AI转型</span></button>
-            </nav>
-
-            <!-- FIVE BOARDS (wrapped in tab-panels) -->
-
+            <button class="tab-btn" data-tab="enterprise" role="tab" aria-selected="false"><span class="tab-icon" data-ai-component="decoration"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></svg></span><span class="tab-label">企业转型</span></button></nav>
+                
             <!-- ===== 大模型 ===== -->
             <article class="tab-panel active" data-tab="llm" role="tabpanel" aria-label="大模型">
             <section id="llm" class="report-section animate-on-scroll">
@@ -2738,6 +2695,7 @@ html[data-ai-theme="editorial"][data-ai-page="weekly"]:has(#reader-brief) .layou
                     <div class="board-header">
                         <span class="board-badge">1</span> 最近动态
                     </div>
+<p data-board-coverage="llm">覆盖：国内：已核实进展；海外：覆盖受限，不能判断有无变化</p>
                 <div class="sub-header">🇨🇳 国内</div>
 
                 <div class="news-item" data-ai-component="story">
@@ -2776,6 +2734,7 @@ html[data-ai-theme="editorial"][data-ai-page="weekly"]:has(#reader-brief) .layou
                     <div class="board-header">
                         <span class="board-badge">2</span> 最近动态
                     </div>
+<p data-board-coverage="app">覆盖：国内：覆盖受限，不能判断有无变化；海外：已核实进展</p>
 
                 <div class="news-item" data-source="tencent-digest" data-ai-component="story">
                     <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1118944325_455313?scm=10001.7746_13-119000.0.0-0-0-0-0.0&amp;spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.33.1798041827512Orxcje3_7746" target="_blank" rel="noopener noreferrer">Meta推出Muse网络，用户的AI助手可互相沟通，替主人约饭、约电影</a></div>
@@ -2822,17 +2781,57 @@ html[data-ai-theme="editorial"][data-ai-page="weekly"]:has(#reader-brief) .layou
             </section>
             </article>
 
+            <!-- ===== AI 技术 ===== -->
+            <article class="tab-panel" data-tab="ai-tech" role="tabpanel" aria-label="AI 技术">
+            <section id="ai-tech" class="report-section animate-on-scroll">
+                <div class="doc-chapter-label"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg> AI 技术</div>
+                <div class="board-section" data-board="ai-tech" data-ai-component="panel">
+                    <div class="board-header">
+                        <span class="board-badge">3</span> 最近动态
+                    </div>
+<p data-board-coverage="ai-tech">覆盖：国内：覆盖受限，不能判断有无变化；海外：已核实进展</p>
+                <div class="sub-header"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> 海外</div>
+
+                <div class="news-item" data-ai-component="story">
+                    <div class="news-title-row" data-ai-component="title"><span class="news-tag tag-new">NEW</span><span class="news-tag">评测</span> <a href="https://www.prnewswire.com/news-releases/einsia-ai-open-sources-programbench-pro-to-evaluate-coding-agents-ability-to-build-real-world-software-from-scratch-302974304.html" target="_blank" rel="noopener noreferrer">Einsia AI 开源 ProgramBench Pro：用场景验收编程 Agent</a></div>
+                    <div class="news-summary-compact">在 8 小时黑盒条件下重做 37 个真实软件；3756 个场景只有关联检查点全过才得分。来源披露，60 次有自测报告的运行平均自报通过率为 97.2%，独立评测平均分为 46.0；两者不是同一指标。</div>
+                    <div class="news-source">来源：<a href="https://www.prnewswire.com/news-releases/einsia-ai-open-sources-programbench-pro-to-evaluate-coding-agents-ability-to-build-real-world-software-from-scratch-302974304.html" target="_blank" rel="noopener noreferrer">Einsia AI · PR Newswire</a> · 原文发布 2026-12-23T12:30:00Z</div>
+                </div>
+                </div>
+
+
+            <div class="deep-focus-card" data-ai-component="analysis">
+                <div class="deep-focus-header" data-ai-component="analysis-heading">
+                    <div>
+                        <div class="deep-focus-label"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> 深度聚焦</div>
+                        <div class="deep-focus-title" data-ai-component="analysis-heading">把验收从 Agent 自报移到独立场景</div>
+                    </div>
+                </div>
+                <div class="deep-focus-body" data-ai-component="analysis-body">
+                    <p>保留最常用和最容易漏掉的真实业务路径，固定总时间、模型预算和初始资料，再分别跑单 Agent 和多 Agent。</p><p>只有场景内前后端检查点全过才记完成；并列记录未探索场景、人工返工及每个通过场景的总成本。</p>
+                    <div class="deep-focus-takeaway" data-ai-component="analysis-body">
+                        <div class="deep-focus-takeaway-label"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> TAKEAWAY</div>
+                        <div class="deep-focus-takeaway-text">这项评测帮助设计验收，不足以证明某模型在内部仓库也能复现排名。</div>
+                    </div>
+                    <a class="deep-focus-source" href="https://www.prnewswire.com/news-releases/einsia-ai-open-sources-programbench-pro-to-evaluate-coding-agents-ability-to-build-real-world-software-from-scratch-302974304.html" target="_blank" rel="noopener noreferrer"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.07.07l2-2a5 5 0 0 0-7.07-7.07l-1.15 1.15"/><path d="M14 11a5 5 0 0 0-7.07-.07l-2 2A5 5 0 0 0 12 20l1.15-1.15"/></svg> 原文链接</a>
+                </div>
+            </div>
+<div class="pi-card" data-ai-component="analysis"><div class="pi-title" data-ai-component="analysis-heading">规律洞察</div><div class="pi-content" data-ai-component="analysis-body"><p>长任务的主要缺口可能在于需求没探索完、结果没有独立验证，而不只是代码没写完。先将业务场景从实现中独立出来，再看并行是否值得。</p></div></div>
+            </section>
+            </article>
+
             <!-- ===== AI 头部公司 ===== -->
             <article class="tab-panel" data-tab="industry" role="tabpanel" aria-label="AI 头部公司">
             <section id="industry" class="report-section animate-on-scroll">
                 <div class="doc-chapter-label"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20V8l-6 4V4l-6 4V2L2 10v10z"/></svg> AI 头部公司</div>
                 <div class="board-section" data-board="industry" data-ai-component="panel">
                     <div class="board-header">
-                        <span class="board-badge">3</span> 最近动态
+                        <span class="board-badge">4</span> 最近动态
                     </div>
-<p class="news-summary-compact" data-news-gap="true">本期无新增动态。</p>
+<p data-board-coverage="industry">覆盖：国内：覆盖受限，不能判断有无变化；海外：覆盖受限，不能判断有无变化</p>
+<p class="news-summary-compact" data-news-gap="true">本栏未选入独立新闻。</p>
                 </div>
-<div class="board-section" data-ai-component="panel"><div class="board-header">署名转述（不计入本期动态）</div>
+<div class="board-section" data-ai-component="panel"><div class="board-header">署名转述（不计入独立新闻）</div>
                 <div class="news-item" data-source="tencent-digest" data-ai-component="story">
                     <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1118944325_455313?scm=10001.7746_13-119000.0.0-0-0-0-0.0&amp;spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.33.1798041827512Orxcje3_7746" target="_blank" rel="noopener noreferrer">SpaceX预计明年采购约2500亿美元英伟达GPU，或占英伟达全年销售额三分之一</a></div>
                     <div class="news-summary-compact">媒体称 SpaceX 明年可能大额采购英伟达芯片。这是采购预期，不是已签订单，更不能当作交付。</div>
@@ -2858,17 +2857,18 @@ html[data-ai-theme="editorial"][data-ai-page="weekly"]:has(#reader-brief) .layou
             </section>
             </article>
 
-            <!-- ===== 企业AI转型 ===== -->
-            <article class="tab-panel" data-tab="enterprise" role="tabpanel" aria-label="企业AI转型">
+            <!-- ===== 企业转型 ===== -->
+            <article class="tab-panel" data-tab="enterprise" role="tabpanel" aria-label="企业转型">
             <section id="enterprise" class="report-section animate-on-scroll">
-                <div class="doc-chapter-label"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></svg> 企业AI转型</div>
+                <div class="doc-chapter-label"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></svg> 企业转型</div>
                 <div class="board-section" data-board="enterprise" data-ai-component="panel">
                     <div class="board-header">
-                        <span class="board-badge">4</span> 最近动态
+                        <span class="board-badge">5</span> 最近动态
                     </div>
-<p class="news-summary-compact" data-news-gap="true">本期无新增动态。</p>
+<p data-board-coverage="enterprise">覆盖：国内：覆盖受限，不能判断有无变化；海外：覆盖受限，不能判断有无变化</p>
+<p class="news-summary-compact" data-news-gap="true">本栏未选入独立新闻。</p>
                 </div>
-<div class="board-section" data-ai-component="panel"><div class="board-header">署名转述（不计入本期动态）</div>
+<div class="board-section" data-ai-component="panel"><div class="board-header">署名转述（不计入独立新闻）</div>
                 <div class="news-item" data-source="tencent-digest" data-ai-component="story">
                     <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1118944325_455313?scm=10001.7746_13-119000.0.0-0-0-0-0.0&amp;spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.33.1798041827512Orxcje3_7746" target="_blank" rel="noopener noreferrer">Figure AI让400台人形机器人全天练习洗碗，每5分钟汇总经验并集体升级</a></div>
                     <div class="news-summary-compact">Figure 用相似工位和真机重复训练研究机器人操作。研究设施公开不等于家庭投产。</div>
@@ -2883,28 +2883,14 @@ html[data-ai-theme="editorial"][data-ai-page="weekly"]:has(#reader-brief) .layou
 
             </section>
             </article>
-
-            <!-- DATA SNAPSHOT -->
-            <section id="data" class="report-section animate-on-scroll">
-
-        <div class="section-card" data-ai-component="panel">
-            <div class="section-header" data-ai-component="section-heading"><span class="num"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></span> 数据速览</div>
-            <div class="data-table-wrap">
-                <table class="data-table">
-                    <thead><tr><th>指标</th><th>数值</th><th>变化/说明</th></tr></thead>
-                    <tbody>
-                    <tr><td>窗内正式独立新闻</td><td><strong>3 条</strong></td><td></td></tr>
-                    <tr><td>腾讯同刊条目</td><td><strong>10 条，按原文逐项区别署名选录与独立新闻</strong></td><td></td></tr>
-                    <tr><td>模型文件时点</td><td><strong>SenseNova BF16：北京时间 12 月 23 日 17:54:39</strong></td><td></td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
+                
+            <section id="narrative" class="report-section animate-on-scroll">
+                <div class="narrative-card callout callout-info">
+                    <div class="narrative-heading"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> 今日宏观叙事</div>
+                    <p class="narrative-text">当天确认的变化不是厂商接连抢发大模型，而是两类可交付变化：专用模型向用户交付结构化结果，代理平台向开发者交付可测试的扩展接口。先用一线任务比较正确率、复检和恢复，再判断这些变化是否减少了总工作量。媒体所述大额采购与机器人试点没有过独立新闻门，不能当成商业兑现。</p>
+                </div>
             </section>
-
-            <!-- WATCH LIST -->
-            <section id="watch" class="report-section animate-on-scroll">
-
+                <details id="watch" class="report-section"><summary>试点怎么验收与后续关注</summary>
         <div class="section-card" data-ai-component="panel">
             <div class="section-header" data-ai-component="section-heading"><span class="num"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span> 明日/下周值得关注</div>
             <div class="watch-grid">
@@ -2920,35 +2906,46 @@ html[data-ai-theme="editorial"][data-ai-page="weekly"]:has(#reader-brief) .layou
                     <div style="font-size:var(--text-sm-md,13px);font-weight:700;color:var(--color-success);display:flex;align-items:center;gap:6px">🟢 </div>
                     <div style="font-size:var(--text-sm,12px);color:var(--color-text-muted);margin-top:4px;line-height:1.5">补核智谱权重首次公开可下载时点及企业许可条件。</div>
                 </div>
+                <div style="padding:12px 16px;background:var(--color-bg);border-radius:var(--radius-md);border:1px solid var(--color-border-light);border-left:3px solid var(--color-success);transition:all .2s">
+                    <div style="font-size:var(--text-sm-md,13px);font-weight:700;color:var(--color-success);display:flex;align-items:center;gap:6px">🟢 </div>
+                    <div style="font-size:var(--text-sm,12px);color:var(--color-text-muted);margin-top:4px;line-height:1.5">固定任务和预算，按独立场景全通过率与每个合格场景总成本比较单、多 Agent。</div>
+                </div>
             </div>
-        </div><section id="review"><h2 data-ai-component="heading-text">判断与追踪</h2><p>分渠道验证桌面安装、更新与首轮任务通过率，不用发包代替采用。 · 待验证 · 回读 12 月 20 日 v1.0.8 记录及本期 v1.1.0，发布页有下载入口，但没有可比的安装、更新和首轮任务健康指标：https://api.github.com/repos/NousResearch/hermes-agent/releases/489774028。 · 在 Windows、macOS 与 Linux 各做干净安装和跨版本升级，核对第一项真实任务、失败恢复及问题反馈。</p></section>
+        </div><section id="review"><h3 data-ai-component="heading-text">判断与追踪</h3><p>分渠道验证桌面安装、更新与首轮任务通过率，不用发包代替采用。 · 待验证 · 回读 12 月 20 日 v1.0.8 记录及本期 v1.1.0，发布页有下载入口，但没有可比的安装、更新和首轮任务健康指标：https://api.github.com/repos/NousResearch/hermes-agent/releases/489774028。 · 在 Windows、macOS 与 Linux 各做干净安装和跨版本升级，核对第一项真实任务、失败恢复及问题反馈。</p></section></details>
             </section>
-
-            <!-- CAPABILITY UPDATE / DEEP INSIGHT -->
-
-        <div class="insight-block animate-on-scroll" data-ai-component="analysis">
-            <div class="insight-block-title" data-ai-component="analysis-heading"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> 今日判断</div>
-            <div class="insight-block-body" data-ai-component="analysis-body">
-                <p style="margin:0">图像定位、视频事件截取等任务可先用专用模型作结构化初筛，再把低置信结果交回人工。过去绕过通用助手往往需要单独接分类和定位工具。本次可在预算可控的固定任务集比较整条链路；没有通过漏检率和复检成本对照之前，不替代人工抽检。代理平台当前新增插件测试接口，但真实部署仍要核实版本、权限审批和失败恢复。</p>
+            <section id="data" class="daily-chapter" aria-labelledby="source-review-title">
+                <h2 class="daily-chapter-title" id="source-review-title" data-ai-component="heading-text"><span aria-hidden="true">03</span> 调研来源与核验记录</h2>
+                <details id="daily-source-details">
+                    <summary>展开或收起调研来源</summary>
+                    <ul class="daily-original-sources"><li><a href="https://huggingface.co/sensenova/SenseNova-Decision-4B/commit/efc962e6e61de92b199e4af9b329c1dc1ac12ccd">商汤 SenseNova 模型仓 · SenseNova Decision 4B 模型仓提交 BF16 权重和推理文件</a></li><li><a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0">项目官方 GitHub Releases · Hermes Agent v1.1.0 发布，插件 SDK 进入测试版</a></li><li><a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.19">项目官方 GitHub Releases · OpenClaw v2026.12.19 发布，重点修补安装和消息可靠性</a></li><li><a href="https://www.prnewswire.com/news-releases/einsia-ai-open-sources-programbench-pro-to-evaluate-coding-agents-ability-to-build-real-world-software-from-scratch-302974304.html">Einsia AI · PR Newswire · Einsia AI 开源 ProgramBench Pro：用场景验收编程 Agent</a></li></ul>
+                    <div class="daily-source-tables">
+        <div class="section-card" data-ai-component="panel">
+            <div class="section-header" data-ai-component="section-heading"><span class="num"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></span> 数据速览</div>
+            <div class="data-table-wrap">
+                <table class="data-table">
+                    <thead><tr><th>指标</th><th>数值</th><th>变化/说明</th></tr></thead>
+                    <tbody>
+                    <tr><td>窗内正式独立新闻</td><td><strong>3 条</strong></td><td></td></tr>
+                    <tr><td>腾讯同刊条目</td><td><strong>10 条，按原文逐项区别署名选录与独立新闻</strong></td><td></td></tr>
+                    <tr><td>模型文件时点</td><td><strong>SenseNova BF16：北京时间 12 月 23 日 17:54:39</strong></td><td></td></tr>
+                    <tr><td>ProgramBench Pro 的评测范围</td><td><strong>37 个软件、3756 个场景、777 次运行（厂商披露）</strong></td><td></td></tr>
+                    </tbody>
+                </table>
             </div>
-        </div>
-<section id="tencent-baseline" class="report-section"><details><summary>调研来源与核验记录</summary><p>腾讯已取得 10 条刊内记录，归并为 10 个事件线索；当期腾讯刊内未覆盖 6 个，去重调研 16 个，独立核实新闻 3 个，腾讯选录 8 个。待核线索不等于已核实新闻。</p><ul><li><strong>商汤开源4B决策模型SenseNova Decision，在消费级显卡上即可毫秒级做出判断</strong> · 本期已报 — 模型仓原始发布提交时间与文件活动落在本窗；不把同事件再次列作选录。<br><a href="https://www.sohu.com/a/1118944325_455313?scm=10001.7746_13-119000.0.0-0-0-0-0.0&amp;spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.33.1798041827512Orxcje3_7746" rel="noopener noreferrer">2026-12-24</a> · <a href="https://huggingface.co/sensenova/SenseNova-Decision-4B/commit/efc962e6e61de92b199e4af9b329c1dc1ac12ccd" rel="noopener noreferrer">独立核验链接</a></li><li><strong>SpaceX星舰首次实现两级完整回收，飞船在轨约22小时后被发射塔机械臂接住</strong> · 观点／背景 — 核查的是试飞回收，不是新的 AI 算力供给或数据中心采用。<br><a href="https://www.sohu.com/a/1118944325_455313?scm=10001.7746_13-119000.0.0-0-0-0-0.0&amp;spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.33.1798041827512Orxcje3_7746" rel="noopener noreferrer">2026-12-24</a> · <a href="https://news.cgtn.com/news/2026-12-23/SpaceX-achieves-first-full-Starship-system-recovery-in-one-flight-1T6wAz4Jk9a/p.html" rel="noopener noreferrer">独立核验链接</a></li></ul></details></section>
-
-            <!-- FOOTER -->
+        </div><section id="tencent-baseline" class="report-section"><details><summary>调研来源与核验记录</summary><p>腾讯已取得 10 条刊内记录，正文覆盖 9 个腾讯事件；腾讯刊外的独立新闻 3 个，正文共 12 个事件；独立核实新闻 4 个，腾讯选录 8 个。待核线索不等于已核实新闻。</p><ul><li><strong>商汤开源4B决策模型SenseNova Decision，在消费级显卡上即可毫秒级做出判断</strong> · 本期已报 — 模型仓原始发布提交时间与文件活动落在本窗；不把同事件再次列作选录。<br><a href="https://www.sohu.com/a/1118944325_455313?scm=10001.7746_13-119000.0.0-0-0-0-0.0&amp;spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.33.1798041827512Orxcje3_7746" rel="noopener noreferrer">2026-12-24</a> · <a href="https://huggingface.co/sensenova/SenseNova-Decision-4B/commit/efc962e6e61de92b199e4af9b329c1dc1ac12ccd" rel="noopener noreferrer">独立核验链接</a></li><li><strong>SpaceX星舰首次实现两级完整回收，飞船在轨约22小时后被发射塔机械臂接住</strong> · 观点／背景 — 已核实的变化是星舰试飞回收。太空数据中心只是合辑所述的潜在应用，未证实本期新增 AI 算力供给或部署，不列作 AI 动态。<br><a href="https://www.sohu.com/a/1118944325_455313?scm=10001.7746_13-119000.0.0-0-0-0-0.0&amp;spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.33.1798041827512Orxcje3_7746" rel="noopener noreferrer">2026-12-24</a> · <a href="https://news.cgtn.com/news/2026-12-23/SpaceX-achieves-first-full-Starship-system-recovery-in-one-flight-1T6wAz4Jk9a/p.html" rel="noopener noreferrer">独立核验链接</a></li></ul></details></section></div>
+                </details>
+            </section>
             <footer class="doc-footer animate-on-scroll" data-ai-component="footer">
-                <div class="footer-brand">AI洞察</div>
-                <p class="footer-desc">系统化追踪AI行业动态，每日/每周输出调研洞察<br>覆盖大模型、AI 产品、AI 头部公司、企业AI转型</p>
+                <h2 class="daily-chapter-title" id="daily-signature-title" data-ai-component="heading-text"><span aria-hidden="true">04</span> AI 洞察</h2>
+                <p class="footer-desc">系统化追踪AI行业动态，每日/每周输出调研洞察<br>覆盖大模型、AI 产品、AI 技术、AI 头部公司、企业转型</p>
                 <div class="footer-divider"></div>
                 <a href="../../index.html" target="_top" class="footer-home-btn"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10l9-7 9 7v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg> 返回 AI 洞察首页</a>
-                <p class="footer-meta">AI洞察 · 日报 · 2026-12-24 · 4板块</p>
+                <p class="footer-meta">AI洞察 · 日报 · 2026-12-24 · 5板块</p>
             </footer>
-
         </div>
     </main>
 </div>
-
 <button class="scroll-to-top" id="scrollToTop" aria-label="回到顶部">↑</button>
-
 <script>
     (function() {
         // ===== TAB NAVIGATION (v4.0) =====
@@ -2983,7 +2980,7 @@ html[data-ai-theme="editorial"][data-ai-page="weekly"]:has(#reader-brief) .layou
             // Scroll to tab navigation area so user sees the new tab content
             // (scrolling to contentInner.offsetTop jumps to page top, making it look like nothing changed — #132 fix 2026-07-01)
             const tabNavEl = document.querySelector('.tab-nav');
-            if (tabNavEl) {
+            if (tabNavEl && !document.documentElement.hasAttribute('data-daily-chapters')) {
                 window.scrollTo({ top: tabNavEl.offsetTop - 20, behavior: 'smooth' });
             }
         }
@@ -3028,6 +3025,12 @@ html[data-ai-theme="editorial"][data-ai-page="weekly"]:has(#reader-brief) .layou
             };
             window.addEventListener('hashchange', activateHashTab);
             activateHashTab();
+        }
+        const sourceDetails = document.querySelector('[data-daily-chapters] #data > details');
+        if (sourceDetails) {
+            document.querySelector('#reader-brief a[href="#data"]')?.addEventListener('click', () => {
+                sourceDetails.open = true;
+            });
         }
 
         // ===== TOC CLICK HANDLER =====
