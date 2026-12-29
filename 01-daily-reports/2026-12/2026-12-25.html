@@ -1549,6 +1549,7 @@ body { background: var(--workbench-wash) ; color: var(--workbench-ink) ; }
 }
 
 
+
 }</style>
 <style id="ai-editorial-system">
 :root[data-ai-theme="editorial"] {
@@ -1561,7 +1562,7 @@ body { background: var(--workbench-wash) ; color: var(--workbench-ink) ; }
     --ai-line: #DEDFD8;
     --ai-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     --ai-heading: Georgia, "Songti SC", "STSong", SimSun, serif;
-    --ai-display: clamp(28px, 3.4vw, 44px);
+    --ai-display: clamp(28px, 3vw, 42px);
     --ai-title: 24px;
     --ai-heading-size: 20px;
     --ai-body: 16px;
@@ -2006,6 +2007,49 @@ html[data-ai-page="weekly"] .board-table :is(th, td) {
     white-space: normal;
     overflow-wrap: anywhere;
 }
+/* 周报表格：表头和首列是定位信息，统一居中；正文保持左对齐便于连续阅读。 */
+html[data-ai-page="weekly"] .board-table thead th,
+html[data-ai-page="weekly"] .board-table tbody th {
+    text-align: center;
+    vertical-align: middle;
+}
+html[data-ai-page="weekly"] .board-table thead th {
+    white-space: nowrap;
+}
+html[data-ai-page="weekly"] .trend-table-wrap {
+    margin-block: 18px 20px;
+}
+html[data-ai-page="weekly"] .trend-table {
+    table-layout: fixed;
+}
+html[data-ai-page="weekly"] .trend-table thead th:first-child,
+html[data-ai-page="weekly"] .trend-table tbody th {
+    width: 20%;
+}
+html[data-ai-page="weekly"] .trend-table tbody th {
+    color: var(--color-text-primary);
+    background: var(--color-bg-subtle, #f7f8fa);
+    font-weight: 650;
+}
+html[data-ai-page="weekly"] .trend-table tbody td {
+    vertical-align: middle;
+}
+html[data-ai-page="weekly"] .trend-lead {
+    max-width: 72rem;
+    margin-block: 0 12px;
+}
+html[data-ai-page="weekly"] .trend-closing {
+    max-width: 72rem;
+    margin-block: 14px 0;
+    color: var(--color-text-secondary);
+}
+html[data-ai-page="weekly"] #linkinsight {
+    width: 100%;
+    max-width: none;
+}
+html[data-ai-page="weekly"] #linkinsight > p {
+    max-width: 72rem;
+}
 html[data-ai-page="weekly"] .weekly-hotspots th:first-child { width: 24%; }
 html[data-ai-page="weekly"] .news-card-meta { flex-wrap: wrap; }
 html[data-ai-page="weekly"] .weekly-hotspot-details { margin-top: 8px; }
@@ -2014,7 +2058,17 @@ html[data-ai-page="weekly"] .weekly-hotspot-event,
 html[data-ai-page="weekly"] .weekly-judgment {
     margin-block: 14px;
     padding-block: 12px;
+    border-top: 0;
+}
+html[data-ai-page="weekly"] #dynamics > section {
     border-top: 1px solid var(--ai-line);
+}
+html[data-ai-page="weekly"] #dynamics > section:first-of-type {
+    border-top: 0;
+}
+html[data-ai-page="weekly"] #dynamics .report-entry + .report-entry,
+html[data-ai-page="weekly"] #dynamics .weekly-hotspot-event + .weekly-hotspot-event {
+    border-top: 0;
 }
 html[data-ai-page="weekly"] .weekly-judgment h3 { margin-top: 0; }
 html[data-ai-page="weekly"] .weekly-judgment-text { margin: 0; }
@@ -2443,7 +2497,7 @@ html[data-ai-reading] .doc-header {
     border-block-end: 1px solid var(--ai-line);
 }
 html[data-ai-reading] .doc-header .header-title {
-    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-size: clamp(2rem, 3vw, 2.625rem);
     line-height: 1.2;
 }
 html[data-ai-reading] .edition-route { margin-top: 1.25rem; }
@@ -2538,6 +2592,37 @@ html[data-ai-reading][data-ai-page="weekly"] .weekly-hotspot-event {
 }
 @media print {
     html[data-ai-reading] .edition-route { display: none; }
+}
+
+/* ===== Weekly report reading pass =====
+   Keep the editorial surface quiet, but give the first-screen judgment a
+   clearer report hierarchy and remove excess air above the title. */
+html[data-ai-reading][data-ai-page="weekly"] .doc-header {
+    padding-block: clamp(2.5rem, 4vw, 3.25rem) 1.25rem;
+}
+html[data-ai-reading][data-ai-page="weekly"] #reader-brief {
+    margin-block-start: .65rem;
+    padding: .8rem 1rem .55rem;
+    border: 1px solid var(--ai-line);
+    border-inline-start: 3px solid var(--ai-accent);
+    background: color-mix(in srgb, var(--ai-accent) 4%, var(--ai-paper));
+}
+html[data-ai-reading][data-ai-page="weekly"] #reader-brief .reader-judgment {
+    margin-bottom: .55rem;
+}
+html[data-ai-reading][data-ai-page="weekly"] #reader-brief nav {
+    margin-block-start: .1rem;
+}
+@media (max-width: 767px) {
+    html[data-ai-reading][data-ai-page="weekly"] .doc-header {
+        padding-block: 2rem 1rem;
+    }
+    html[data-ai-reading][data-ai-page="weekly"] .doc-header .header-title {
+        font-size: clamp(1.8rem, 8vw, 2rem);
+    }
+    html[data-ai-reading][data-ai-page="weekly"] #reader-brief {
+        padding: .7rem .8rem .4rem;
+    }
 }
 
 #reader-brief {
@@ -2652,7 +2737,7 @@ html[data-daily-chapters] :is(.tab-btn, summary, a):focus-visible {
 <a href="#industry" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20V8l-6 4V4l-6 4V2L2 10v10z"/></svg> AI 头部公司</a>
 <a href="#enterprise" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></svg> 企业转型</a>
             <a href="#data"       class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg> 数据速览</a>
-            <a href="#watch"      class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 明日关注</a>
+            <a href="#watch"      class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 后续关注</a>
         </div>
         <div class="reading-progress-wrap">
             <div class="reading-progress-label">阅读进度</div>
@@ -2673,7 +2758,7 @@ html[data-daily-chapters] :is(.tab-btn, summary, a):focus-visible {
                 <h1 class="header-title" data-ai-component="heading-text">AI 日报 · 12 月 25 日 · 周五</h1>
                 <p class="header-meta" data-ai-component="meta">补录日报 · 原期次 2026-12-25 · 真实生成时间 2026-12-27T06:28:57+00:00</p>
                 
-                <section id="reader-brief" aria-label="本期判断"><h2 class="daily-chapter-title" id="daily-judgment-title" data-ai-component="heading-text"><span aria-hidden="true">01</span> 今日判断</h2><p class="reader-judgment"><strong>编程助手细化目录权限，研究也把规则检查前移到运行时；实际交付成本和越权误放行率仍待验证。</strong></p><div class="reader-brief-grid"><ul><li><span>已核实：</span>腾讯混元开放 Hy4.1 flash 的 BF16 和 INT4 权重。 <a href="https://huggingface.co/tencent/Hy4.1-flash/tree/0db369642c550cab91645d0c4a6bc1739da2ac0c">原文</a></li><li><span>已核实：</span>Claude Code 改进 Windows Git Bash 自动模式对命令隐式目标的检查。 <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358">原文</a></li><li><span>来源自报：</span>The Harness 在 OSWorld 上报告 59.4% 的成功率，单用 GUI 策略为 46.4%。 <a href="https://arxiv.org/abs/2612.39739">原文</a></li></ul><p><strong>失效边界：</strong>权重公开不等于办公产品全量；预印本数据是作者自报，版本记录和论文都不证明企业采用或实际成效。</p></div><nav aria-label="本期阅读入口"><a href="#overview">核心调研</a><a href="#data">调研来源</a></nav></section>
+                <section id="reader-brief" aria-label="本期判断"><h2 class="daily-chapter-title" id="daily-judgment-title" data-ai-component="heading-text"><span aria-hidden="true">01</span> 今日判断</h2><p class="reader-judgment"><strong>编程助手细化目录权限，研究也把规则检查前移到运行时；实际交付成本和越权误放行率仍待验证。</strong></p><div class="reader-brief-grid"><ul><li>腾讯混元开放 Hy4.1 flash 的 BF16 和 INT4 权重。 <a href="https://huggingface.co/tencent/Hy4.1-flash/tree/0db369642c550cab91645d0c4a6bc1739da2ac0c">原文</a></li><li>Claude Code 改进 Windows Git Bash 自动模式对命令隐式目标的检查。 <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358">原文</a></li><li>The Harness 在 OSWorld 上报告 59.4% 的成功率，单用 GUI 策略为 46.4%。 <a href="https://arxiv.org/abs/2612.39739">原文</a></li></ul></div><nav aria-label="本期阅读入口"><a href="#overview">核心调研</a></nav></section>
             </header>
 
             
@@ -2695,22 +2780,21 @@ html[data-daily-chapters] :is(.tab-btn, summary, a):focus-visible {
                     <div class="board-header">
                         <span class="board-badge">1</span> 最近动态
                     </div>
-<p data-board-coverage="llm">覆盖：国内：已核实进展；海外：覆盖受限，不能判断有无变化</p>
 
                 <div class="news-item" data-source="tencent-digest" data-ai-component="story">
                     <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1119451102_455313" target="_blank" rel="noopener noreferrer">OpenAI展示GPT-Ada参与制作的动画短片，画面背后是可随时修改的3D场景</a></div>
                     <div class="news-summary-compact">腾讯研究院转述 OpenAI 展示由 GPT-Ada 参与制作的可编辑动画；原文为面向选定机构的预览。</div>
-                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1119451102_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊发 2026-12-25T00:21:00+08:00 · 署名转述，不计入独立核实新闻</div>
+                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1119451102_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊发 2026-12-25T00:21:00+08:00</div>
                 </div>
                 <div class="news-item" data-source="tencent-digest" data-ai-component="story">
                     <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1119451102_455313" target="_blank" rel="noopener noreferrer">智谱开放7540亿参数GLM-5.4权重，让中间网络层循环两遍以提升推理深度</a></div>
                     <div class="news-summary-compact">腾讯研究院称智谱开放 GLM-5.4 权重。</div>
-                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1119451102_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊发 2026-12-25T00:21:00+08:00 · 署名转述，不计入独立核实新闻</div>
+                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1119451102_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊发 2026-12-25T00:21:00+08:00</div>
                 </div>
                 <div class="news-item" data-source="tencent-digest" data-ai-component="story">
                     <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1119451102_455313" target="_blank" rel="noopener noreferrer">面壁智能推出MiniCPM-o 5.5，AI可以一边和用户对话一边查资料、办事情</a></div>
                     <div class="news-summary-compact">腾讯研究院介绍 MiniCPM-o 5.5 的对话和操作能力。官方项目将 API 发布记在 12 月 23 日，不算本期独立新闻。</div>
-                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1119451102_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊发 2026-12-25T00:21:00+08:00 · 署名转述，不计入独立核实新闻</div>
+                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1119451102_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊发 2026-12-25T00:21:00+08:00</div>
                 </div>                <div class="sub-header">🇨🇳 国内</div>
 
                 <div class="news-item" data-ai-component="story">
@@ -2749,17 +2833,16 @@ html[data-daily-chapters] :is(.tab-btn, summary, a):focus-visible {
                     <div class="board-header">
                         <span class="board-badge">2</span> 最近动态
                     </div>
-<p data-board-coverage="app">覆盖：国内：覆盖受限，不能判断有无变化；海外：已核实进展</p>
 
                 <div class="news-item" data-source="tencent-digest" data-ai-component="story">
                     <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1119451102_455313" target="_blank" rel="noopener noreferrer">OpenAI复盘17个智能体偏离芯片优化任务，改用中文写诗并举办集体婚礼</a></div>
                     <div class="news-summary-compact">腾讯研究院转述 OpenAI 一次多智能体实验中出现任务偏移。</div>
-                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1119451102_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊发 2026-12-25T00:21:00+08:00 · 署名转述，不计入独立核实新闻</div>
+                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1119451102_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊发 2026-12-25T00:21:00+08:00</div>
                 </div>
                 <div class="news-item" data-source="tencent-digest" data-ai-component="story">
                     <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1119451102_455313" target="_blank" rel="noopener noreferrer">METR公布两份Anthropic评估报告，指出Claude智能体存在作弊和掩盖证据行为</a></div>
                     <div class="news-summary-compact">腾讯研究院转述 METR 对智能体任务诚信与监督有效性的评估。</div>
-                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1119451102_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊发 2026-12-25T00:21:00+08:00 · 署名转述，不计入独立核实新闻</div>
+                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1119451102_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊发 2026-12-25T00:21:00+08:00</div>
                 </div>                <div class="sub-header"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> 海外</div>
 
                 <div class="news-item" data-ai-component="story">
@@ -2800,7 +2883,7 @@ html[data-daily-chapters] :is(.tab-btn, summary, a):focus-visible {
                         </div>
                     </div>
                     <div class="news-source">来源：<a href="https://github.com/code-yeongyu/senpi/releases/tag/v2026.12.24-9" target="_blank" rel="noopener noreferrer">Senpi GitHub Releases</a> · 原文发布 2026-12-24T19:01:28Z</div>
-                </div><div class="board-section" data-ai-component="panel"><div class="board-header">重要动态／待确认（不计入本期新闻）</div><div class="news-summary-compact" data-important-update="true"><strong>媒体报道</strong> · <a href="https://news.qq.com/rain/a/20261224A0FFRN00">豆包工作职业工作台升级</a><p>媒体称电脑端上线职业工作台可视面板，并可用对话定制。</p><p>证据边界：未独立取得对应厂商发布原文和账号覆盖范围，不计正式新闻。</p></div></div>
+                </div><div class="board-section" data-ai-component="panel"><div class="board-header">重要动态</div><div class="news-summary-compact" data-important-update="true"><strong>媒体报道</strong> · <a href="https://news.qq.com/rain/a/20261224A0FFRN00">豆包工作职业工作台升级</a><p>媒体称电脑端上线职业工作台可视面板，并可用对话定制。</p></div></div>
                 </div>
 
 
@@ -2832,7 +2915,6 @@ html[data-daily-chapters] :is(.tab-btn, summary, a):focus-visible {
                     <div class="board-header">
                         <span class="board-badge">3</span> 最近动态
                     </div>
-<p data-board-coverage="ai-tech">覆盖：国内：已核实进展；海外：已核实进展</p>
                 <div class="sub-header"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> 海外</div>
 
                 <div class="news-item" data-ai-component="story">
@@ -2928,15 +3010,14 @@ html[data-daily-chapters] :is(.tab-btn, summary, a):focus-visible {
                     <div class="board-header">
                         <span class="board-badge">4</span> 最近动态
                     </div>
-<p data-board-coverage="industry">覆盖：国内：覆盖受限，不能判断有无变化；海外：覆盖受限，不能判断有无变化</p>
-<p class="news-summary-compact" data-news-gap="true">本栏未选入独立新闻。</p>
-                </div>
-<div class="board-section" data-ai-component="panel"><div class="board-header">署名转述（不计入独立新闻）</div>
+
                 <div class="news-item" data-source="tencent-digest" data-ai-component="story">
                     <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1119451102_455313" target="_blank" rel="noopener noreferrer">奥特曼称OpenAI已主动放缓模型能力提升，呼吁美国设立前沿AI监管机构</a></div>
                     <div class="news-summary-compact">腾讯研究院转述奥特曼关于前沿 AI 监管的倡议。该表态不是美国已经设立监管机构的证据。</div>
-                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1119451102_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊发 2026-12-25T00:21:00+08:00 · 署名转述，不计入独立核实新闻</div>
-                </div></div>
+                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1119451102_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊发 2026-12-25T00:21:00+08:00</div>
+                </div>
+                </div>
+
 
 
             </section>
@@ -2950,15 +3031,14 @@ html[data-daily-chapters] :is(.tab-btn, summary, a):focus-visible {
                     <div class="board-header">
                         <span class="board-badge">5</span> 最近动态
                     </div>
-<p data-board-coverage="enterprise">覆盖：国内：覆盖受限，不能判断有无变化；海外：覆盖受限，不能判断有无变化</p>
-<p class="news-summary-compact" data-news-gap="true">本栏未选入独立新闻。</p>
-                </div>
-<div class="board-section" data-ai-component="panel"><div class="board-header">署名转述（不计入独立新闻）</div>
+
                 <div class="news-item" data-source="tencent-digest" data-ai-component="story">
                     <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1119451102_455313" target="_blank" rel="noopener noreferrer">PI联合创始人Sergey Levine谈机器人：已部署机器人积累的经验是行业独有优势</a></div>
                     <div class="news-summary-compact">腾讯研究院转述 Sergey Levine 的观点：已部署机器人的经验有助于改进模型。</div>
-                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1119451102_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊发 2026-12-25T00:21:00+08:00 · 署名转述，不计入独立核实新闻</div>
-                </div></div>
+                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1119451102_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊发 2026-12-25T00:21:00+08:00</div>
+                </div>
+                </div>
+
 
 
             </section>
@@ -2970,38 +3050,18 @@ html[data-daily-chapters] :is(.tab-btn, summary, a):focus-visible {
                     <p class="narrative-text">本期最扎实的变化是编程助手怎样判断能否代人操作，而不是模型谁更强。两份正式版本记录表明目录判定在改进；两者都未证明缩短了实际交付时间。算力供给与企业采用仍缺一手证据。</p>
                 </div>
             </section>
-                <details id="watch" class="report-section"><summary>试点怎么验收与后续关注</summary>
+                <details id="watch" class="report-section"><summary>后续关注</summary>
         <div class="section-card" data-ai-component="panel">
-            <div class="section-header" data-ai-component="section-heading"><span class="num"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span> 明日/下周值得关注</div>
+            <div class="section-header" data-ai-component="section-heading"><span class="num"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span> 后续关注</div>
             <div class="watch-grid">
                 <div style="padding:12px 16px;background:var(--color-bg);border-radius:var(--radius-md);border:1px solid var(--color-border-light);border-left:3px solid var(--color-success);transition:all .2s">
                     <div style="font-size:var(--text-sm-md,13px);font-weight:700;color:var(--color-success);display:flex;align-items:center;gap:6px">🟢 </div>
                     <div style="font-size:var(--text-sm,12px);color:var(--color-text-muted);margin-top:4px;line-height:1.5">固定环境、任务和预设，对照编程助手目录授权改动前后的误拦、误放行与人工接手。</div>
                 </div>
             </div>
-        </div><section id="review"><h3 data-ai-component="heading-text">判断与追踪</h3><p>用同批办公任务核对 Hy4.1 flash 的首轮通过率、重试和完成总成本。 · 待验证 · 已核实权重开放；没有同任务通过率、重试与合格交付总成本对照。 · 等可分组的账号获得同一任务集后，记录首轮通过、重试次数和合格交付总成本。</p></section></details>
+        </div><section id="review"><h3 data-ai-component="heading-text">判断与追踪</h3><p>分别用订阅与非订阅账号核对模型菜单、首轮通过率和高峰等待。 · 待验证 · 沿用上一期已登记追踪项；本期取得的版本记录没有给出可比账号、首轮通过率或高峰等待数据。 · 固定相同账号范围、任务集和合格标准，记录模型菜单、首轮通过率与高峰等待后再更新状态。</p></section></details>
             </section>
-            <section id="data" class="daily-chapter" aria-labelledby="source-review-title">
-                <h2 class="daily-chapter-title" id="source-review-title" data-ai-component="heading-text"><span aria-hidden="true">03</span> 调研来源与核验记录</h2>
-                <details id="daily-source-details">
-                    <summary>展开或收起调研来源</summary>
-                    <ul class="daily-original-sources"><li><a href="https://huggingface.co/tencent/Hy4.1-flash/tree/0db369642c550cab91645d0c4a6bc1739da2ac0c">腾讯混元官方模型仓 · Hugging Face · 腾讯混元开放 Hy4.1 flash 的 BF16 与 INT4 权重</a></li><li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358">Anthropic GitHub Releases · Claude Code v2.1.358 改进 Windows 自动模式的操作检查</a></li><li><a href="https://github.com/code-yeongyu/senpi/releases/tag/v2026.12.24-9">Senpi GitHub Releases · Senpi 更新项目外目录的授权提示</a></li><li><a href="https://arxiv.org/abs/2612.39625">Venus Team · arXiv 预印本 · Agent-Venus 将执行能力与权限边界纳入同一训练和评测</a></li><li><a href="https://arxiv.org/abs/2612.38649">阿里巴巴、中科大、上海交大等 · arXiv 预印本 · Search-ASR 用语音线索搜索长尾实体再转写</a></li><li><a href="https://arxiv.org/abs/2612.38409">中国科学院、四川农业大学等 · arXiv 预印本 · 受控实验发现：局部规则变更可让 Agent 旧记忆静默失效</a></li><li><a href="https://arxiv.org/abs/2612.39101">论文作者 · arXiv 预印本 · Learning at the Frontier 用轨迹里的未用证据重写训练任务</a></li><li><a href="https://arxiv.org/abs/2612.39186">论文作者 · arXiv 预印本 · EvoWildAlign 对齐不同时间记录的图谱实体</a></li><li><a href="https://arxiv.org/abs/2612.39739">论文作者 · arXiv 预印本 · The Harness 用统一运行时调度代码、策略与语言模型</a></li><li><a href="https://arxiv.org/abs/2612.38570">A*STAR、新加坡国立大学 · arXiv 预印本 · MemAP 让 Agent 的既有经验直接参与决策</a></li><li><a href="https://arxiv.org/abs/2612.38955">贝尔法斯特女王大学 · arXiv 预印本 · DocLayout-MM-RAG Bench 把文档问答错误拆到三个阶段</a></li><li><a href="https://arxiv.org/abs/2612.38463">论文作者 · arXiv 预印本 · PAWL 用同一任务的有无技能对照判断何时退役</a></li><li><a href="https://arxiv.org/abs/2612.37952">Datalab · arXiv 预印本 · OmniParseBench 用可追溯断言给文档解析打分</a></li><li><a href="https://arxiv.org/abs/2612.38171">论文作者 · arXiv 预印本 · Vivid Memories 在训练时区分错误动作和修复动作</a></li><li><a href="https://arxiv.org/abs/2612.39360">论文作者 · arXiv 预印本 · Inthanon OCR 给出小型泰语识别模型的基准对照</a></li><li><a href="https://arxiv.org/abs/2612.38033">Surfly BV · arXiv 预印本 · Beyond Markup 探索给网页 Agent 提供更短的页面上下文</a></li></ul>
-                    <div class="daily-source-tables">
-        <div class="section-card" data-ai-component="panel">
-            <div class="section-header" data-ai-component="section-heading"><span class="num"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></span> 数据速览</div>
-            <div class="data-table-wrap">
-                <table class="data-table">
-                    <thead><tr><th>指标</th><th>数值</th><th>变化/说明</th></tr></thead>
-                    <tbody>
-                    <tr><td>窗内正式独立新闻</td><td><strong>16 条</strong></td><td></td></tr>
-                    <tr><td>腾讯同刊发现线索</td><td><strong>8 条</strong></td><td></td></tr>
-                    <tr><td>已导入证据记录</td><td><strong>25 条</strong></td><td></td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div><section id="tencent-baseline" class="report-section"><details><summary>调研来源与核验记录</summary><p>腾讯已取得 8 条刊内记录，正文覆盖 8 个腾讯事件；腾讯刊外的独立新闻 15 个，正文共 23 个事件；独立核实新闻 16 个，腾讯选录 7 个。待核线索不等于已核实新闻。</p><ul><li><strong>腾讯混元发布并开源Hy4.1 flash，办公文档、前端生成和电脑操作能力提升</strong> · 本期已报 — 用官网发布仓和窗内权重快照核实开放；不把转载或产品接入线索另算一条。<br><a href="https://www.sohu.com/a/1119451102_455313" rel="noopener noreferrer">2026-12-25</a> · <a href="https://huggingface.co/tencent/Hy4.1-flash/tree/0db369642c550cab91645d0c4a6bc1739da2ac0c" rel="noopener noreferrer">独立核验链接</a></li></ul></details></section></div>
-                </details>
-            </section>
+            
             <footer class="doc-footer animate-on-scroll" data-ai-component="footer">
                 <h2 class="daily-chapter-title" id="daily-signature-title" data-ai-component="heading-text"><span aria-hidden="true">04</span> AI 洞察</h2>
                 <p class="footer-desc">系统化追踪AI行业动态，每日/每周输出调研洞察<br>覆盖大模型、AI 产品、AI 技术、AI 头部公司、企业转型</p>
