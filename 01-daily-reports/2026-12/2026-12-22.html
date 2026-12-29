@@ -1549,6 +1549,7 @@ body { background: var(--workbench-wash) ; color: var(--workbench-ink) ; }
 }
 
 
+
 }</style>
 <style id="ai-editorial-system">
 :root[data-ai-theme="editorial"] {
@@ -1561,7 +1562,7 @@ body { background: var(--workbench-wash) ; color: var(--workbench-ink) ; }
     --ai-line: #DEDFD8;
     --ai-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     --ai-heading: Georgia, "Songti SC", "STSong", SimSun, serif;
-    --ai-display: clamp(28px, 3.4vw, 44px);
+    --ai-display: clamp(28px, 3vw, 42px);
     --ai-title: 24px;
     --ai-heading-size: 20px;
     --ai-body: 16px;
@@ -2006,6 +2007,49 @@ html[data-ai-page="weekly"] .board-table :is(th, td) {
     white-space: normal;
     overflow-wrap: anywhere;
 }
+/* 周报表格：表头和首列是定位信息，统一居中；正文保持左对齐便于连续阅读。 */
+html[data-ai-page="weekly"] .board-table thead th,
+html[data-ai-page="weekly"] .board-table tbody th {
+    text-align: center;
+    vertical-align: middle;
+}
+html[data-ai-page="weekly"] .board-table thead th {
+    white-space: nowrap;
+}
+html[data-ai-page="weekly"] .trend-table-wrap {
+    margin-block: 18px 20px;
+}
+html[data-ai-page="weekly"] .trend-table {
+    table-layout: fixed;
+}
+html[data-ai-page="weekly"] .trend-table thead th:first-child,
+html[data-ai-page="weekly"] .trend-table tbody th {
+    width: 20%;
+}
+html[data-ai-page="weekly"] .trend-table tbody th {
+    color: var(--color-text-primary);
+    background: var(--color-bg-subtle, #f7f8fa);
+    font-weight: 650;
+}
+html[data-ai-page="weekly"] .trend-table tbody td {
+    vertical-align: middle;
+}
+html[data-ai-page="weekly"] .trend-lead {
+    max-width: 72rem;
+    margin-block: 0 12px;
+}
+html[data-ai-page="weekly"] .trend-closing {
+    max-width: 72rem;
+    margin-block: 14px 0;
+    color: var(--color-text-secondary);
+}
+html[data-ai-page="weekly"] #linkinsight {
+    width: 100%;
+    max-width: none;
+}
+html[data-ai-page="weekly"] #linkinsight > p {
+    max-width: 72rem;
+}
 html[data-ai-page="weekly"] .weekly-hotspots th:first-child { width: 24%; }
 html[data-ai-page="weekly"] .news-card-meta { flex-wrap: wrap; }
 html[data-ai-page="weekly"] .weekly-hotspot-details { margin-top: 8px; }
@@ -2014,7 +2058,17 @@ html[data-ai-page="weekly"] .weekly-hotspot-event,
 html[data-ai-page="weekly"] .weekly-judgment {
     margin-block: 14px;
     padding-block: 12px;
+    border-top: 0;
+}
+html[data-ai-page="weekly"] #dynamics > section {
     border-top: 1px solid var(--ai-line);
+}
+html[data-ai-page="weekly"] #dynamics > section:first-of-type {
+    border-top: 0;
+}
+html[data-ai-page="weekly"] #dynamics .report-entry + .report-entry,
+html[data-ai-page="weekly"] #dynamics .weekly-hotspot-event + .weekly-hotspot-event {
+    border-top: 0;
 }
 html[data-ai-page="weekly"] .weekly-judgment h3 { margin-top: 0; }
 html[data-ai-page="weekly"] .weekly-judgment-text { margin: 0; }
@@ -2443,7 +2497,7 @@ html[data-ai-reading] .doc-header {
     border-block-end: 1px solid var(--ai-line);
 }
 html[data-ai-reading] .doc-header .header-title {
-    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-size: clamp(2rem, 3vw, 2.625rem);
     line-height: 1.2;
 }
 html[data-ai-reading] .edition-route { margin-top: 1.25rem; }
@@ -2538,6 +2592,37 @@ html[data-ai-reading][data-ai-page="weekly"] .weekly-hotspot-event {
 }
 @media print {
     html[data-ai-reading] .edition-route { display: none; }
+}
+
+/* ===== Weekly report reading pass =====
+   Keep the editorial surface quiet, but give the first-screen judgment a
+   clearer report hierarchy and remove excess air above the title. */
+html[data-ai-reading][data-ai-page="weekly"] .doc-header {
+    padding-block: clamp(2.5rem, 4vw, 3.25rem) 1.25rem;
+}
+html[data-ai-reading][data-ai-page="weekly"] #reader-brief {
+    margin-block-start: .65rem;
+    padding: .8rem 1rem .55rem;
+    border: 1px solid var(--ai-line);
+    border-inline-start: 3px solid var(--ai-accent);
+    background: color-mix(in srgb, var(--ai-accent) 4%, var(--ai-paper));
+}
+html[data-ai-reading][data-ai-page="weekly"] #reader-brief .reader-judgment {
+    margin-bottom: .55rem;
+}
+html[data-ai-reading][data-ai-page="weekly"] #reader-brief nav {
+    margin-block-start: .1rem;
+}
+@media (max-width: 767px) {
+    html[data-ai-reading][data-ai-page="weekly"] .doc-header {
+        padding-block: 2rem 1rem;
+    }
+    html[data-ai-reading][data-ai-page="weekly"] .doc-header .header-title {
+        font-size: clamp(1.8rem, 8vw, 2rem);
+    }
+    html[data-ai-reading][data-ai-page="weekly"] #reader-brief {
+        padding: .7rem .8rem .4rem;
+    }
 }
 
 #reader-brief {
@@ -2673,7 +2758,7 @@ html[data-daily-chapters] :is(.tab-btn, summary, a):focus-visible {
                 <h1 class="header-title" data-ai-component="heading-text">AI 日报 · 12 月 22 日 · 周二</h1>
                 <p class="header-meta" data-ai-component="meta">补录日报 · 原期次 2026-12-22 · 真实生成时间 2026-12-27T07:15:01Z</p>
                 
-                <section id="reader-brief" aria-label="本期判断"><h2 class="daily-chapter-title" id="daily-judgment-title" data-ai-component="heading-text"><span aria-hidden="true">01</span> 今日判断</h2><p class="reader-judgment"><strong>日英模型开放权重，Agents SDK 增加协作取消；国内两项产品更新把设计编辑和生活服务带进对话入口。</strong></p><div class="reader-brief-grid"><ul><li><span>已核实：</span>Third Intelligence 宣布以 Apache 2.0 公开日英模型权重。 <a href="https://prtimes.com/main/html/rd/p/000000011.000163535.html">原文</a></li><li><span>已核实：</span>Agents SDK v0.29.0 提供可选 A2A 执行器与非流式任务协作取消。 <a href="https://api.github.com/repos/openai/openai-agents-python/releases/tags/v0.29.0">原文</a></li><li><span>已核实：</span>Ardot 接入 WorkBuddy，生成内容可继续分层编辑。 <a href="https://mp.weixin.qq.com/s/VN6KtKB7bxxdMBx_xZEzsg">原文</a></li></ul><p><strong>失效边界：</strong>开放权重不等于更低的生产成本；可发送取消信号不等于对端已经停机。客户端版本、地区与用户授权决定两项产品功能是否可用。</p></div><nav aria-label="本期阅读入口"><a href="#overview">核心调研</a><a href="#data">调研来源</a></nav></section>
+                <section id="reader-brief" aria-label="本期判断"><h2 class="daily-chapter-title" id="daily-judgment-title" data-ai-component="heading-text"><span aria-hidden="true">01</span> 今日判断</h2><p class="reader-judgment"><strong>日英模型开放权重，Agents SDK 增加协作取消；国内两项产品更新把设计编辑和生活服务带进对话入口。</strong></p><div class="reader-brief-grid"><ul><li>Third Intelligence 宣布以 Apache 2.0 公开日英模型权重。 <a href="https://prtimes.com/main/html/rd/p/000000011.000163535.html">原文</a></li><li>Agents SDK v0.29.0 提供可选 A2A 执行器与非流式任务协作取消。 <a href="https://github.com/openai/openai-agents-python/releases/tag/v0.29.0">原文</a></li><li>Ardot 接入 WorkBuddy，生成内容可继续分层编辑。 <a href="https://mp.weixin.qq.com/s/VN6KtKB7bxxdMBx_xZEzsg">原文</a></li></ul></div><nav aria-label="本期阅读入口"><a href="#overview">核心调研</a><a href="#data">调研来源</a></nav></section>
             </header>
 
             
