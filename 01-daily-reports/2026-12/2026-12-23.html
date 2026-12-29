@@ -1549,6 +1549,7 @@ body { background: var(--workbench-wash) ; color: var(--workbench-ink) ; }
 }
 
 
+
 }</style>
 <style id="ai-editorial-system">
 :root[data-ai-theme="editorial"] {
@@ -1561,7 +1562,7 @@ body { background: var(--workbench-wash) ; color: var(--workbench-ink) ; }
     --ai-line: #DEDFD8;
     --ai-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     --ai-heading: Georgia, "Songti SC", "STSong", SimSun, serif;
-    --ai-display: clamp(28px, 3.4vw, 44px);
+    --ai-display: clamp(28px, 3vw, 42px);
     --ai-title: 24px;
     --ai-heading-size: 20px;
     --ai-body: 16px;
@@ -2006,6 +2007,49 @@ html[data-ai-page="weekly"] .board-table :is(th, td) {
     white-space: normal;
     overflow-wrap: anywhere;
 }
+/* 周报表格：表头和首列是定位信息，统一居中；正文保持左对齐便于连续阅读。 */
+html[data-ai-page="weekly"] .board-table thead th,
+html[data-ai-page="weekly"] .board-table tbody th {
+    text-align: center;
+    vertical-align: middle;
+}
+html[data-ai-page="weekly"] .board-table thead th {
+    white-space: nowrap;
+}
+html[data-ai-page="weekly"] .trend-table-wrap {
+    margin-block: 18px 20px;
+}
+html[data-ai-page="weekly"] .trend-table {
+    table-layout: fixed;
+}
+html[data-ai-page="weekly"] .trend-table thead th:first-child,
+html[data-ai-page="weekly"] .trend-table tbody th {
+    width: 20%;
+}
+html[data-ai-page="weekly"] .trend-table tbody th {
+    color: var(--color-text-primary);
+    background: var(--color-bg-subtle, #f7f8fa);
+    font-weight: 650;
+}
+html[data-ai-page="weekly"] .trend-table tbody td {
+    vertical-align: middle;
+}
+html[data-ai-page="weekly"] .trend-lead {
+    max-width: 72rem;
+    margin-block: 0 12px;
+}
+html[data-ai-page="weekly"] .trend-closing {
+    max-width: 72rem;
+    margin-block: 14px 0;
+    color: var(--color-text-secondary);
+}
+html[data-ai-page="weekly"] #linkinsight {
+    width: 100%;
+    max-width: none;
+}
+html[data-ai-page="weekly"] #linkinsight > p {
+    max-width: 72rem;
+}
 html[data-ai-page="weekly"] .weekly-hotspots th:first-child { width: 24%; }
 html[data-ai-page="weekly"] .news-card-meta { flex-wrap: wrap; }
 html[data-ai-page="weekly"] .weekly-hotspot-details { margin-top: 8px; }
@@ -2014,7 +2058,17 @@ html[data-ai-page="weekly"] .weekly-hotspot-event,
 html[data-ai-page="weekly"] .weekly-judgment {
     margin-block: 14px;
     padding-block: 12px;
+    border-top: 0;
+}
+html[data-ai-page="weekly"] #dynamics > section {
     border-top: 1px solid var(--ai-line);
+}
+html[data-ai-page="weekly"] #dynamics > section:first-of-type {
+    border-top: 0;
+}
+html[data-ai-page="weekly"] #dynamics .report-entry + .report-entry,
+html[data-ai-page="weekly"] #dynamics .weekly-hotspot-event + .weekly-hotspot-event {
+    border-top: 0;
 }
 html[data-ai-page="weekly"] .weekly-judgment h3 { margin-top: 0; }
 html[data-ai-page="weekly"] .weekly-judgment-text { margin: 0; }
@@ -2443,7 +2497,7 @@ html[data-ai-reading] .doc-header {
     border-block-end: 1px solid var(--ai-line);
 }
 html[data-ai-reading] .doc-header .header-title {
-    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-size: clamp(2rem, 3vw, 2.625rem);
     line-height: 1.2;
 }
 html[data-ai-reading] .edition-route { margin-top: 1.25rem; }
@@ -2538,6 +2592,37 @@ html[data-ai-reading][data-ai-page="weekly"] .weekly-hotspot-event {
 }
 @media print {
     html[data-ai-reading] .edition-route { display: none; }
+}
+
+/* ===== Weekly report reading pass =====
+   Keep the editorial surface quiet, but give the first-screen judgment a
+   clearer report hierarchy and remove excess air above the title. */
+html[data-ai-reading][data-ai-page="weekly"] .doc-header {
+    padding-block: clamp(2.5rem, 4vw, 3.25rem) 1.25rem;
+}
+html[data-ai-reading][data-ai-page="weekly"] #reader-brief {
+    margin-block-start: .65rem;
+    padding: .8rem 1rem .55rem;
+    border: 1px solid var(--ai-line);
+    border-inline-start: 3px solid var(--ai-accent);
+    background: color-mix(in srgb, var(--ai-accent) 4%, var(--ai-paper));
+}
+html[data-ai-reading][data-ai-page="weekly"] #reader-brief .reader-judgment {
+    margin-bottom: .55rem;
+}
+html[data-ai-reading][data-ai-page="weekly"] #reader-brief nav {
+    margin-block-start: .1rem;
+}
+@media (max-width: 767px) {
+    html[data-ai-reading][data-ai-page="weekly"] .doc-header {
+        padding-block: 2rem 1rem;
+    }
+    html[data-ai-reading][data-ai-page="weekly"] .doc-header .header-title {
+        font-size: clamp(1.8rem, 8vw, 2rem);
+    }
+    html[data-ai-reading][data-ai-page="weekly"] #reader-brief {
+        padding: .7rem .8rem .4rem;
+    }
 }
 
 #reader-brief {
@@ -2652,7 +2737,7 @@ html[data-daily-chapters] :is(.tab-btn, summary, a):focus-visible {
 <a href="#industry" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20V8l-6 4V4l-6 4V2L2 10v10z"/></svg> AI 头部公司</a>
 <a href="#enterprise" class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></svg> 企业转型</a>
             <a href="#data"       class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg> 数据速览</a>
-            <a href="#watch"      class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 明日关注</a>
+            <a href="#watch"      class="toc-link"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 后续关注</a>
         </div>
         <div class="reading-progress-wrap">
             <div class="reading-progress-label">阅读进度</div>
@@ -2671,15 +2756,15 @@ html[data-daily-chapters] :is(.tab-btn, summary, a):focus-visible {
             <header class="doc-header" data-ai-component="heading">
                 <div class="header-badge" data-ai-component="meta"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/></svg> AI INSIGHT · DAILY REPORT</div>
                 <h1 class="header-title" data-ai-component="heading-text">AI 日报 · 12 月 23 日 · 周三</h1>
-                <p class="header-meta" data-ai-component="meta">补录日报 · 原期次 2026-12-23 · 真实生成时间 2026-12-26T12:58:55.984203+00:00</p>
+                <p class="header-meta" data-ai-component="meta">补录日报 · 原期次 2026-12-23 · 真实生成时间 2026-12-25T07:52:16.327632+00:00</p>
                 
-                <section id="reader-brief" aria-label="本期判断"><h2 class="daily-chapter-title" id="daily-judgment-title" data-ai-component="heading-text"><span aria-hidden="true">01</span> 今日判断</h2><p class="reader-judgment"><strong>AI 多接了一段流程，但没有接走验收：金融先查来源，编程守住权限，出行仍保留人工接管。</strong></p><div class="reader-brief-grid"><ul><li><span>已核实：</span>OpenAI 新版面向金融机构开放，新增公司筛选和财报索引。 <a href="https://openai.com/index/chatgpt-financial-services-updates/">原文</a></li><li><span>已核实：</span>小鹏悠游在广州运营区域向公众开放，示范运营车辆主驾配备安全员。 <a href="https://www.xiaopeng.com/news/company_news/5633.html">原文</a></li><li><span>已核实：</span>Qwen Code 收紧 AUTO 模式下工具读取工作区外路径的审批；非交互运行会拒绝这类读取。 <a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0">原文</a></li></ul><p><strong>失效边界：</strong>只比较同条件下的合格交付；出处不可回查、发生越权，或运营异常无法补救，不扩大试点。</p></div><nav aria-label="本期阅读入口"><a href="#overview">核心调研</a><a href="#data">调研来源</a></nav></section>
+                <section id="reader-brief" aria-label="本期判断"><h2 class="daily-chapter-title" id="daily-judgment-title" data-ai-component="heading-text"><span aria-hidden="true">01</span> 今日判断</h2><p class="reader-judgment"><strong>金融助手的变化在于把筛选与取证接起来；先试研究初筛，不用于自动给出投资结论。</strong></p><div class="reader-brief-grid"><ul><li>OpenAI 宣布向金融机构开放新版，加入公司筛选和财报索引。 <a href="https://openai.com/index/chatgpt-financial-services-updates">原文</a></li><li>OpenCode 正式版扩展持续执行模式，支持导出会话。 <a href="https://github.com/anomalyco/opencode/releases/tag/v2.6.7">原文</a></li></ul></div><nav aria-label="本期阅读入口"><a href="#overview">核心调研</a></nav></section>
             </header>
 
             
             <section id="overview" class="daily-chapter" aria-labelledby="core-research-title">
                 <h2 class="daily-chapter-title" id="core-research-title" data-ai-component="heading-text"><span aria-hidden="true">02</span> 核心调研</h2>
-                <p id="research-limitations"><strong>研究局限：</strong>本期按现行五栏重制，取材窗口仍为北京时间 12 月 22 日 08:00 至 23 日 08:00（不含结束时刻）。共 13 条：8 条腾讯研究院署名选录、5 条独立核实新闻。选录依据同刊全文转载，刊期不当作事件时间；不拿选录填补原文缺口。两区均有来源覆盖限制，未核实不等于没有发生。</p>
+                
                 <nav class="tab-nav" role="tablist" aria-label="板块导航">
             <button class="tab-btn active" data-tab="llm" role="tab" aria-selected="true"><span class="tab-icon" data-ai-component="decoration"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 3.4 2.1 6.3 5 7.5V22h6v-4.5c2.9-1.2 5-4.1 5-7.5a8 8 0 0 0-8-8z"/><line x1="12" y1="12" x2="12" y2="18"/></svg></span><span class="tab-label">大模型</span></button>
             <button class="tab-btn" data-tab="app" role="tab" aria-selected="false"><span class="tab-icon" data-ai-component="decoration"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span><span class="tab-label">AI 产品</span></button>
@@ -2695,25 +2780,29 @@ html[data-daily-chapters] :is(.tab-btn, summary, a):focus-visible {
                     <div class="board-header">
                         <span class="board-badge">1</span> 最近动态
                     </div>
-<p data-board-coverage="llm">覆盖：国内：覆盖受限，不能判断有无变化；海外：覆盖受限，不能判断有无变化</p>
-<p class="news-summary-compact" data-news-gap="true">本栏未选入独立新闻。</p>
-                </div>
-<div class="board-section" data-ai-component="panel"><div class="board-header">署名转述（不计入独立新闻）</div>
+
                 <div class="news-item" data-source="tencent-digest" data-ai-component="story">
-                    <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">Claude Opus 5.6 与 Sonnet 5.6：价格维持，首次开放时间分渠道看</a></div>
-                    <div class="news-summary-compact">腾讯研究院报道，Anthropic 维持两款模型的单价，并将 Sonnet 5.6 设为免费计划默认模型。Anthropic 公告支持价格和默认档变化；本条仅作腾讯选录，不计入窗内独立首发。</div>
-                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊期 2026-12-23 · 署名转述，不计入独立核实新闻</div>
+                    <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">MiniMax与四家国产EDA企业达成战略合作</a></div>
+                    <div class="news-summary-compact">腾讯同刊报道MiniMax与国产EDA企业合作及模型设计芯片的进展，合作范围和交付效果仍需独立核实。</div>
+                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊期 2026-12-23</div>
                 </div>
                 <div class="news-item" data-source="tencent-digest" data-ai-component="story">
-                    <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">Kimi K3.2 Flash 开始分批覆盖 Kimi 产品</a></div>
-                    <div class="news-summary-compact">腾讯研究院报道，该模型支持长上下文和图片、视频输入，主打高频任务。月之暗面官方材料确认分批开放；API 和权重当时仍待开放，不能把公布价格写成可调用，也不能将单项任务耗时外推到全部任务。</div>
-                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊期 2026-12-23 · 署名转述，不计入独立核实新闻</div>
+                    <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">Anthropic发布Claude Opus 5.6与Sonnet 5.6</a></div>
+                    <div class="news-summary-compact">腾讯同刊转述Anthropic模型更新及高风险请求限制，正式开放时点以官方变更日志为准。</div>
+                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊期 2026-12-23</div>
                 </div>
                 <div class="news-item" data-source="tencent-digest" data-ai-component="story">
-                    <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">Mureka V9.6 内测：速递转述双盲评测成绩</a></div>
-                    <div class="news-summary-compact">腾讯研究院报道，Mureka V9.6 在 Artificial Analysis 双盲评测的人声歌曲和纯音乐榜分别位列第一和第二；这是速递转述的特定榜单成绩，未独立确认同一快照。报道注明产品仍在内测。</div>
-                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊期 2026-12-23 · 署名转述，不计入独立核实新闻</div>
-                </div></div>
+                    <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">World Labs推出3D世界模型Martel</a></div>
+                    <div class="news-summary-compact">腾讯同刊报道World Labs的3D世界模型体验，研究演示不等于正式产品全量可用。</div>
+                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊期 2026-12-23</div>
+                </div>
+                <div class="news-item" data-source="tencent-digest" data-ai-component="story">
+                    <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">腾讯混元升级Hy World 3</a></div>
+                    <div class="news-summary-compact">腾讯同刊报道混元世界模型的生成与编辑能力，论文材料用于解释机制，不替代产品上线证据。</div>
+                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊期 2026-12-23</div>
+                </div>
+                </div>
+
 
 
             </section>
@@ -2727,26 +2816,22 @@ html[data-daily-chapters] :is(.tab-btn, summary, a):focus-visible {
                     <div class="board-header">
                         <span class="board-badge">2</span> 最近动态
                     </div>
-<p data-board-coverage="app">覆盖：国内：已核实进展；海外：已核实进展</p>
-                <div class="sub-header"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> 海外</div>
+
+                <div class="news-item" data-source="tencent-digest" data-ai-component="story">
+                    <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">Kimi上线Flash模型Kimi K3.2 Flash</a></div>
+                    <div class="news-summary-compact">腾讯同刊报道Kimi Flash模型分批开放，API和权重开放范围仍需按官方说明核对。</div>
+                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊期 2026-12-23</div>
+                </div>
+                <div class="news-item" data-source="tencent-digest" data-ai-component="story">
+                    <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">Mureka音乐模型进入第三方评测</a></div>
+                    <div class="news-summary-compact">腾讯同刊报道Mureka模型的第三方评测表现，评测结果不等于产品全量开放或稳定能力。</div>
+                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊期 2026-12-23</div>
+                </div>                <div class="sub-header"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> 海外</div>
 
                 <div class="news-item" data-ai-component="story">
                     <div class="news-title-row" data-ai-component="title"><span class="news-tag tag-new">NEW</span> <a href="https://openai.com/index/chatgpt-financial-services-updates/" target="_blank" rel="noopener noreferrer">OpenAI 向金融机构开放新版 ChatGPT for Financial Services</a></div>
                     <div class="news-summary-compact">新版把公司筛选、财报索引和 LSEG 一致预期、Grata 私营企业资料放进研究流程。公告表述是面向金融机构可用，不是所有租户均已接入，更不是客户投产成效。</div>
                     <div class="news-source">来源：<a href="https://openai.com/index/chatgpt-financial-services-updates/" target="_blank" rel="noopener noreferrer">OpenAI 产品发布</a> · 原文发布 2026-12-22T19:00:00Z</div>
-                </div>
-
-                <div class="news-item" data-ai-component="story">
-                    <div class="news-title-row" data-ai-component="title"><span class="news-tag tag-new">NEW</span> <a href="https://github.com/desplega-ai/agent-swarm/releases/tag/v2.22.0" target="_blank" rel="noopener noreferrer">Agent Swarm v2.22.0 加入扩展目录与安装策略</a></div>
-                    <div class="news-summary-compact">v2.22.0 正式发布；增加扩展目录和安装策略，内置扩展市场入口仍受功能开关控制。</div>
-                    <div class="news-source">来源：<a href="https://github.com/desplega-ai/agent-swarm/releases/tag/v2.22.0" target="_blank" rel="noopener noreferrer">Agent Swarm 官方发布记录</a> · 原文发布 2026-12-22T03:31:23Z</div>
-                </div>
-                <div class="sub-header">🇨🇳 国内</div>
-
-                <div class="news-item" data-ai-component="story">
-                    <div class="news-title-row" data-ai-component="title"><span class="news-tag tag-new">NEW</span> <a href="https://www.xiaopeng.com/news/company_news/5633.html" target="_blank" rel="noopener noreferrer">小鹏悠游在广州示范运营区域向公众开放</a></div>
-                    <div class="news-summary-compact">广州运营区域内可用微信小程序下单，服务对象从内测用户扩到公众。公告说明当地示范运营资质要求主驾配备安全员；此前的内测单量不是公众开放后的成绩，也不代表全国可用。</div>
-                    <div class="news-source">来源：<a href="https://www.xiaopeng.com/news/company_news/5633.html" target="_blank" rel="noopener noreferrer">小鹏汽车公司公告</a> · 原文发布 2026-12-22T08:10:34Z</div>
                 </div>
                 </div>
 
@@ -2755,11 +2840,11 @@ html[data-daily-chapters] :is(.tab-btn, summary, a):focus-visible {
                 <div class="deep-focus-header" data-ai-component="analysis-heading">
                     <div>
                         <div class="deep-focus-label"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> 深度聚焦</div>
-                        <div class="deep-focus-title" data-ai-component="analysis-heading">金融研究：先检查有没有漏筛，再算省了多少时间</div>
+                        <div class="deep-focus-title" data-ai-component="analysis-heading">先验证筛选和引用，再谈自动化</div>
                     </div>
                 </div>
                 <div class="deep-focus-body" data-ai-component="analysis-body">
-                    <p>用同一批已完成的行业研究对照人工和助手流程；固定机构账号权限、研究时点、公司范围和纳入规则。</p><p>先比漏筛、错筛和关键出处可回查率，再比每份合格初筛的总用时，把补数据、复核和重做都算进去。</p><p>只交付待复核的公司清单和证据。关键出处找不到、关键样本漏筛或数据权限不一致时，回到人工流程，不扩大试点。</p>
+                    <p>把同一批已完成的行业比较重新跑一遍：固定纳入条件，比较遗漏公司、错归类和无法回链的结论。</p><p>对照人工筛选加取证环节的总耗时，单独记录复核人补数据和重做筛选的时间。</p><p>只让助手提供待复核的公司清单与证据；遇到接口权限、历史数据或出处缺失即退回人工。</p>
                     <div class="deep-focus-takeaway" data-ai-component="analysis-body">
                         <div class="deep-focus-takeaway-label"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> TAKEAWAY</div>
                         <div class="deep-focus-takeaway-text">把未找到数据与不符合筛选条件分开，避免误排重要公司。</div>
@@ -2779,35 +2864,17 @@ html[data-daily-chapters] :is(.tab-btn, summary, a):focus-visible {
                     <div class="board-header">
                         <span class="board-badge">3</span> 最近动态
                     </div>
-<p data-board-coverage="ai-tech">覆盖：国内：已核实进展；海外：已核实进展</p>
 
                 <div class="news-item" data-source="tencent-digest" data-ai-component="story">
-                    <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">World Labs 展示 Martel，可从照片生成并编辑三维场景</a></div>
-                    <div class="news-summary-compact">腾讯研究院转述了从单张照片生成场景并编辑物体、灯光和道路的网页演示。团队将 Martel 定性为研究探索，网页可体验不等于正式产品或 API 已开放。</div>
-                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊期 2026-12-23 · 署名转述，不计入独立核实新闻</div>
-                </div>
-                <div class="news-item" data-source="tencent-digest" data-ai-component="story">
-                    <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">混元 Hy-World 3 报告介绍三维场景生成、重建和编辑</a></div>
-                    <div class="news-summary-compact">腾讯研究院称系统接受文字或图片输入，并可规划布局、替换物体及拼接场景。技术报告支持这些能力方向；速递中的分辨率和对比成绩是来源所报，论文提交也不证明产品在本期开放。</div>
-                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊期 2026-12-23 · 署名转述，不计入独立核实新闻</div>
-                </div>
-                <div class="news-item" data-source="tencent-digest" data-ai-component="story">
-                    <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">Claude Code 团队谈代码生成与减少辅助层的经验</a></div>
-                    <div class="news-summary-compact">腾讯研究院摘录 Boris Cherny 与 Agent平台lyn Lesse 的访谈：讨论 Claude Code 团队如何生成代码、何时精简外围辅助，以及多智能体并非越多越好。这是受访者对自身团队的描述和判断，不代表行业人效，也不是产品调整公告。</div>
-                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊期 2026-12-23 · 署名转述，不计入独立核实新闻</div>
+                    <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">Claude Code负责人谈模型与工程流程</a></div>
+                    <div class="news-summary-compact">腾讯同刊转述Claude Code负责人的工程实践观点，个人访谈不等于普遍人效或正式产品动作。</div>
+                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊期 2026-12-23</div>
                 </div>                <div class="sub-header"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> 海外</div>
 
                 <div class="news-item" data-ai-component="story">
                     <div class="news-title-row" data-ai-component="title"><span class="news-tag tag-new">NEW</span><span class="news-tag">工程机制</span> <a href="https://github.com/anomalyco/opencode/releases/tag/v2.6.7" target="_blank" rel="noopener noreferrer">OpenCode 扩展持续执行模式，增加可导出的会话记录</a></div>
                     <div class="news-summary-compact">v2.6.7 将 Persistent 扩展到兼容的 Responses API 模型；桌面和 Web 可导出完整会话为 Markdown 或 JSON。版本公告未给出任务成功率或成本实测。</div>
                     <div class="news-source">来源：<a href="https://github.com/anomalyco/opencode/releases/tag/v2.6.7" target="_blank" rel="noopener noreferrer">OpenCode 官方版本记录</a> · 原文发布 2026-12-22T10:06:34Z</div>
-                </div>
-                <div class="sub-header">🇨🇳 国内</div>
-
-                <div class="news-item" data-ai-component="story">
-                    <div class="news-title-row" data-ai-component="title"><span class="news-tag tag-new">NEW</span><span class="news-tag">工程机制</span> <a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0" target="_blank" rel="noopener noreferrer">Qwen Code 收紧自动审批的工作区外读取，托管模式可选 MySQL</a></div>
-                    <div class="news-summary-compact">v0.31.0 中，AUTO 模式下工具读取工作区外路径需人工确认，不提供「始终允许」选项；非交互运行会拒绝。托管服务可选 MySQL 8+，内嵌 H2 仍是默认。公告只证明版本和限定场景内的能力，不证明其他审批模式已同步变化、已有团队投产或效率提升。</div>
-                    <div class="news-source">来源：<a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0" target="_blank" rel="noopener noreferrer">Qwen Code 官方版本记录</a> · 原文发布 2026-12-22T05:29:12Z</div>
                 </div>
                 </div>
 
@@ -2816,11 +2883,11 @@ html[data-daily-chapters] :is(.tab-btn, summary, a):focus-visible {
                 <div class="deep-focus-header" data-ai-component="analysis-heading">
                     <div>
                         <div class="deep-focus-label"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> 深度聚焦</div>
-                        <div class="deep-focus-title" data-ai-component="analysis-heading">编程任务：比较通过验收的交付，不比较运行时长</div>
+                        <div class="deep-focus-title" data-ai-component="analysis-heading">更长的执行时间，要用独立验收换回来</div>
                     </div>
                 </div>
                 <div class="deep-focus-body" data-ai-component="analysis-body">
-                    <p>用同一兼容模型处理一组有明确验收用例的维护任务。固定仓库版本、预算、工具权限和验收标准，只改变是否启用 Persistent。</p><p>用独立用例确认是否交付；从会话记录追查反复重试、提前停下和人工接手。比较合格交付率和每件合格交付的总时间、成本；超预算仍未通过的任务不计作完成。</p>
+                    <p>用同一兼容模型跑带复现与验证步骤的真实缺陷，固定总时长、预算和可调用工具，只改变是否启用 Persistent。</p><p>从导出记录里区分验证后结束、反复重试与提前停下，再用独立用例验证，按每个合格交付计算成本。</p>
                     <div class="deep-focus-takeaway" data-ai-component="analysis-body">
                         <div class="deep-focus-takeaway-label"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> TAKEAWAY</div>
                         <div class="deep-focus-takeaway-text">持续执行和可追溯分别解决运行与复核问题；开关本身不是成功率提升的证据。</div>
@@ -2840,15 +2907,9 @@ html[data-daily-chapters] :is(.tab-btn, summary, a):focus-visible {
                     <div class="board-header">
                         <span class="board-badge">4</span> 最近动态
                     </div>
-<p data-board-coverage="industry">覆盖：国内：覆盖受限，不能判断有无变化；海外：覆盖受限，不能判断有无变化</p>
-<p class="news-summary-compact" data-news-gap="true">本栏未选入独立新闻。</p>
+<p class="news-summary-compact" data-news-gap="true">本期暂无可确认的新变化。</p>
                 </div>
-<div class="board-section" data-ai-component="panel"><div class="board-header">署名转述（不计入独立新闻）</div>
-                <div class="news-item" data-source="tencent-digest" data-ai-component="story">
-                    <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">MiniMax 与四家国产 EDA 企业签署合作协议</a></div>
-                    <div class="news-summary-compact">腾讯研究院报道，MiniMax 分别与华大九天、概伦电子、鸿芯微纳、芯和半导体开展芯片设计智能体、模拟、数字及封装合作。概伦公告确认其签署战略合作框架；签约不等于交付或投产。速递转述的设计验证和评测属于另一项主张，不作独立结论。</div>
-                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊期 2026-12-23 · 署名转述，不计入独立核实新闻</div>
-                </div></div>
+
 
 
             </section>
@@ -2862,15 +2923,14 @@ html[data-daily-chapters] :is(.tab-btn, summary, a):focus-visible {
                     <div class="board-header">
                         <span class="board-badge">5</span> 最近动态
                     </div>
-<p data-board-coverage="enterprise">覆盖：国内：覆盖受限，不能判断有无变化；海外：覆盖受限，不能判断有无变化</p>
-<p class="news-summary-compact" data-news-gap="true">本栏未选入独立新闻。</p>
-                </div>
-<div class="board-section" data-ai-component="panel"><div class="board-header">署名转述（不计入独立新闻）</div>
+
                 <div class="news-item" data-source="tencent-digest" data-ai-component="story">
-                    <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">a16z 预测 AI 会改变工厂、实验室与企业协作</a></div>
-                    <div class="news-summary-compact">腾讯研究院摘录 a16z 对 2027 年的预测，包括 AI 辅助硬件设计、智能体跨部门推进任务和参与科研实验。机构原文是前瞻观点；本期没有对应采用方的投产证据，不能将这些判断当作已实现的结果。</div>
-                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊期 2026-12-23 · 署名转述，不计入独立核实新闻</div>
-                </div></div>
+                    <div class="news-title-row" data-ai-component="title"> <a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">a16z发布2027年AI趋势预测</a></div>
+                    <div class="news-summary-compact">腾讯同刊转述a16z对AI进入工厂和实验室的预测，机构判断不等于采用方试点或投产。</div>
+                    <div class="news-source">来源：<a href="https://www.sohu.com/a/1118435681_455313" target="_blank" rel="noopener noreferrer">腾讯研究院 AI 速递</a> · 速递刊期 2026-12-23</div>
+                </div>
+                </div>
+
 
 
             </section>
@@ -2879,63 +2939,21 @@ html[data-daily-chapters] :is(.tab-btn, summary, a):focus-visible {
             <section id="narrative" class="report-section animate-on-scroll">
                 <div class="narrative-card callout callout-info">
                     <div class="narrative-heading"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> 今日宏观叙事</div>
-                    <p class="narrative-text">昨天追问 AI 能不能把任务交出来；今天要把「可以开始尝试」和「可以放心交付」分开。OpenAI 把公司筛选和财报查找放到同一工具里，金融机构仍要核实样本与出处。Qwen Code 给自动审批划出读取边界，OpenCode 让会话可回看，Agent Swarm 给扩展安装增加策略；这些可以帮助控制和复核执行，却没有测出合格率。小鹏开放的是广州指定区域的公众入口，主驾安全员仍在。</p>
+                    <p class="narrative-text">两条可确证变化都缩短了结果到证据的距离：金融研究能回链财报，编程 Agent 能导出会话。它们都不是准确率提高或业务投产的证明。</p>
                 </div>
             </section>
-                <details id="watch" class="report-section"><summary>试点怎么验收与后续关注</summary>
+                <details id="watch" class="report-section"><summary>后续关注</summary>
         <div class="section-card" data-ai-component="panel">
-            <div class="section-header" data-ai-component="section-heading"><span class="num"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span> 明日/下周值得关注</div>
+            <div class="section-header" data-ai-component="section-heading"><span class="num"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span> 后续关注</div>
             <div class="watch-grid">
                 <div style="padding:12px 16px;background:var(--color-bg);border-radius:var(--radius-md);border:1px solid var(--color-border-light);border-left:3px solid var(--color-success);transition:all .2s">
                     <div style="font-size:var(--text-sm-md,13px);font-weight:700;color:var(--color-success);display:flex;align-items:center;gap:6px">🟢 </div>
                     <div style="font-size:var(--text-sm,12px);color:var(--color-text-muted);margin-top:4px;line-height:1.5">同一批历史任务对照人工流程：计漏筛、错筛、出处复核、人工补资料和合格交付总时长；关键来源无法回链则不扩大。</div>
                 </div>
-                <div style="padding:12px 16px;background:var(--color-bg);border-radius:var(--radius-md);border:1px solid var(--color-border-light);border-left:3px solid var(--color-success);transition:all .2s">
-                    <div style="font-size:var(--text-sm-md,13px);font-weight:700;color:var(--color-success);display:flex;align-items:center;gap:6px">🟢 </div>
-                    <div style="font-size:var(--text-sm,12px);color:var(--color-text-muted);margin-top:4px;line-height:1.5">同一仓库与测试集验证 Qwen Code AUTO 的工作区外拒绝，并用 OpenCode 导出记录复盘异常；分别记测试通过率、返工和人工接手。</div>
-                </div>
-                <div style="padding:12px 16px;background:var(--color-bg);border-radius:var(--radius-md);border:1px solid var(--color-border-light);border-left:3px solid var(--color-success);transition:all .2s">
-                    <div style="font-size:var(--text-sm-md,13px);font-weight:700;color:var(--color-success);display:flex;align-items:center;gap:6px">🟢 </div>
-                    <div style="font-size:var(--text-sm,12px);color:var(--color-text-muted);margin-top:4px;line-height:1.5">跟踪广州限定区域内有安全员的公众单，等运营方披露公众阶段的履约、人工接管和异常补救；不拿内测单量替代。</div>
-                </div>
             </div>
-        </div><section id="review"><h3 data-ai-component="heading-text">判断与追踪</h3><p>用同批办公任务核对 Hy4.1 flash 的首轮通过率、重试和完成总成本。 · 待验证 · 本期回读涉及 Kimi 分批开放，不是 Hy4.1 的同任务对照，不能更新上一期判断。 · 用相同账号范围、办公任务集和合格标准记录首轮通过率、重试次数及合格交付总成本。</p><p>用同一设计简报测分层保留率和人工定稿返工量。 · 待验证 · 本期没有 Ardot 同简报对照，不以编程会话可导出替代设计稿可接手。 · 比较局部修改与整稿重做，记录定稿通过率和人工返工总时长。</p><p>在授权小额场景观察确认前误动作、履约和撤销成本。 · 待验证 · 小鹏是另一项出行服务，其公众下单不验证小美确认或撤销。 · 继续跟踪小美的授权确认、履约及撤销，不并入小鹏公众运营数据。</p></section></details>
+        </div><section id="review"><h3 data-ai-component="heading-text">判断与追踪</h3><p>分别用订阅与非订阅账号核对模型菜单、首轮通过率和高峰等待。 · 待验证 · 沿用上一期已登记追踪项；本次重发只放宽采编入稿门槛，不把来源自报或阶段性动作升级为已验证结论。 · 按账号类型分层，比较正式入口权限、首轮通过率与高峰时等待。</p></section></details>
             </section>
-            <section id="data" class="daily-chapter" aria-labelledby="source-review-title">
-                <h2 class="daily-chapter-title" id="source-review-title" data-ai-component="heading-text"><span aria-hidden="true">03</span> 调研来源与核验记录</h2>
-                <details id="daily-source-details">
-                    <summary>展开或收起调研来源</summary>
-                    <ul class="daily-original-sources"><li><a href="https://www.xiaopeng.com/news/company_news/5633.html">小鹏汽车公司公告 · 小鹏悠游在广州示范运营区域向公众开放</a></li><li><a href="https://openai.com/index/chatgpt-financial-services-updates/">OpenAI 产品发布 · OpenAI 向金融机构开放新版 ChatGPT for Financial Services</a></li><li><a href="https://github.com/desplega-ai/agent-swarm/releases/tag/v2.22.0">Agent Swarm 官方发布记录 · Agent Swarm v2.22.0 加入扩展目录与安装策略</a></li><li><a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0">Qwen Code 官方版本记录 · Qwen Code 收紧自动审批的工作区外读取，托管模式可选 MySQL</a></li><li><a href="https://github.com/anomalyco/opencode/releases/tag/v2.6.7">OpenCode 官方版本记录 · OpenCode 扩展持续执行模式，增加可导出的会话记录</a></li></ul>
-                    <div class="daily-source-tables">
-        <div class="section-card" data-ai-component="panel">
-            <div class="section-header" data-ai-component="section-heading"><span class="num"><svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></span> 数据速览</div>
-            <div class="data-table-wrap">
-                <table class="data-table">
-                    <thead><tr><th>指标</th><th>数值</th><th>变化/说明</th></tr></thead>
-                    <tbody>
-                    <tr><td>本期取材窗口（北京时间）</td><td><strong>12 月 22 日 08:00 至 12 月 23 日 08:00（不含结束时刻）</strong></td><td>补采只还原本期事实；后续确认和前期事件不计作当期新增。</td></tr>
-                    <tr><td>独立新闻的时间锚点</td><td><strong>Qwen Code 13:29:12，小鹏 16:10:34，OpenCode 18:06:34，OpenAI 金融产品次日 03:00（均为北京时间）；Agent Swarm 12 月 22 日 11:31:23。</strong></td><td><a href="https://openai.com/news/rss.xml" rel="noopener noreferrer">OpenAI 官方 RSS</a>、<a href="https://api.github.com/repos/anomalyco/opencode/releases/tags/v2.6.7" rel="noopener noreferrer">OpenCode 正式版本元数据</a>、<a href="https://api.github.com/repos/QwenLM/qwen-code/releases/tags/v0.31.0" rel="noopener noreferrer">Qwen Code 正式版本元数据</a>，与相应原文配对。 小鹏以<a href="https://www.xiaopeng.com/news/company_news/5633.html">原始公告</a>的文章级 publishTime 为准。</td></tr>
-                    <tr><td>GitHub 发布补核</td><td><strong>Qwen Code 纳入；OpenCode 已入选。不以预发布、依赖更新或笼统修复补量。</strong></td><td>Deep Agents SDK 主要是技能源并发枚举；其 CLI 与 LangChain、LangGraph 的已取得条目属局部集成或维护更新，未单列。Claude Code 窗内条目仅称修复和可靠性改进；Codex 取得的是 alpha。Gemini CLI 返回列表最新项早于窗口，覆盖有缺口；LangChain Python、JS 和 LangGraph 亦仅记录已取到的发布，不据列表尾端宣称完整。</td></tr>
-                    <tr><td>覆盖与账本</td><td><strong>原账本 26 次检索、16 个结果链接、15 个原文链接、3 个窗内候选链接</strong></td><td>上述是原账本口径，不含本轮补查；原文链接和候选链接都不等于独立事件。腾讯同刊 8 条来自同一份转载，不是 8 个独立来源。</td></tr>
-                    <tr><td>为何不计为正式模型新闻</td><td><strong>OpenAI Voyager、Claude 在 AWS 的开放公告属窗外；Kimi 仍为分批开放。</strong></td><td><a href="https://openai.com/index/voyager/" rel="noopener noreferrer">OpenAI Voyager</a>同条官方 RSS 对应北京时间 12 月 21 日 22:00。Claude 两款模型在不同渠道的首次开放时点未独立锁定，不以页面修改时间推定首次开放。</td></tr>
-                    <tr><td>为何不把演示和论文写成产品上线</td><td><strong>World Labs Martel 是研究演示；混元 Hy-World 3 的提交时间不等于公开挂出或产品开放时间。</strong></td><td><a href="https://worldlabs.ai/blog/martel" rel="noopener noreferrer">World Labs 技术原文</a>将 Martel 定义为研究探索；<a href="https://arxiv.org/abs/2612.34622" rel="noopener noreferrer">Hy-World 3 技术报告</a>支持生成、重建、编辑机制，v1 提交为北京时间 12 月 21 日 20:07:35，未据此推断公开挂出时点。</td></tr>
-                    <tr><td>产品、云与采用方排除记录</td><td><strong>WorkBuddy 机密计算为旧上线；牧原为旧发布的媒体报道；Loblaw 为前期采用；国内云目录未给出本期新增证明。</strong></td><td><a href="https://cloud.tencent.com/developer/article/2817881" rel="noopener noreferrer">腾讯云开发者社区回顾</a>指向 12 月 16 日上线；<a href="https://stcn.com/article/detail/4390596.html" rel="noopener noreferrer">证券时报报道</a>指向牧原 12 月 20 日发布；<a href="https://www.loblaw.ca/en/loblaw-advances-ai-in-canadian-retail-with-first-of-its-kind-shopping-app-in-chatgpt/" rel="noopener noreferrer">Loblaw 采用方公告</a>日期为 2 月 12 日；<a href="https://www.alibabacloud.com/help/en/model-studio/newly-released-models" rel="noopener noreferrer">阿里云模型更新目录</a>只用来核对可见范围，不作窗内上线证明。</td></tr>
-                    <tr><td>本轮补核：供应商动作与客户投产分开</td><td><strong>HCLTech 在金奈启用 AMD AI Factory Hub，供企业在规模部署前测试和验证；不计为客户投产。</strong></td><td><a href="https://www.hcltech.com/press-releases/hcltech-launches-amd-ai-factory-hub">HCLTech launches AMD AI Factory Hub</a>正文标注金奈当地 12 月 22 日，未取得可确认落窗的钟点。供企业在规模部署前验证已有 AMD 与 HCLTech 方案；不等于具名客户已投产，也不是新芯片或云实例开放。</td></tr>
-                    <tr><td>本轮补核：正式版本与默认开放分开</td><td><strong>Agent Swarm v2.22.0 在窗内正式发布；扩展目录、安装策略等有变更，但内置扩展市场界面仍受功能开关控制。</strong></td><td><a href="https://api.github.com/repos/desplega-ai/agent-swarm/releases/tags/v2.22.0" rel="noopener noreferrer">GitHub 版本元数据与变更记录</a>显示北京时间 12 月 22 日 11:31:23 正式发布，非预发布。扩展目录和安装策略纳入本期独立新闻；带开关的市场界面不视为默认开放。</td></tr>
-                    <tr><td>上一期观察如何续验</td><td><strong>Hy4.1 flash 办公总成本、Ardot 定稿返工、小美交易确认三项均待同条件实测。</strong></td><td>Kimi 分批开放不证明混元效果；OpenCode 的会话记录不证明 Ardot 定稿更快；小鹏开放下单不证明小美的交易确认和撤销。</td></tr>
-                    <tr><td>昨日的技术观察与今天的边界</td><td><strong>昨日的跨 Agent 协作、记忆迁移、经验回写三项，本期未核到能更新原判断的同对象证据。</strong></td><td>Qwen Code 证明的是特定模式下的读权限控制，OpenCode 证明的是会话可导出。它们不回答跨 Agent 重试是否重复执行、记忆迁移是否完整，或经验回写能否在等预算下改善结果。</td></tr>
-                    <tr><td>未入稿：OpenAI 多伦多公告</td><td><strong>设点与当地招聘公告已核实；官方 RSS 午夜值的时间语义未核实，不作为精确落窗证据。</strong></td><td><a href="https://openai.com/index/opening-an-openai-office-in-canada/">Opening an OpenAI Office in Canada</a>既有正文回读只见日历日期；<a href="https://openai.com/news/rss.xml">OpenAI 官方 RSS</a>的 00:00 GMT 可能是日期归一化。本轮再读未取得页面，不把历史可见正文或午夜值当作新的刊时证明。</td></tr>
-                    <tr><td>覆盖复核｜大模型</td><td><strong>国内：覆盖有限；海外：覆盖有限。</strong></td><td>国内：Kimi 只确认分批开放；Mureka 尚在内测，评测快照未独立核实。 海外：Anthropic 主文仍仅见 12 月 21 日日期；AWS 首发在窗外，不代签 Anthropic 自有渠道首发。</td></tr>
-                    <tr><td>覆盖复核｜AI 产品</td><td><strong>国内：有已核事件；海外：有已核事件。</strong></td><td>国内：小鹏运营公告及发布时间可核；豆包、WorkBuddy 与 TRAE 未取得覆盖整个窗口的更新日志。 海外：已核 OpenAI 金融产品和 Agent Swarm 正式版；不外推到全部金融租户、默认市场入口或完整产品覆盖。</td></tr>
-                    <tr><td>覆盖复核｜AI 技术</td><td><strong>国内：有已核事件；海外：有已核事件。</strong></td><td>国内：已核 Qwen Code 正式版本；混元技术报告的提交、公开挂出和产品开放是不同时间。 海外：已核 OpenCode 正式版；Claude Code、Codex、Gemini CLI 取到的条目分别为维护说明、预发布或未穿窗列表。</td></tr>
-                    <tr><td>覆盖复核｜AI 头部公司</td><td><strong>国内：覆盖有限；海外：覆盖有限。</strong></td><td>国内：概伦原文确认签约，尚缺可判定的刊时、签约时点及交付证据；部分芯片与云目录覆盖受限。 海外：AWS 所读公告流未见相关 AI 供给更新；不外推至其他频道。多伦多及 AlloyDB 未确认落窗。</td></tr>
-                    <tr><td>覆盖复核｜企业转型</td><td><strong>国内：覆盖有限；海外：覆盖有限。</strong></td><td>国内：没有在京东、平安取得当期采用方正文；旧发布的转载不算新投产。 海外：Loblaw 原文属前期；HCLTech 是供应商验证环境，a16z 是前瞻，不是采用方投产。</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div><section id="tencent-baseline" class="report-section"><details><summary>调研来源与核验记录</summary><p>腾讯已取得 8 条刊内记录，正文覆盖 8 个腾讯事件；腾讯刊外的独立新闻 5 个，正文共 13 个事件；独立核实新闻 5 个，腾讯选录 8 个。待核线索不等于已核实新闻。</p><ul></ul></details></section></div>
-                </details>
-            </section>
+            
             <footer class="doc-footer animate-on-scroll" data-ai-component="footer">
                 <h2 class="daily-chapter-title" id="daily-signature-title" data-ai-component="heading-text"><span aria-hidden="true">04</span> AI 洞察</h2>
                 <p class="footer-desc">系统化追踪AI行业动态，每日/每周输出调研洞察<br>覆盖大模型、AI 产品、AI 技术、AI 头部公司、企业转型</p>
